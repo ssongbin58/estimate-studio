@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>견적 안내 스튜디오</title>
+<style>
+  :root {
+    --bg: #F3F6FA;
+    --surface: #FFFFFF;
+    --surface-sub: #F8FAFC;
+    --navy: #0F2747;
+    --blue: #1D5FB8;
+    --blue-soft: #EAF2FC;
+    --red: #C93B3B;
+    --red-soft: #FDF1F1;
+    --text: #161B22;
+    --muted: #64748B;
+    --border: #DCE4EE;
+    --shadow: 0 4px 16px rgba(15, 39, 71, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-sub: #1F2630;
+      --navy: #58A6FF;
+      --blue: #4493F8;
+      --blue-soft: #17273C;
+      --red: #F87171;
+      --red-soft: #311B1D;
+      --text: #E6EDF3;
+      --muted: #8B949E;
+      --border: #30363D;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  header {
+    background: #0F2747;
+    color: #FFFFFF;
+    padding: 16px 18px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand { display: flex; flex-direction: column; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand span { font-size: 12px; color: #A9C4E8; margin-top: 2px; }
+
+  .mode-pill {
+    display: inline-flex;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-pill button {
+    border: 0;
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode-pill button.active {
+    background: #FFFFFF;
+    color: #0F2747;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+  }
+  @media (min-width: 880px) {
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Car selector strip */
+  .car-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    min-width: 0;
+  }
+  .car-tab {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 9px 12px;
+    text-align: left;
+    cursor: pointer;
+    min-width: 145px;
+    max-width: 210px;
+  }
+  .car-tab.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+  .car-tab .c-name {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .car-tab .c-price {
+    font-size: 12px;
+    color: var(--blue);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .btn-add-car {
+    flex: 0 0 auto;
+    border: 1.5px dashed var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 11px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* View tabs */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .view-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .view-tabs button.active {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    .view-tabs button.active { color: #0D1117; }
+  }
+
+  /* Chips */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip.on {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .chip.on.red {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  /* Form inputs */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+  .field textarea { resize: vertical; min-height: 54px; }
+
+  /* Action buttons */
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-primary, .btn-secondary, .btn-prompt {
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: #1D5FB8; color: #FFFFFF; }
+  .btn-secondary { background: #0F2747; color: #FFFFFF; }
+  .btn-prompt {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--surface-sub);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  /* Preview Table */
+  .preview-header {
+    background: #0F2747;
+    color: #FFFFFF;
+    padding: 12px 14px;
+    border-radius: 10px 10px 0 0;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .preview-sub {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-top: 0;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sum-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-top: 0;
+  }
+  .sum-table th, .sum-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .sum-table th { background: var(--surface-sub); font-size: 12px; color: var(--muted); }
+  .sum-table td.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+  .sum-table td.badge-red { color: var(--red); font-weight: 700; text-align: right; }
+  .sum-table td.badge-blue { color: var(--blue); font-weight: 700; text-align: right; }
+
+  .msg-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 280px;
+    overflow-y: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* Compare Table */
+  .compare-wrap { overflow-x: auto; }
+  .compare-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 340px;
+  }
+  .compare-tbl th, .compare-tbl td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-tbl th { background: var(--surface-sub); color: var(--muted); font-size: 12px; text-align: left; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+  .modal {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 16px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 16px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #161B22;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-top">
+    <div class="brand">
+      <h1>견적 안내 스튜디오</h1>
+      <span>현대자동차 어등대리점 · 김성빈 카마스터</span>
+    </div>
+    <div class="mode-pill" role="group" aria-label="고객 유형">
+      <button id="modeCorp" onclick="setMode('corp')">법인</button>
+      <button id="modePersonal" onclick="setMode('personal')">개인</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Car Strip -->
+  <div class="card">
+    <div class="sec-title">
+      <span>등록된 견적 차종</span>
+      <span id="carCountBadge" style="font-size:12px;color:var(--blue)"></span>
+    </div>
+    <div class="car-strip" id="carStrip"></div>
+    <a class="btn-prompt" href="prompt:새 견적서 사진 보낼게요. 견적 안내 스튜디오에 추가하고 고객 안내 만들어 주세요.">
+      📸 새 견적서 사진 라라에게 보내기
+    </a>
+  </div>
+
+  <!-- View Switcher -->
+  <div class="view-tabs">
+    <button id="tabSingle" class="active" onclick="setView('single')">단일 안내 생성</button>
+    <button id="tabCompare" onclick="setView('compare')">다차종 비교</button>
+  </div>
+
+  <!-- SINGLE VIEW -->
+  <div id="singleView" class="grid-layout">
+    <div>
+      <div class="card">
+        <div class="sec-title">
+          <span>기본 가격 · 일정</span>
+          <button onclick="deleteActiveCar()" style="border:0;background:transparent;color:var(--red);font-size:12px;font-weight:600;cursor:pointer">이 차종 삭제</button>
+        </div>
+        <div class="field-grid">
+          <div class="field full">
+            <label>차종명</label>
+            <input id="fTitle" oninput="updateField('title', this.value)">
+          </div>
+          <div class="field full">
+            <label>선택품목 / 옵션</label>
+            <input id="fOption" oninput="updateField('option', this.value)">
+          </div>
+          <div class="field">
+            <label>순수차량가 (원)</label>
+            <input id="fPrice" type="number" class="mono" oninput="updateNum('carPrice', this.value)">
+          </div>
+          <div class="field">
+            <label>차량 할인 (원)</label>
+            <input id="fDiscount" type="number" class="mono" oninput="updateNum('discount', this.value)">
+          </div>
+          <div class="field">
+            <label>탁송료 (원)</label>
+            <input id="fDelivery" type="number" class="mono" oninput="updateNum('deliveryFee', this.value)">
+          </div>
+          <div class="field">
+            <label>탁송 지역</label>
+            <input id="fRegion" oninput="updateField('deliveryRegion', this.value)">
+          </div>
+          <div class="field">
+            <label>예상 등록비 (원)</label>
+            <input id="fRegFee" type="number" class="mono" oninput="updateNum('regFee', this.value)">
+          </div>
+          <div class="field">
+            <label>의무보험 (원)</label>
+            <input id="fIns" type="number" class="mono" oninput="updateNum('mandatoryIns', this.value)">
+          </div>
+          <div class="field full">
+            <label>출고 예상 일정 / 주의사항</label>
+            <textarea id="fSchedule" oninput="updateField('scheduleNote', this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title"><span>지원 혜택 · 서비스 품목</span></div>
+        <div class="chip-group" id="supportChips" style="margin-bottom:10px"></div>
+        <div class="chip-group" id="serviceChips"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="preview-header" id="prevTitle"></div>
+        <div class="preview-sub" id="prevSub"></div>
+        <table class="sum-table" id="prevTable"></table>
+        <div style="padding:12px 14px">
+          <div id="prevNote" style="font-size:12.5px;color:var(--blue);background:var(--blue-soft);padding:10px;border-radius:8px;margin-bottom:10px"></div>
+          <div class="action-row">
+            <button class="btn-primary" onclick="downloadInfographic()">🖼️ 안내표 이미지 저장</button>
+            <button class="btn-secondary" onclick="selectMsg('singleMsgPreview')">📋 멘트 전체 선택</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title"><span>카톡 전송용 요약 멘트 (길게 눌러 복사)</span></div>
+        <div class="msg-box" id="singleMsgPreview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE VIEW -->
+  <div id="compareView" class="hidden">
+    <div class="card">
+      <div class="sec-title">
+        <span>차종별 한눈에 비교</span>
+        <button class="btn-secondary" style="padding:6px 12px;font-size:12px" onclick="selectMsg('compareMsgPreview')">📋 비교 멘트 선택</button>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-tbl" id="compareTable"></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title"><span>다차종 비교 카톡 멘트 미리보기</span></div>
+      <div class="msg-box" id="compareMsgPreview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Car Modal -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <h3>새 견적 차종 추가</h3>
+    <div class="field">
+      <label>차종명</label>
+      <input id="nTitle" placeholder="예: 2026 포터2 내장탑차 모던플러스 오토">
+    </div>
+    <div class="field">
+      <label>옵션</label>
+      <input id="nOption" placeholder="예: 기본형 또는 내비게이션패키지 I">
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label>순수차량가 (원)</label>
+        <input id="nPrice" type="number" class="mono" placeholder="25000000">
+      </div>
+      <div class="field">
+        <label>탁송료 (원)</label>
+        <input id="nDelivery" type="number" class="mono" placeholder="350000">
+      </div>
+      <div class="field">
+        <label>탁송 지역</label>
+        <input id="nRegion" placeholder="예: 안산·시흥">
+      </div>
+      <div class="field">
+        <label>예상 등록비 (원)</label>
+        <input id="nRegFee" type="number" class="mono" placeholder="1300000">
+      </div>
+    </div>
+    <div class="field">
+      <label>출고 일정 메모</label>
+      <input id="nSchedule" placeholder="예: 바로 출고 가능">
+    </div>
+    <div class="action-row">
+      <button class="btn-prompt" style="margin:0" onclick="closeAddModal()">취소</button>
+      <button class="btn-primary" onclick="saveNewCar()">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="exportCanvas" width="1400" height="1900" class="hidden"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_CARS = [
+  {
+    id: "porter-cargo-26",
+    title: "2026 포터2 카고 초장축 슈퍼캡 프리미엄 오토",
+    shortName: "포터2 카고 프리미엄",
+    option: "중량짐용 후륜현가장치 (60,000원)",
+    carPrice: 24990000,
+    discount: 0,
+    deliveryFee: 334000,
+    deliveryRegion: "안산·시흥",
+    regFee: 1282940,
+    mandatoryIns: 2800,
+    scheduleNote: "바로 출고 가능합니다. (별도 차량 할인 없음)",
+    corpPromo: true,
+    deliverySupport: 200000,
+    regSupport: 87000,
+    services: {
+      dashcam: true,
+      tinting: true,
+      ppf: true,
+      floor: true,
+      mat: false,
+      toolbox: false,
+      lpg: true,
+      hipass: false
+    }
+  },
+  {
+    id: "porter-wing-26",
+    title: "2026 포터2 윙바디 초장축 슈퍼캡 스마트 오토(전동식)",
+    shortName: "포터2 윙바디 전동식",
+    option: "내비게이션패키지 I (1,500,000원)",
+    carPrice: 33440000,
+    discount: 0,
+    deliveryFee: 508000,
+    deliveryRegion: "안산·옥천",
+    regFee: 1690540,
+    mandatoryIns: 2800,
+    scheduleNote: "외주업체에 차량이 있으나 작업 시간 소요로 2주 이상 걸릴 수 있으며, 연말이라 물량에 차질이 생길 수 있어 빠른 계약을 권장드립니다.",
+    corpPromo: true,
+    deliverySupport: 200000,
+    regSupport: 87000,
+    services: {
+      dashcam: true,
+      tinting: true,
+      ppf: true,
+      floor: false,
+      mat: true,
+      toolbox: true,
+      lpg: true,
+      hipass: false
+    }
+  }
+];
+
+const SERVICE_LABELS = [
+  ["dashcam", "FHD 2채널 블랙박스"],
+  ["tinting", "프리미엄 썬팅(반사필름)"],
+  ["ppf", "PPF(도어컵·도어엣지)"],
+  ["floor", "적재함 바닥보강(평작업)"],
+  ["mat", "1열 고무매트"],
+  ["toolbox", "작업용 공구함"],
+  ["lpg", "LPG 충전권"],
+  ["hipass", "하이패스 단말기"]
+];
+
+let mode = localStorage.getItem("est_mode") || "corp";
+let cars = (() => {
+  try {
+    const saved = localStorage.getItem("est_cars_v1");
+    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CARS));
+  } catch {
+    return JSON.parse(JSON.stringify(DEFAULT_CARS));
+  }
+})();
+let activeId = localStorage.getItem("est_active_id") || (cars[0] && cars[0].id);
+let currentView = sessionStorage.getItem("est_view") || "single";
+
+function saveCars() {
+  localStorage.setItem("est_cars_v1", JSON.stringify(cars));
+}
+function getActive() {
+  return cars.find(c => c.id === activeId) || cars[0];
+}
+function fmt(n) {
+  return Number(n || 0).toLocaleString("ko-KR") + "원";
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function setMode(m) {
+  mode = m;
+  localStorage.setItem("est_mode", m);
+  renderAll();
+}
+function setView(v) {
+  currentView = v;
+  sessionStorage.setItem("est_view", v);
+  renderAll();
+}
+function selectCar(id) {
+  activeId = id;
+  localStorage.setItem("est_active_id", id);
+  renderAll();
+}
+
+function updateField(key, val) {
+  const car = getActive();
+  if (!car) return;
+  car[key] = val;
+  if (key === "title") car.shortName = val.replace("2026 ", "").slice(0, 18);
+  saveCars();
+  renderPreview();
+  renderCarStrip();
+}
+function updateNum(key, val) {
+  const car = getActive();
+  if (!car) return;
+  car[key] = Number(val || 0);
+  saveCars();
+  renderPreview();
+  renderCarStrip();
+}
+function toggleSupport(key) {
+  const car = getActive();
+  if (!car) return;
+  if (key === "corpPromo") car.corpPromo = !car.corpPromo;
+  if (key === "deliverySupport") car.deliverySupport = car.deliverySupport ? 0 : 200000;
+  if (key === "regSupport") car.regSupport = car.regSupport ? 0 : 87000;
+  saveCars();
+  renderAll();
+}
+function toggleService(key) {
+  const car = getActive();
+  if (!car) return;
+  car.services[key] = !car.services[key];
+  saveCars();
+  renderAll();
+}
+
+function deleteActiveCar() {
+  if (cars.length <= 1) {
+    showToast("최소 1개 차종은 남아 있어야 해요.");
+    return;
+  }
+  cars = cars.filter(c => c.id !== activeId);
+  activeId = cars[0].id;
+  saveCars();
+  localStorage.setItem("est_active_id", activeId);
+  renderAll();
+  showToast("차종을 삭제했어요.");
+}
+
+function openAddModal() {
+  document.getElementById("addModal").classList.add("open");
+}
+function closeAddModal() {
+  document.getElementById("addModal").classList.remove("open");
+}
+function saveNewCar() {
+  const title = document.getElementById("nTitle").value.trim() || "새 견적 차종";
+  const carPrice = Number(document.getElementById("nPrice").value || 0);
+  const deliveryFee = Number(document.getElementById("nDelivery").value || 0);
+  const regFee = Number(document.getElementById("nRegFee").value || 0);
+  const newCar = {
+    id: "car-" + Date.now(),
+    title,
+    shortName: title.replace("2026 ", "").slice(0, 18),
+    option: document.getElementById("nOption").value.trim() || "기본 사양",
+    carPrice,
+    discount: 0,
+    deliveryFee,
+    deliveryRegion: document.getElementById("nRegion").value.trim() || "경기도",
+    regFee,
+    mandatoryIns: 2800,
+    scheduleNote: document.getElementById("nSchedule").value.trim() || "계약 후 출고 일정 확인",
+    corpPromo: mode === "corp",
+    deliverySupport: mode === "corp" ? 200000 : 0,
+    regSupport: 87000,
+    services: { dashcam: true, tinting: true, ppf: true, floor: false, mat: true, toolbox: false, lpg: false, hipass: false }
+  };
+  cars.push(newCar);
+  activeId = newCar.id;
+  saveCars();
+  localStorage.setItem("est_active_id", activeId);
+  closeAddModal();
+  renderAll();
+  showToast("새 차종이 추가됐어요.");
+}
+
+function renderCarStrip() {
+  const strip = document.getElementById("carStrip");
+  document.getElementById("carCountBadge").textContent = cars.length + "개 차종";
+  strip.innerHTML = cars.map(c => {
+    const total = c.carPrice - c.discount + c.deliveryFee + c.mandatoryIns + c.regFee;
+    return `<button class="car-tab ${c.id === activeId ? 'active' : ''}" onclick="selectCar('${c.id}')">
+      <div class="c-name">${c.shortName}</div>
+      <div class="c-price mono">${fmt(total)}</div>
+    </button>`;
+  }).join("") + `<button class="btn-add-car" onclick="openAddModal()">+ 차종 추가</button>`;
+}
+
+function renderForm() {
+  const c = getActive();
+  if (!c) return;
+  document.getElementById("fTitle").value = c.title;
+  document.getElementById("fOption").value = c.option;
+  document.getElementById("fPrice").value = c.carPrice;
+  document.getElementById("fDiscount").value = c.discount;
+  document.getElementById("fDelivery").value = c.deliveryFee;
+  document.getElementById("fRegion").value = c.deliveryRegion;
+  document.getElementById("fRegFee").value = c.regFee;
+  document.getElementById("fIns").value = c.mandatoryIns;
+  document.getElementById("fSchedule").value = c.scheduleNote;
+
+  const sup = [];
+  if (mode === "corp") {
+    sup.push(`<button class="chip ${c.corpPromo ? 'on red' : ''}" onclick="toggleSupport('corpPromo')">현장관리법인 20만 할인</button>`);
+  }
+  sup.push(`<button class="chip ${c.deliverySupport ? 'on red' : ''}" onclick="toggleSupport('deliverySupport')">탁송비 20만 지원</button>`);
+  sup.push(`<button class="chip ${c.regSupport ? 'on red' : ''}" onclick="toggleSupport('regSupport')">등록대행 8.7만 전액지원</button>`);
+  document.getElementById("supportChips").innerHTML = sup.join("");
+
+  document.getElementById("serviceChips").innerHTML = SERVICE_LABELS.map(([k, label]) =>
+    `<button class="chip ${c.services[k] ? 'on' : ''}" onclick="toggleService('${k}')">${c.services[k] ? '✓ ' : ''}${label}</button>`
+  ).join("");
+}
+
+function buildSingleMessage(c) {
+  const saleTotal = c.carPrice - c.discount + c.deliveryFee;
+  const fullTotal = saleTotal + c.mandatoryIns + c.regFee;
+  const activeServices = SERVICE_LABELS.filter(([k]) => c.services[k]).map(([, l]) => l);
+
+  let lines = [
+    `안녕하세요, 현대자동차 어등대리점 김성빈입니다.`,
+    `요청하신 ${c.title} 견적 핵심 내용 정리해 드립니다.`,
+    ``,
+    `■ 차량 및 금액`,
+    `- 옵션: ${c.option}`,
+    `- 순수차량가: ${fmt(c.carPrice)}` + (c.discount > 0 ? ` (할인 ${fmt(c.discount)})` : ` (차량 할인 없음)`),
+    `- 탁송료(${c.deliveryRegion}): ${fmt(c.deliveryFee)}`,
+    `- 등록비용 포함 총 납입금액: ${fmt(fullTotal)} (예상 등록비 ${fmt(c.regFee)} 포함)`,
+    ``,
+    `■ 출고 일정`,
+    `- ${c.scheduleNote}`,
+    ``,
+    `■ 지원 및 서비스 사항`
+  ];
+  if (mode === "corp" && c.corpPromo) lines.push(`- 현장관리법인 20만 원 추가 할인 (기존 현대차 구매 이력 법인)`);
+  if (c.regSupport) lines.push(`- 번호판·등록대행 수수료 ${fmt(c.regSupport)} 전액 지원`);
+  if (c.deliverySupport) lines.push(`- 탁송료 출고 완료 후 ${fmt(c.deliverySupport)} 별도 지원`);
+  if (activeServices.length) lines.push(`- 용품/서비스: ${activeServices.join(", ")}`);
+  lines.push(``, `보시고 궁금하신 점 있으시면 편하게 말씀 부탁드립니다!`);
+  return lines.join("\n");
+}
+
+function buildCompareMessage() {
+  const targetLabel = mode === "corp" ? "법인" : "고객";
+  let lines = [
+    `안녕하세요, 현대자동차 어등대리점 김성빈입니다.`,
+    `요청하신 ${cars.length}가지 차종 견적서와 상세 안내표 전달드립니다. 상세 이미지 확인 전 핵심만 먼저 요약해 드립니다.`,
+    ``
+  ];
+  cars.forEach((c, idx) => {
+    const total = c.carPrice - c.discount + c.deliveryFee + c.mandatoryIns + c.regFee;
+    const svcs = SERVICE_LABELS.filter(([k]) => c.services[k]).map(([, l]) => l);
+    lines.push(`■ ${idx + 1}. ${c.title}`);
+    lines.push(`- 옵션: ${c.option}`);
+    lines.push(`- 차량가 ${fmt(c.carPrice)} / 등록비 포함 총 ${fmt(total)} (${c.deliveryRegion} 탁송 기준)`);
+    lines.push(`- 일정: ${c.scheduleNote}`);
+    if (svcs.length) lines.push(`- 서비스: ${svcs.join(", ")}`);
+    lines.push(``);
+  });
+  lines.push(`보시고 궁금하신 점이나 진행 원하시는 차종 있으시면 편하게 말씀 부탁드립니다!`);
+  return lines.join("\n");
+}
+
+function renderPreview() {
+  const c = getActive();
+  if (!c) return;
+  const saleTotal = c.carPrice - c.discount + c.deliveryFee;
+  const fullTotal = saleTotal + c.mandatoryIns + c.regFee;
+
+  document.getElementById("prevTitle").textContent = `${c.title} 안내`;
+  document.getElementById("prevSub").textContent = `옵션: ${c.option}  |  총 납입(등록비 포함): ${fmt(fullTotal)}`;
+
+  const rows = [
+    ["차량 가격", fmt(c.carPrice), c.discount > 0 ? `${fmt(c.discount)} 할인` : "할인 없음", c.discount > 0 ? "badge-red" : ""],
+  ];
+  if (mode === "corp" && c.corpPromo) {
+    rows.push(["현장관리법인 할인", "200,000원", "조건 충족 시 추가 할인", "badge-red"]);
+  }
+  rows.push(["탁송료 (" + c.deliveryRegion + ")", fmt(c.deliveryFee), c.deliverySupport ? `출고 후 ${fmt(c.deliverySupport)} 지원` : "별도", c.deliverySupport ? "badge-red" : ""]);
+  rows.push(["예상 등록비", fmt(c.regFee), c.regSupport ? `대행료 ${fmt(c.regSupport)} 전액 지원` : "예상 기준", c.regSupport ? "badge-red" : ""]);
+  rows.push(["임시번호판 의무보험", fmt(c.mandatoryIns), "별도", ""]);
+
+  SERVICE_LABELS.forEach(([k, label]) => {
+    if (c.services[k]) rows.push([label, "장착 / 제공", "지원", "badge-blue"]);
+  });
+
+  document.getElementById("prevTable").innerHTML = `<thead><tr><th>구분</th><th style="text-align:right">금액/내용</th><th style="text-align:right">지원</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="${r[3]}">${r[2]}</td></tr>`).join("") + `</tbody>`;
+
+  document.getElementById("prevNote").textContent = `📌 ${c.scheduleNote}`;
+  document.getElementById("singleMsgPreview").textContent = buildSingleMessage(c);
+}
+
+function renderCompare() {
+  const tbl = document.getElementById("compareTable");
+  const head = `<tr><th>항목</th>` + cars.map(c => `<th>${c.shortName}</th>`).join("") + `</tr>`;
+  const row = (label, fn) => `<tr><td style="font-weight:700;color:var(--muted)">${label}</td>` + cars.map(c => `<td>${fn(c)}</td>`).join("") + `</tr>`;
+  tbl.innerHTML = `<thead>${head}</thead><tbody>` +
+    row("옵션", c => c.option) +
+    row("차량가", c => `<span class="mono">${fmt(c.carPrice)}</span>`) +
+    row("탁송료", c => `<span class="mono">${fmt(c.deliveryFee)}</span><br><small style="color:var(--muted)">${c.deliveryRegion}</small>`) +
+    row("예상 등록비", c => `<span class="mono">${fmt(c.regFee)}</span>`) +
+    row("총 납입금액", c => `<strong class="mono" style="color:var(--blue)">${fmt(c.carPrice - c.discount + c.deliveryFee + c.mandatoryIns + c.regFee)}</strong>`) +
+    row("출고 일정", c => c.scheduleNote) +
+    row("지원 품목", c => SERVICE_LABELS.filter(([k]) => c.services[k]).map(([, l]) => l).join(", ")) +
+    `</tbody>`;
+
+  document.getElementById("compareMsgPreview").textContent = buildCompareMessage();
+}
+
+function renderAll() {
+  document.getElementById("modeCorp").classList.toggle("active", mode === "corp");
+  document.getElementById("modePersonal").classList.toggle("active", mode === "personal");
+  document.getElementById("tabSingle").classList.toggle("active", currentView === "single");
+  document.getElementById("tabCompare").classList.toggle("active", currentView === "compare");
+  document.getElementById("singleView").classList.toggle("hidden", currentView !== "single");
+  document.getElementById("compareView").classList.toggle("hidden", currentView !== "compare");
+
+  renderCarStrip();
+  renderForm();
+  renderPreview();
+  renderCompare();
+}
+
+function selectMsg(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand("copy");
+    showToast("전체 선택 및 복사했어요!");
+  } catch {
+    showToast("전체 선택됐어요! 복사 버튼을 눌러 주세요.");
+  }
+}
+
+function downloadInfographic() {
+  const c = getActive();
+  const canvas = document.getElementById("exportCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1400;
+  // Build table rows
+  const rows = [
+    ["차량 가격", fmt(c.carPrice), c.discount > 0 ? fmt(c.discount) + " 할인" : "할인 없음", "#1A1D24"],
+  ];
+  if (mode === "corp" && c.corpPromo) rows.push(["현장관리법인 할인", "200,000원", "조건 충족 시 추가", "#C93B3B"]);
+  rows.push(["탁송료 (" + c.deliveryRegion + ")", fmt(c.deliveryFee), c.deliverySupport ? "출고 후 " + fmt(c.deliverySupport) + " 지원" : "별도", c.deliverySupport ? "#C93B3B" : "#1A1D24"]);
+  if (c.regSupport) rows.push(["번호판+등록대행", fmt(c.regSupport), "전액 지원", "#C93B3B"]);
+  rows.push(["예상 등록비", fmt(c.regFee), "등록지 기준", "#1A1D24"]);
+  rows.push(["임시번호판 의무보험", fmt(c.mandatoryIns), "별도", "#1A1D24"]);
+  SERVICE_LABELS.forEach(([k, label]) => {
+    if (c.services[k]) rows.push([label, "장착 / 제공", "지원", "#1D5FB8"]);
+  });
+
+  const H = 480 + rows.length * 64;
+  canvas.height = H;
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#1A1D24";
+  ctx.font = "bold 42px Pretendard, sans-serif";
+  ctx.fillText(c.title + " 안내", 56, 82);
+
+  ctx.fillStyle = "#F3F6FA";
+  ctx.fillRect(56, 108, W - 112, 46);
+  ctx.fillStyle = "#183354";
+  ctx.font = "22px Pretendard, sans-serif";
+  const total = c.carPrice - c.discount + c.deliveryFee + c.mandatoryIns + c.regFee;
+  ctx.fillText(`옵션: ${c.option}  |  차량가 ${fmt(c.carPrice)}  |  등록비 포함 ${fmt(total)}`, 74, 139);
+
+  // Table header
+  let y = 185;
+  ctx.fillStyle = "#183354";
+  ctx.fillRect(56, y, W - 112, 56);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 24px Pretendard, sans-serif";
+  ctx.fillText("한눈에 보는 비용 및 지원사항", 80, y + 37);
+  y += 56;
+
+  ctx.fillStyle = "#E8EEF5";
+  ctx.fillRect(56, y, W - 112, 46);
+  ctx.fillStyle = "#1A1D24";
+  ctx.font = "bold 20px Pretendard, sans-serif";
+  ctx.fillText("구분", 80, y + 30);
+  ctx.fillText("금액 / 내용", 560, y + 30);
+  ctx.fillText("지원", 1020, y + 30);
+  y += 46;
+
+  rows.forEach((r, i) => {
+    ctx.fillStyle = i % 2 === 0 ? "#FFFFFF" : "#FAFBFD";
+    ctx.fillRect(56, y, W - 112, 62);
+    ctx.strokeStyle = "#DCE4EE";
+    ctx.strokeRect(56, y, W - 112, 62);
+    ctx.fillStyle = "#1A1D24";
+    ctx.font = "20px Pretendard, sans-serif";
+    ctx.fillText(r[0], 80, y + 38);
+    ctx.fillText(r[1], 560, y + 38);
+    ctx.fillStyle = r[3];
+    ctx.font = "bold 20px Pretendard, sans-serif";
+    ctx.fillText(r[2], 1020, y + 38);
+    y += 62;
+  });
+
+  // Note box
+  y += 24;
+  ctx.fillStyle = "#F1F6FC";
+  ctx.fillRect(56, y, W - 112, 74);
+  ctx.strokeStyle = "#8AB4E8";
+  ctx.strokeRect(56, y, W - 112, 74);
+  ctx.fillStyle = "#183354";
+  ctx.font = "19px Pretendard, sans-serif";
+  ctx.fillText("※ " + c.scheduleNote.slice(0, 68), 76, y + 44);
+  y += 104;
+
+  // Footer
+  ctx.fillStyle = "#183354";
+  ctx.font = "bold 18px Pretendard, sans-serif";
+  ctx.fillText("현대자동차 어등대리점  |  김성빈 카마스터 010-6279-1680  |  qlsl1688@naver.com", 56, y + 10);
+
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `${c.shortName.replace(/\s+/g, "_")}_안내표.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("안내표 이미지를 저장했어요!");
+}
+
+renderAll();
+</script>
+</body>
+</html>
