@@ -1096,7 +1096,7 @@ function buildReplyMessage() {
   }
   if (details.length) {
     details.forEach(o => lines.push(o[soft ? "soft" : "standard"]));
-  } else {
+  } else if (!memo) {
     lines.push(soft ? "궁금하신 부분은 제가 하나하나 확인해서 알려드릴게요." : "문의 주신 내용은 제가 직접 확인해서 다시 안내드리겠습니다.");
   }
   lines.push(``);
