@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>견적 안내 스튜디오</title>
+<title>라라톡</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F2747">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="라라톡">
 <style>
   :root {
     --bg: #F3F6FA;
@@ -397,7 +403,7 @@
 <header>
   <div class="head-top">
     <div class="brand">
-      <h1>견적 안내 스튜디오</h1>
+      <h1>라라톡</h1>
       <span>현대자동차 어등대리점 · 김성빈 카마스터</span>
     </div>
     <div class="mode-pill" role="group" aria-label="고객 유형">
@@ -415,7 +421,7 @@
       <span id="carCountBadge" style="font-size:12px;color:var(--blue)"></span>
     </div>
     <div class="car-strip" id="carStrip"></div>
-    <a class="btn-prompt" href="prompt:새 견적서 사진 보낼게요. 견적 안내 스튜디오에 추가하고 고객 안내 만들어 주세요.">
+    <a class="btn-prompt" href="prompt:새 견적서 사진 보낼게요. 라라톡에 추가하고 고객 안내 만들어 주세요.">
       📸 새 견적서 사진 라라에게 보내기
     </a>
   </div>
@@ -1018,6 +1024,13 @@ function downloadInfographic() {
 }
 
 renderAll();
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
