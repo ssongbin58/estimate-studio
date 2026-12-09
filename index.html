@@ -181,7 +181,7 @@
   /* View tabs */
   .view-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -193,9 +193,9 @@
     border: 0;
     background: transparent;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 9px 4px;
+    padding: 9px 2px;
     white-space: nowrap;
     border-radius: 9px;
     cursor: pointer;
@@ -396,6 +396,233 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- 라라 채팅 ---------- */
+  .chat-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (min-width: 880px) {
+    .chat-layout { grid-template-columns: 340px 1fr; }
+  }
+  .chat-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 162px);
+    height: calc(100dvh - 162px);
+    min-height: 420px;
+    margin-bottom: 12px;
+  }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+  .chat-ava {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #1D5FB8, #0F2747);
+    color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; flex: 0 0 auto;
+  }
+  .chat-head-main { flex: 1 1 auto; min-width: 0; }
+  .chat-head-main b { display: block; font-size: 14.5px; }
+  .chat-head-main small {
+    display: block; font-size: 11.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .chat-head-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn:disabled { opacity: .45; cursor: default; }
+  .chat-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 12px 6px;
+    background: var(--bg);
+  }
+  .day-div { text-align: center; margin: 4px 0 12px; }
+  .day-div span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .msg { display: flex; gap: 7px; align-items: flex-start; margin-bottom: 12px; }
+  .msg.me { justify-content: flex-end; }
+  .msg .who {
+    width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+    background: linear-gradient(135deg, #1D5FB8, #0F2747);
+    color: #FFFFFF; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .msg .col { max-width: 82%; min-width: 0; }
+  .msg.me .col { display: flex; flex-direction: column; align-items: flex-end; }
+  .bubble {
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .msg.her .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top-left-radius: 5px;
+  }
+  .msg.me .bubble {
+    background: #1D5FB8;
+    color: #FFFFFF;
+    border-top-right-radius: 5px;
+  }
+  .msg-meta {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 4px; font-size: 11px; color: var(--muted);
+  }
+  .st {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700;
+  }
+  .st.pending {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .st.pending::before {
+    content: "";
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--muted);
+    animation: chatPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes chatPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .st.done { background: var(--blue-soft); color: var(--blue); }
+  .st.failed { background: var(--red-soft); color: var(--red); }
+  .chat-empty {
+    text-align: center; color: var(--muted);
+    font-size: 12.5px; line-height: 1.7; padding: 30px 12px;
+  }
+  .chat-empty b { display: block; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+  .chat-empty a { color: var(--blue); }
+  .chat-hint { text-align: center; font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
+  .chat-warn {
+    background: var(--red-soft);
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 0 0 12px;
+  }
+  .chat-composer {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 7px;
+    align-items: flex-end;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  #chatInput {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 42px;
+    max-height: 160px;
+    resize: none;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  #chatInput:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  .chat-send {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #1D5FB8;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chat-send:disabled { opacity: .45; cursor: default; }
+
+  /* 연결 설정 */
+  .set-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: transparent; border: 0; padding: 0;
+    font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text);
+    text-align: left; cursor: pointer;
+  }
+  .set-toggle .chev { font-size: 10px; color: var(--muted); transition: transform .15s ease; }
+  .set-toggle.open .chev { transform: rotate(180deg); }
+  .set-body { display: none; margin-top: 12px; }
+  .set-body.open { display: block; }
+  .token-row { display: flex; gap: 6px; align-items: stretch; }
+  .token-row input { flex: 1 1 auto; min-width: 0; }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    flex: 0 0 auto;
+  }
+  .set-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .set-btns .btn-primary, .set-btns .btn-secondary { padding: 10px; font-size: 12.5px; }
+  .set-status { font-size: 12px; line-height: 1.55; margin-top: 9px; color: var(--muted); word-break: break-word; }
+  .set-status.ok { color: #1D7A46; }
+  .set-status.err { color: var(--red); }
+  @media (prefers-color-scheme: dark) { .set-status.ok { color: #3FB950; } }
+  .help-list { font-size: 12.5px; line-height: 1.75; margin: 0; padding-left: 17px; }
+  .help-list li { margin-bottom: 3px; }
+  .help-list code {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 11.5px;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -432,6 +659,7 @@
     <button id="tabSingle" class="active" onclick="setView('single')">단일 안내</button>
     <button id="tabCompare" onclick="setView('compare')">차종 비교</button>
     <button id="tabReply" onclick="setView('reply')">답문의</button>
+    <button id="tabLara" onclick="setView('lara')">라라 채팅</button>
   </div>
 
   <!-- SINGLE VIEW -->
@@ -585,6 +813,74 @@
       </div>
     </div>
   </div>
+  <!-- LARA CHAT VIEW -->
+  <div id="laraView" class="chat-layout hidden">
+    <div>
+      <div class="card">
+        <button class="set-toggle" id="setToggle" onclick="toggleChatSettings()" aria-expanded="false" aria-controls="setBody" type="button">
+          <span>연결 설정</span>
+          <span class="chev">▼</span>
+        </button>
+        <div class="set-body" id="setBody">
+          <div class="field">
+            <label>대화 저장소 (비공개)</label>
+            <input id="chatRepo" class="mono" placeholder="ssongbin58/laratalk-inbox" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="chatDirty()">
+          </div>
+          <div class="field">
+            <label>GitHub 토큰 (PAT)</label>
+            <div class="token-row">
+              <input id="chatToken" type="password" class="mono" placeholder="github_pat_..." autocomplete="new-password" autocapitalize="off" spellcheck="false" oninput="chatDirty()">
+              <button class="mini-btn" id="chatTokenEye" onclick="chatToggleToken()" type="button" aria-label="토큰 표시">표시</button>
+            </div>
+          </div>
+          <div class="set-btns">
+            <button class="btn-primary" onclick="chatSaveSettings()" type="button">저장</button>
+            <button class="btn-secondary" onclick="chatClearSettings()" type="button">저장 정보 삭제</button>
+          </div>
+          <div class="set-btns" style="grid-template-columns:1fr;margin-top:8px">
+            <button class="btn-prompt" style="margin:0" onclick="chatTest(false)" type="button">🔌 연결 테스트</button>
+          </div>
+          <div class="set-status" id="chatSetStatus"></div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px">
+            토큰은 이 브라우저(localStorage)에만 저장되고 라라톡 코드에는 들어가지 않아요.
+            대화는 위의 비공개 저장소에만 쌓이고, 공개 저장소는 연결을 막아 둡니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title"><span>토큰 만드는 법</span></div>
+        <ol class="help-list">
+          <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b></li>
+          <li><b>Repository access</b> → Only select repositories → <code>laratalk-inbox</code></li>
+          <li><b>Permissions</b> → Repository permissions → <b>Contents</b>: <b>Read and write</b></li>
+          <li>만든 토큰을 위 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b></li>
+        </ol>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px">
+          답장은 라라가 저장소를 주기적으로 확인해서 올라옵니다(5분 안팎). 새 답장은 30초마다 자동으로 확인해요.
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-head">
+        <div class="chat-ava">라</div>
+        <div class="chat-head-main">
+          <b>라라</b>
+          <small id="chatHeadStatus">연결 설정이 필요해요</small>
+        </div>
+        <div class="chat-head-actions">
+          <button class="icon-btn" id="chatRefreshBtn" onclick="chatRefresh(true)" title="새로고침" aria-label="새로고침" type="button">↻</button>
+          <button class="icon-btn" onclick="toggleChatSettings(true)" title="연결 설정" aria-label="연결 설정" type="button">⚙</button>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-composer">
+        <textarea id="chatInput" rows="1" placeholder="라라에게 업무 요청을 적어 주세요" oninput="chatAutoGrow(this)"></textarea>
+        <button class="chat-send" id="chatSendBtn" onclick="chatSend()" type="button">전송</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Add Car Modal -->
@@ -735,6 +1031,7 @@ function setView(v) {
   currentView = v;
   sessionStorage.setItem("est_view", v);
   renderAll();
+  chatOnViewChange();
 }
 function selectCar(id) {
   activeId = id;
@@ -1169,10 +1466,12 @@ function renderAll() {
   document.getElementById("tabSingle").classList.toggle("active", currentView === "single");
   document.getElementById("tabCompare").classList.toggle("active", currentView === "compare");
   document.getElementById("tabReply").classList.toggle("active", currentView === "reply");
+  document.getElementById("tabLara").classList.toggle("active", currentView === "lara");
   document.getElementById("singleView").classList.toggle("hidden", currentView !== "single");
   document.getElementById("compareView").classList.toggle("hidden", currentView !== "compare");
   document.getElementById("replyView").classList.toggle("hidden", currentView !== "reply");
-  document.getElementById("carCard").classList.toggle("hidden", currentView === "reply");
+  document.getElementById("laraView").classList.toggle("hidden", currentView !== "lara");
+  document.getElementById("carCard").classList.toggle("hidden", currentView === "reply" || currentView === "lara");
 
   renderCarStrip();
   renderForm();
@@ -1291,8 +1590,659 @@ function downloadInfographic() {
   showToast("안내표 이미지를 저장했어요!");
 }
 
+/* ---------- 라라 채팅 : GitHub 비공개 저장소 동기화 ---------- */
+const CHAT_DEFAULT_REPO = "ssongbin58/laratalk-inbox";
+const CHAT_FILE_PATH = "chat/messages.json";
+const CHAT_POLL_MS = 30000;
+const CHAT_LATE_MS = 5 * 60 * 1000;
+const CHAT_KEY_REPO = "lara_chat_repo";
+const CHAT_KEY_TOKEN = "lara_chat_token";
+
+const chat = {
+  repo: CHAT_DEFAULT_REPO,
+  token: "",
+  branch: "",
+  isPrivate: null,
+  verifiedRepo: "",
+  messages: [],
+  sha: null,
+  loading: false,
+  sending: false,
+  pendingLocal: null,
+  pollTimer: null,
+  lastSync: null,
+  error: "",
+  blocked: false,
+  probed: false,
+  settingsOpen: false
+};
+
+function chatEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+function chatSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function chatNewId() {
+  return "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+}
+function chatParseRepo(v) {
+  const m = String(v || "").trim().match(/^([A-Za-z0-9][A-Za-z0-9-_.]*)\/([A-Za-z0-9._-]+)$/);
+  if (!m) return null;
+  return { owner: m[1], name: m[2].replace(/\.git$/, "") };
+}
+function chatContentsUrl(p) {
+  return "https://api.github.com/repos/" + p.owner + "/" + p.name + "/contents/" + CHAT_FILE_PATH;
+}
+function chatConfigured() {
+  return !!(chat.token && chatParseRepo(chat.repo));
+}
+function b64EncodeUtf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+function b64DecodeUtf8(b64) {
+  const bin = atob(String(b64).replace(/\s+/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function chatHeaders() {
+  const h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (chat.token) h["Authorization"] = "Bearer " + chat.token;
+  return h;
+}
+async function chatRequest(method, url, body) {
+  let res;
+  try {
+    res = await fetch(url, {
+      method: method,
+      headers: chatHeaders(),
+      cache: "no-store",
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+  } catch (e) {
+    const err = new Error("네트워크에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.");
+    err.network = true;
+    throw err;
+  }
+  let data = null;
+  try { data = await res.json(); } catch { data = null; }
+  return { status: res.status, ok: res.ok, data: data };
+}
+function chatErrorOf(res, label) {
+  const st = res.status;
+  let msg;
+  if (st === 401) msg = "토큰이 올바르지 않아요. 만료됐는지, 잘 붙여넣었는지 확인해 주세요.";
+  else if (st === 403) msg = "토큰 권한이 부족해요. Contents: Read and write 권한을 확인해 주세요.";
+  else if (st === 404) msg = "저장소를 찾을 수 없어요. 이름과 토큰의 저장소 접근 권한을 확인해 주세요.";
+  else if (st === 409 || st === 422) msg = "방금 다른 곳에서 수정이 있었어요.";
+  else if (st === 429) msg = "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.";
+  else msg = "오류 " + st + ((res.data && res.data.message) ? ": " + res.data.message : "");
+  const e = new Error(label ? label + " " + msg : msg);
+  e.status = st;
+  return e;
+}
+
+function chatNormalize(m, i) {
+  if (!m || typeof m !== "object") return null;
+  const text = m.text == null ? "" : String(m.text);
+  if (!text.trim() && !m.id) return null;
+  const sender = (m.sender === "user" || m.role === "user") ? "user" : "lara";
+  const dt = m.createdAt ? new Date(m.createdAt) : new Date(NaN);
+  const createdAt = isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString();
+  const status = (m.status === "done" || m.status === "pending" || m.status === "failed") ? m.status : "";
+  return {
+    id: m.id ? String(m.id) : "m-" + createdAt + "-" + i,
+    sender: sender,
+    text: text,
+    createdAt: createdAt,
+    status: status,
+    replyTo: m.replyTo ? String(m.replyTo) : ""
+  };
+}
+function chatParseMessages(raw) {
+  let list = [];
+  try {
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed)) list = parsed;
+    else if (parsed && Array.isArray(parsed.messages)) list = parsed.messages;
+  } catch { list = []; }
+  return list.map(chatNormalize).filter(Boolean).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+}
+function chatMerge(a, b) {
+  const map = new Map();
+  (a || []).forEach(m => map.set(m.id, m));
+  (b || []).forEach(m => map.set(m.id, m));
+  return Array.from(map.values()).sort((x, y) => new Date(x.createdAt) - new Date(y.createdAt));
+}
+
+async function chatFetchRemote() {
+  const p = chatParseRepo(chat.repo);
+  if (!p) throw new Error("저장소 이름을 확인해 주세요. 예: ssongbin58/laratalk-inbox");
+  if (!chat.token) throw new Error("토큰을 먼저 저장해 주세요.");
+  let url = chatContentsUrl(p) + "?t=" + Date.now();
+  if (chat.branch) url += "&ref=" + encodeURIComponent(chat.branch);
+  const res = await chatRequest("GET", url, undefined);
+  if (res.status === 404) return { exists: false, sha: null, messages: [] };
+  if (!res.ok) throw chatErrorOf(res, "대화를 불러오지 못했어요.");
+  const sha = res.data && res.data.sha ? res.data.sha : null;
+  const raw = (res.data && res.data.encoding === "base64" && typeof res.data.content === "string")
+    ? b64DecodeUtf8(res.data.content) : "";
+  return { exists: true, sha: sha, messages: chatParseMessages(raw) };
+}
+async function chatPut(messages, sha, commitMessage) {
+  const p = chatParseRepo(chat.repo);
+  const body = {
+    message: commitMessage || "라라톡: 새 메시지",
+    content: b64EncodeUtf8(JSON.stringify({
+      app: "라라톡",
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      messages: messages
+    }, null, 2))
+  };
+  if (chat.branch) body.branch = chat.branch;
+  if (sha) body.sha = sha;
+  return await chatRequest("PUT", chatContentsUrl(p), body);
+}
+
+async function chatPushMessage(msg) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let cur = { sha: null, messages: [] };
+    try {
+      cur = await chatFetchRemote();
+    } catch (e) {
+      if (e.status === 401 || e.status === 403 || e.status === 404) throw e;
+      lastErr = e;
+    }
+    const merged = chatMerge(cur.messages, [msg]);
+    const res = await chatPut(merged, cur.sha, "라라톡: 새 메시지 1건");
+    if (res.status === 200 || res.status === 201) {
+      if (res.data && res.data.content && res.data.content.sha) chat.sha = res.data.content.sha;
+      return merged;
+    }
+    if (res.status === 409 || res.status === 422) {
+      lastErr = chatErrorOf(res, "");
+      await chatSleep(500 * (attempt + 1));
+      continue;
+    }
+    throw chatErrorOf(res, "메시지를 저장하지 못했어요.");
+  }
+  throw lastErr || new Error("저장소가 계속 충돌하고 있어요. 잠시 후 다시 시도해 주세요.");
+}
+
+/* --- 화면 --- */
+function chatFmtTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const h = d.getHours();
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return (h < 12 ? "오전 " : "오후 ") + h12 + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+function chatFmtDay(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) return "오늘";
+  const y = new Date(now.getTime() - 86400000);
+  if (d.toDateString() === y.toDateString()) return "어제";
+  const md = (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  return d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "년 " + md : md;
+}
+function chatStatusOf(m, doneIds, laraTimes) {
+  if (chat.pendingLocal && m.id === chat.pendingLocal.id) return "sending";
+  if (m.status === "failed") return "failed";
+  if (m.status === "done") return "done";
+  if (doneIds && doneIds.has(m.id)) return "done";
+  if (m.status === "pending") return "pending";
+  // status가 없는 예전 메시지: 뒤에 라라 답장이 있으면 완료로 본다
+  if (laraTimes && laraTimes.some(t => t > new Date(m.createdAt).getTime())) return "done";
+  return "pending";
+}
+function chatStatusChip(st) {
+  if (st === "sending") return '<span class="st pending">전송 중</span>';
+  if (st === "done") return '<span class="st done">✓ 답변 완료</span>';
+  if (st === "failed") return '<span class="st failed">전송 실패</span>';
+  return '<span class="st pending">처리 대기 중</span>';
+}
+
+function chatRender() {
+  const body = document.getElementById("chatBody");
+  if (!body) return;
+  let html = "";
+  const list = chatMerge(chat.messages, chat.pendingLocal ? [chat.pendingLocal] : []);
+  const doneIds = new Set(list.filter(m => m.sender === "lara" && m.replyTo).map(m => m.replyTo));
+  const laraTimes = list.filter(m => m.sender === "lara").map(m => new Date(m.createdAt).getTime()).filter(t => !isNaN(t));
+
+  if (chat.blocked) {
+    html += '<div class="chat-empty"><b>이 화면에서는 연결할 수 없어요</b>' +
+      '피클 미니앱 화면은 바깥 인터넷이 막혀 있어요.<br>' +
+      '브라우저에서 <a href="https://ssongbin58.github.io/estimate-studio/" target="_blank" rel="noopener">ssongbin58.github.io/estimate-studio</a> 를 열거나,<br>홈 화면에 설치한 라라톡에서 사용해 주세요.' +
+      '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="chatRetryProbe()" type="button">다시 확인</button></div>';
+  } else if (!chatConfigured()) {
+    html += '<div class="chat-empty"><b>라라와 대화를 시작해 볼까요?</b>' +
+      '왼쪽 <b>연결 설정</b>에 비공개 저장소와 GitHub 토큰을 넣으면<br>여기서 주고받은 글이 안전하게 저장돼요.' +
+      '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="toggleChatSettings(true)" type="button">연결 설정 열기</button></div>';
+  } else {
+    if (chat.isPrivate === false) {
+      html += '<div class="chat-warn">이 저장소는 <b>공개</b>로 되어 있어요. 고객·업무 대화가 누구에게나 보일 수 있어 전송을 막았습니다. 비공개 저장소로 바꾸거나 새로 만들어 주세요.</div>';
+    }
+    if (!list.length) {
+      html += '<div class="chat-empty"><b>아직 대화가 없어요</b>라라에게 업무 요청을 적어 보세요.<br>답장은 보통 5분 안에 올라옵니다.</div>';
+    }
+    let lastDay = "";
+    list.forEach(m => {
+      const day = chatFmtDay(m.createdAt);
+      if (day !== lastDay) {
+        html += '<div class="day-div"><span>' + chatEsc(day) + '</span></div>';
+        lastDay = day;
+      }
+      const mine = m.sender === "user";
+      const st = mine ? chatStatusChip(chatStatusOf(m, doneIds, laraTimes)) : "";
+      html += '<div class="msg ' + (mine ? "me" : "her") + '">' +
+        (mine ? "" : '<div class="who">라</div>') +
+        '<div class="col"><div class="bubble">' + chatEsc(m.text) + '</div>' +
+        '<div class="msg-meta">' + st + '<span>' + chatEsc(chatFmtTime(m.createdAt)) + '</span></div></div>' +
+        '</div>';
+    });
+    const waiting = list.filter(m => m.sender === "user" && chatStatusOf(m, doneIds, laraTimes) === "pending");
+    if (waiting.length && Date.now() - new Date(waiting[0].createdAt).getTime() > CHAT_LATE_MS) {
+      html += '<div class="chat-hint">아직 답장이 없어요 · 라라가 5분마다 확인해서 올려요</div>';
+    }
+  }
+  body.innerHTML = html;
+  chatRenderHead();
+  chatUpdateSendBtn();
+}
+function chatRenderHead() {
+  const el = document.getElementById("chatHeadStatus");
+  if (!el) return;
+  let text;
+  if (chat.blocked) text = "이 화면에서는 연결할 수 없어요";
+  else if (chat.loading) text = "불러오는 중…";
+  else if (chat.error) text = "연결 오류 · " + String(chat.error).slice(0, 44);
+  else if (!chatConfigured()) text = "연결 설정이 필요해요";
+  else if (chat.isPrivate === false) text = "공개 저장소라 전송을 막았어요";
+  else if (chat.lastSync) text = "새 답장 30초마다 확인 · " + chatFmtTime(chat.lastSync.toISOString()) + " 동기화";
+  else text = "라라 답장은 최대 5분";
+  el.textContent = text;
+}
+function chatUpdateSendBtn() {
+  const btn = document.getElementById("chatSendBtn");
+  if (btn) btn.disabled = !!chat.sending || !!chat.blocked;
+}
+function chatAutoGrow(ta) {
+  if (!ta) return;
+  ta.style.height = "auto";
+  ta.style.height = Math.min(Math.max(ta.scrollHeight, 42), 160) + "px";
+}
+function chatComposerPlaceholder() {
+  const ta = document.getElementById("chatInput");
+  if (!ta) return;
+  const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.innerWidth >= 880;
+  ta.placeholder = desktop
+    ? "라라에게 업무 요청을 적어 주세요 (Enter 전송 · Shift+Enter 줄바꿈)"
+    : "라라에게 업무 요청을 적어 주세요";
+}
+function chatScrollBottom(force) {
+  const body = document.getElementById("chatBody");
+  if (!body) return;
+  const near = body.scrollHeight - body.scrollTop - body.clientHeight < 140;
+  if (force || near) body.scrollTop = body.scrollHeight;
+}
+function chatSetStatus(msg, tone) {
+  const el = document.getElementById("chatSetStatus");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.className = "set-status" + (tone ? " " + tone : "");
+}
+function chatSetSettingsOpen(open) {
+  chat.settingsOpen = !!open;
+  const body = document.getElementById("setBody");
+  const btn = document.getElementById("setToggle");
+  if (body) body.classList.toggle("open", chat.settingsOpen);
+  if (btn) {
+    btn.classList.toggle("open", chat.settingsOpen);
+    btn.setAttribute("aria-expanded", String(chat.settingsOpen));
+  }
+}
+function toggleChatSettings(forceOpen) {
+  chatSetSettingsOpen(typeof forceOpen === "boolean" ? forceOpen : !chat.settingsOpen);
+}
+function chatToggleToken() {
+  const el = document.getElementById("chatToken");
+  const btn = document.getElementById("chatTokenEye");
+  if (!el) return;
+  const show = el.type === "password";
+  el.type = show ? "text" : "password";
+  if (btn) btn.textContent = show ? "숨김" : "표시";
+}
+function chatDirty() {
+  const r = document.getElementById("chatRepo");
+  const t = document.getElementById("chatToken");
+  chat.repo = r ? r.value.trim() : chat.repo;
+  chat.token = t ? t.value.trim() : chat.token;
+  if (chat.verifiedRepo && chat.verifiedRepo !== chat.repo) {
+    chat.verifiedRepo = "";
+    chat.isPrivate = null;
+  }
+  chatSetStatus("", "");
+  chatRenderHead();
+}
+
+/* --- 연결 --- */
+async function chatProbe() {
+  chat.probed = true;
+  try {
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch {} }, 7000) : null;
+    await fetch("https://api.github.com/zen", { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+    if (timer) clearTimeout(timer);
+    chat.blocked = false;
+  } catch (e) {
+    chat.blocked = true;
+  }
+  chatRender();
+  return !chat.blocked;
+}
+function chatRetryProbe() {
+  chat.probed = false;
+  chat.blocked = false;
+  chatRender();
+  chatEnter();
+}
+async function chatTest(quiet) {
+  if (chat.blocked) { chatSetStatus("이 화면에서는 바깥 인터넷에 연결할 수 없어요.", "err"); return false; }
+  const p = chatParseRepo(chat.repo);
+  if (!p) {
+    chatSetStatus("저장소는 owner/repo 형식으로 적어 주세요. 예: ssongbin58/laratalk-inbox", "err");
+    if (!quiet) chatSetSettingsOpen(true);
+    return false;
+  }
+  if (!chat.token) {
+    chatSetStatus("토큰을 붙여넣어 주세요.", "err");
+    if (!quiet) chatSetSettingsOpen(true);
+    return false;
+  }
+  chatSetStatus("확인 중…", "");
+  try {
+    const res = await chatRequest("GET", "https://api.github.com/repos/" + p.owner + "/" + p.name, undefined);
+    if (!res.ok) throw chatErrorOf(res, "저장소를 확인하지 못했어요.");
+    const data = res.data || {};
+    chat.branch = data.default_branch || "";
+    chat.isPrivate = data.private === true;
+    if (chat.isPrivate === false) {
+      chat.verifiedRepo = chat.repo;
+      chatSetStatus("⚠ 공개 저장소예요. 대화가 누구에게나 보일 수 있어 전송을 막았습니다. 비공개 저장소로 바꾸거나 새로 만들어 주세요.", "err");
+      return false;
+    }
+    const file = await chatFetchRemote();
+    chat.verifiedRepo = chat.repo;
+    chat.error = "";
+    chatSetStatus("연결됨 · 비공개 저장소 ✓ · 저장된 메시지 " + file.messages.length + "건" +
+      (file.exists ? "" : " (첫 메시지를 보내면 파일이 만들어져요)"), "ok");
+    chatRenderHead();
+    return true;
+  } catch (e) {
+    chat.isPrivate = null;
+    chat.verifiedRepo = "";
+    chatSetStatus(e && e.message ? e.message : "연결하지 못했어요.", "err");
+    chatRenderHead();
+    return false;
+  }
+}
+async function chatSaveSettings() {
+  const repoEl = document.getElementById("chatRepo");
+  const tokenEl = document.getElementById("chatToken");
+  const repo = (repoEl && repoEl.value.trim()) || CHAT_DEFAULT_REPO;
+  const token = (tokenEl && tokenEl.value.trim()) || "";
+  if (!chatParseRepo(repo)) {
+    chatSetStatus("저장소는 owner/repo 형식으로 적어 주세요. 예: ssongbin58/laratalk-inbox", "err");
+    chatSetSettingsOpen(true);
+    return;
+  }
+  if (!token) {
+    chatSetStatus("토큰을 붙여넣어 주세요.", "err");
+    chatSetSettingsOpen(true);
+    return;
+  }
+  try {
+    localStorage.setItem(CHAT_KEY_REPO, repo);
+    localStorage.setItem(CHAT_KEY_TOKEN, token);
+  } catch (e) {
+    chatSetStatus("이 브라우저에 저장하지 못했어요.", "err");
+    return;
+  }
+  chat.repo = repo;
+  chat.token = token;
+  chat.branch = "";
+  chat.verifiedRepo = "";
+  chat.isPrivate = null;
+  chat.messages = [];
+  chat.sha = null;
+  chat.lastSync = null;
+  chat.error = "";
+  chatSetStatus("저장했어요. 연결을 확인하는 중…", "");
+  const ok = await chatTest(true);
+  if (ok) {
+    chatSetSettingsOpen(false);
+    await chatRefresh(false);
+    chatStartPolling();
+    showToast("라라와 연결됐어요!");
+  } else {
+    chatSetSettingsOpen(true);
+  }
+  chatRender();
+}
+function chatClearSettings() {
+  try {
+    localStorage.removeItem(CHAT_KEY_REPO);
+    localStorage.removeItem(CHAT_KEY_TOKEN);
+  } catch {}
+  chatStopPolling();
+  chat.token = "";
+  chat.verifiedRepo = "";
+  chat.isPrivate = null;
+  chat.messages = [];
+  chat.sha = null;
+  chat.lastSync = null;
+  chat.error = "";
+  const t = document.getElementById("chatToken");
+  if (t) t.value = "";
+  chatSetStatus("저장된 토큰을 지웠어요. (GitHub에 만든 토큰은 직접 폐기해 주세요)", "");
+  chatSetSettingsOpen(true);
+  chatRender();
+}
+
+/* --- 새로고침 / 전송 --- */
+async function chatRefresh(manual) {
+  if (chat.loading || chat.sending) return;
+  if (chat.blocked) {
+    if (manual) showToast("이 화면에서는 연결할 수 없어요.");
+    return;
+  }
+  if (!chatConfigured()) {
+    chatRender();
+    if (manual) {
+      chatSetSettingsOpen(true);
+      showToast("저장소와 토큰을 먼저 저장해 주세요.");
+    }
+    return;
+  }
+  chat.loading = true;
+  const btn = document.getElementById("chatRefreshBtn");
+  if (btn) btn.disabled = true;
+  chatRenderHead();
+  try {
+    const cur = await chatFetchRemote();
+    chat.messages = cur.messages;
+    chat.sha = cur.sha;
+    chat.lastSync = new Date();
+    chat.error = "";
+  } catch (e) {
+    chat.error = e && e.message ? e.message : "불러오지 못했어요.";
+    if (manual) showToast("불러오지 못했어요. 설정을 확인해 주세요.");
+  } finally {
+    chat.loading = false;
+    if (btn) btn.disabled = false;
+    chatRender();
+    chatScrollBottom(false);
+  }
+}
+async function chatSend() {
+  if (chat.sending) return;
+  const ta = document.getElementById("chatInput");
+  if (!ta) return;
+  const text = ta.value.replace(/[ \t]+$/gm, "").replace(/\s+$/, "");
+  if (!text.trim()) return;
+  if (chat.blocked) { showToast("이 화면에서는 전송할 수 없어요."); return; }
+  if (!chatConfigured()) {
+    chatSetSettingsOpen(true);
+    chatSetStatus("먼저 저장소와 토큰을 저장해 주세요.", "err");
+    return;
+  }
+  if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
+    const ok = await chatTest(true);
+    if (!ok) { chatSetSettingsOpen(true); chatRender(); return; }
+  }
+  if (chat.isPrivate !== true) {
+    chatSetSettingsOpen(true);
+    chatRender();
+    showToast("공개 저장소에는 보낼 수 없어요.");
+    return;
+  }
+  const msg = { id: chatNewId(), sender: "user", text: text, createdAt: new Date().toISOString(), status: "pending", replyTo: "" };
+  chat.sending = true;
+  chat.pendingLocal = msg;
+  chatUpdateSendBtn();
+  chatRender();
+  chatScrollBottom(true);
+  let sent = false;
+  try {
+    const merged = await chatPushMessage(msg);
+    chat.messages = merged;
+    chat.lastSync = new Date();
+    chat.error = "";
+    sent = true;
+  } catch (e) {
+    // 응답을 못 받았어도 저장됐을 수 있어 한 번 더 확인한다
+    try {
+      const cur = await chatFetchRemote();
+      if (cur.messages.some(m => m.id === msg.id)) {
+        chat.messages = cur.messages;
+        chat.sha = cur.sha;
+        chat.lastSync = new Date();
+        chat.error = "";
+        sent = true;
+      }
+    } catch {}
+    if (!sent) {
+      chat.error = e && e.message ? e.message : "전송하지 못했어요.";
+      chat.pendingLocal = null;
+    }
+  }
+  chat.sending = false;
+  chat.pendingLocal = null;
+  chatUpdateSendBtn();
+  if (sent) {
+    ta.value = "";
+    chatAutoGrow(ta);
+    chatRender();
+    chatScrollBottom(true);
+    if (!chat.pollTimer) chatStartPolling();
+  } else {
+    chatRender();
+    showToast("전송하지 못했어요. 위 ⚙ 연결 상태를 확인해 주세요.");
+  }
+  ta.focus();
+}
+
+/* --- 자동 새로고침 --- */
+function chatStartPolling() {
+  chatStopPolling();
+  if (currentView !== "lara" || document.hidden) return;
+  if (chat.blocked || !chatConfigured()) return;
+  chat.pollTimer = setInterval(() => {
+    if (document.hidden || currentView !== "lara" || chat.sending) return;
+    chatRefresh(false);
+  }, CHAT_POLL_MS);
+}
+function chatStopPolling() {
+  if (chat.pollTimer) {
+    clearInterval(chat.pollTimer);
+    chat.pollTimer = null;
+  }
+}
+async function chatEnter() {
+  chatComposerPlaceholder();
+  chatRender();
+  if (!chat.probed) await chatProbe();
+  if (chat.blocked) { chatRender(); return; }
+  if (chatConfigured()) {
+    if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
+      const ok = await chatTest(true);
+      if (!ok) { chatSetSettingsOpen(true); chatRender(); return; }
+    }
+    chatSetSettingsOpen(false);
+    await chatRefresh(false);
+    chatStartPolling();
+  } else {
+    chatSetSettingsOpen(true);
+  }
+  chatScrollBottom(true);
+}
+function chatOnViewChange() {
+  if (currentView === "lara") {
+    chatEnter();
+  } else {
+    chatStopPolling();
+  }
+}
+function chatInit() {
+  try {
+    chat.repo = localStorage.getItem(CHAT_KEY_REPO) || CHAT_DEFAULT_REPO;
+    chat.token = localStorage.getItem(CHAT_KEY_TOKEN) || "";
+  } catch (e) {
+    chat.repo = CHAT_DEFAULT_REPO;
+    chat.token = "";
+  }
+  const repoEl = document.getElementById("chatRepo");
+  if (repoEl) repoEl.value = chat.repo;
+  const tokenEl = document.getElementById("chatToken");
+  if (tokenEl) tokenEl.value = chat.token;
+  chatSetSettingsOpen(!chatConfigured());
+  chatComposerPlaceholder();
+  chatRender();
+
+  const ta = document.getElementById("chatInput");
+  if (ta) {
+    ta.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      if (e.isComposing || e.keyCode === 229) return;
+      const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.innerWidth >= 880;
+      if (!e.shiftKey && desktop) {
+        e.preventDefault();
+        chatSend();
+      }
+    });
+    chatAutoGrow(ta);
+  }
+  window.addEventListener("resize", chatComposerPlaceholder);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) chatStopPolling();
+    else if (currentView === "lara") { chatRefresh(false); chatStartPolling(); }
+  });
+  if (currentView === "lara") chatEnter();
+}
+
 loadReplyState();
 renderAll();
+chatInit();
 </script>
 <script>
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
