@@ -1826,7 +1826,7 @@ function chatRender() {
       '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="chatRetryProbe()" type="button">다시 확인</button></div>';
   } else if (!chatConfigured()) {
     html += '<div class="chat-empty"><b>라라와 대화를 시작해 볼까요?</b>' +
-      '왼쪽 <b>연결 설정</b>에 비공개 저장소와 GitHub 토큰을 넣으면<br>여기서 주고받은 글이 안전하게 저장돼요.' +
+      '<b>연결 설정</b>에 비공개 저장소와 GitHub 토큰을 넣으면<br>여기서 주고받은 글이 안전하게 저장돼요.' +
       '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="toggleChatSettings(true)" type="button">연결 설정 열기</button></div>';
   } else {
     if (chat.isPrivate === false) {
@@ -1912,7 +1912,12 @@ function chatSetSettingsOpen(open) {
   }
 }
 function toggleChatSettings(forceOpen) {
-  chatSetSettingsOpen(typeof forceOpen === "boolean" ? forceOpen : !chat.settingsOpen);
+  const open = typeof forceOpen === "boolean" ? forceOpen : !chat.settingsOpen;
+  chatSetSettingsOpen(open);
+  if (open && chatConfigured() && chat.verifiedRepo === chat.repo && !chat.blocked) {
+    // 열 때 저장된 메시지 건수와 연결 상태를 새로 확인한다
+    chatTest(true);
+  }
 }
 function chatToggleToken() {
   const el = document.getElementById("chatToken");
@@ -1925,11 +1930,21 @@ function chatToggleToken() {
 function chatDirty() {
   const r = document.getElementById("chatRepo");
   const t = document.getElementById("chatToken");
-  chat.repo = r ? r.value.trim() : chat.repo;
-  chat.token = t ? t.value.trim() : chat.token;
-  if (chat.verifiedRepo && chat.verifiedRepo !== chat.repo) {
+  const nextRepo = r ? r.value.trim() : chat.repo;
+  const nextToken = t ? t.value.trim() : chat.token;
+  const repoChanged = nextRepo !== chat.repo;
+  chat.repo = nextRepo;
+  chat.token = nextToken;
+  if (repoChanged) {
+    // 저장소를 바꿔 적는 중: 이전 저장소에서 읽은 내용과 상태를 섞지 않는다
     chat.verifiedRepo = "";
     chat.isPrivate = null;
+    chat.messages = [];
+    chat.sha = null;
+    chat.lastSync = null;
+    chat.error = "";
+    chatStopPolling();
+    chatRender();
   }
   chatSetStatus("", "");
   chatRenderHead();
@@ -2073,6 +2088,10 @@ async function chatRefresh(manual) {
       showToast("저장소와 토큰을 먼저 저장해 주세요.");
     }
     return;
+  }
+  if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
+    const ok = await chatTest(true);
+    if (!ok) { chatRender(); return; }
   }
   chat.loading = true;
   const btn = document.getElementById("chatRefreshBtn");
