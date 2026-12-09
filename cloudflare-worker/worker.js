@@ -579,6 +579,22 @@ async function clearSession(env) {
   } catch {}
 }
 
+/**
+ * 세션이 끝났다는 응답을 받았을 때 지운다.
+ * 단, 그 사이 다른 요청이 새 토큰으로 갱신해 두었다면 지우지 않는다(방금 산 세션을 뺏지 않게).
+ */
+async function clearSessionIfStale(env, attemptedToken) {
+  let cur = null;
+  try {
+    cur = await loadSession(env);
+  } catch {}
+  if (!cur || !attemptedToken || cur.login_session_token === attemptedToken) {
+    await clearSession(env);
+    return true;
+  }
+  return false;
+}
+
 function apiFor(env, session) {
   return new PickleApi({
     baseUrl: env.LARATALK_BASE_URL || DEFAULT_BASE_URL,
@@ -919,10 +935,10 @@ async function handle(request, env, url, cors) {
       } catch (e) {
         out.session_error = e && e.detail ? String(e.detail) : String((e && e.message) || e);
         if (e && e.signedOut) {
-          await clearSession(env);
-          out.connected = false;
-          out.room = null;
-          out.signed_out = true;
+          const cleared = await clearSessionIfStale(env, api.loginSessionToken);
+          out.connected = !cleared;
+          out.room = cleared ? null : out.room;
+          out.signed_out = cleared;
         }
       }
     }
@@ -1112,8 +1128,17 @@ async function handle(request, env, url, cors) {
 
   const fail = async (e) => {
     if (e && e.signedOut) {
-      await clearSession(env);
-      return R({ ok: false, error: 'signed_out', message: '로그인 세션이 끝났어요. 다시 연결해 주세요.' }, 401);
+      const cleared = await clearSessionIfStale(env, api.loginSessionToken);
+      return R(
+        {
+          ok: false,
+          error: cleared ? 'signed_out' : 'retry',
+          message: cleared
+            ? '로그인 세션이 끝났어요. 다시 연결해 주세요.'
+            : '세션이 방금 갱신됐어요. 다시 확인합니다.',
+        },
+        401,
+      );
     }
     return R({ ok: false, error: 'pickle_failed', message: (e && e.message) || '피클 요청에 실패했습니다' }, 502);
   };
