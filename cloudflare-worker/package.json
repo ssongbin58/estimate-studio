@@ -1,0 +1,10 @@
+{
+  "name": "laratalk-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "라라톡 웹 브리지 — Cloudflare Worker (의존성 없음). 이 파일은 테스트용이며 Worker 배포에는 필요하지 않습니다.",
+  "scripts": {
+    "test": "node test/worker.test.mjs"
+  }
+}

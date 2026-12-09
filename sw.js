@@ -1,5 +1,5 @@
 /* 라라톡 (견적 안내 스튜디오) - minimal service worker for PWA installability */
-const CACHE = 'lalatalk-v3';
+const CACHE = 'lalatalk-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

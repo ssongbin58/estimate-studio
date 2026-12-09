@@ -396,7 +396,7 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* ---------- 라라 채팅 ---------- */
+  /* ---------- 라라 채팅 (Cloudflare Worker 실시간 브리지) ---------- */
   .chat-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -404,35 +404,51 @@
     align-items: start;
   }
   @media (min-width: 880px) {
-    .chat-layout { grid-template-columns: 340px 1fr; }
+    .chat-layout { grid-template-columns: 330px 1fr; }
   }
+  /* 웜 크림 · 네이비 (고객관리센터와 한 세트) */
   .chat-shell {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+    --chat-bg: #FAF6EC;
+    --chat-card: #FFFDF8;
+    --chat-line: #E7DFCB;
+    --chat-navy: #0F2747;
+    --chat-gold: #EBB838;
+    background: var(--chat-card);
+    border: 1px solid var(--chat-line);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(15, 39, 71, 0.08);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 162px);
-    height: calc(100dvh - 162px);
-    min-height: 420px;
+    height: calc(100vh - 172px);
+    height: calc(100dvh - 172px);
+    min-height: 460px;
     margin-bottom: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chat-shell {
+      --chat-bg: #12161D;
+      --chat-card: #171D26;
+      --chat-line: #2A3140;
+      --chat-navy: #24405F;
+      --chat-gold: #EBB838;
+    }
   }
   .chat-head {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 9px 12px;
-    background: var(--surface-sub);
-    border-bottom: 1px solid var(--border);
+    background: var(--chat-card);
+    border-bottom: 1px solid var(--chat-line);
     flex: 0 0 auto;
   }
   .chat-ava {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(135deg, #1D5FB8, #0F2747);
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #1E3A63, var(--chat-navy));
     color: #FFFFFF; display: flex; align-items: center; justify-content: center;
     font-size: 15px; font-weight: 800; flex: 0 0 auto;
+    box-shadow: 0 2px 6px rgba(15, 39, 71, 0.25);
   }
   .chat-head-main { flex: 1 1 auto; min-width: 0; }
   .chat-head-main b { display: block; font-size: 14.5px; }
@@ -442,8 +458,8 @@
   }
   .chat-head-actions { display: flex; gap: 6px; flex: 0 0 auto; }
   .icon-btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 1px solid var(--chat-line);
+    background: var(--chat-card);
     color: var(--text);
     border-radius: 9px;
     padding: 6px 9px;
@@ -460,12 +476,12 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 12px 12px 6px;
-    background: var(--bg);
+    background: var(--chat-bg);
   }
   .day-div { text-align: center; margin: 4px 0 12px; }
   .day-div span {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--chat-card);
+    border: 1px solid var(--chat-line);
     color: var(--muted);
     font-size: 11px;
     font-weight: 600;
@@ -476,88 +492,82 @@
   .msg.me { justify-content: flex-end; }
   .msg .who {
     width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
-    background: linear-gradient(135deg, #1D5FB8, #0F2747);
+    background: linear-gradient(135deg, #1E3A63, var(--chat-navy));
     color: #FFFFFF; font-size: 12px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; margin-top: 2px;
   }
-  .msg .col { max-width: 82%; min-width: 0; }
+  .msg .col { max-width: 84%; min-width: 0; }
   .msg.me .col { display: flex; flex-direction: column; align-items: flex-end; }
+  .msg.wide .col { max-width: 100%; width: 100%; }
   .bubble {
     padding: 9px 12px;
     border-radius: 14px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.52;
     white-space: pre-wrap;
     word-break: break-word;
     overflow-wrap: anywhere;
   }
+  .bubble + .bubble { margin-top: 5px; }
+  .bubble b { font-weight: 700; }
+  .bubble code {
+    background: rgba(15, 39, 71, .07);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .bubble a { color: #1D5FB8; text-decoration: underline; }
   .msg.her .bubble {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--chat-card);
+    border: 1px solid var(--chat-line);
     border-top-left-radius: 5px;
+    color: var(--text);
   }
   .msg.me .bubble {
-    background: #1D5FB8;
+    background: var(--chat-navy);
     color: #FFFFFF;
     border-top-right-radius: 5px;
   }
+  .msg.me .bubble code { background: rgba(255,255,255,.16); }
+  .msg.me .bubble a { color: #D6E6FF; }
   .msg-meta {
     display: flex; align-items: center; gap: 6px;
     margin-top: 4px; font-size: 11px; color: var(--muted);
   }
-  .st {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 1px 7px; border-radius: 999px;
-    font-size: 10.5px; font-weight: 700;
-  }
-  .st.pending {
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
+  .st { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  .st.pending { background: var(--surface-sub); border: 1px solid var(--border); color: var(--muted); }
   .st.pending::before {
-    content: "";
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--muted);
-    animation: chatPulse 1.4s ease-in-out infinite;
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--muted); animation: chatPulse 1.4s ease-in-out infinite;
   }
   @keyframes chatPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
   .st.done { background: var(--blue-soft); color: var(--blue); }
   .st.failed { background: var(--red-soft); color: var(--red); }
   .chat-empty {
     text-align: center; color: var(--muted);
-    font-size: 12.5px; line-height: 1.7; padding: 30px 12px;
+    font-size: 12.5px; line-height: 1.7; padding: 26px 12px;
   }
   .chat-empty b { display: block; color: var(--text); font-size: 14px; margin-bottom: 6px; }
   .chat-empty a { color: var(--blue); }
   .chat-hint { text-align: center; font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
-  .chat-warn {
-    background: var(--red-soft);
-    border: 1px solid var(--red);
-    color: var(--red);
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12px;
-    line-height: 1.55;
-    margin: 0 0 12px;
-  }
   .chat-composer {
     flex: 0 0 auto;
     display: flex;
     gap: 7px;
     align-items: flex-end;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    background: var(--chat-card);
+    border-top: 1px solid var(--chat-line);
   }
-  #chatInput {
+  #wbInput {
     flex: 1 1 auto;
     min-width: 0;
     min-height: 42px;
     max-height: 160px;
     resize: none;
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
+    border: 1px solid var(--chat-line);
+    background: var(--chat-bg);
     color: var(--text);
     border-radius: 12px;
     padding: 10px 12px;
@@ -565,22 +575,89 @@
     font-size: 14px;
     line-height: 1.5;
   }
-  #chatInput:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  #wbInput:focus { outline: 2px solid var(--chat-navy); outline-offset: -1px; }
   .chat-send {
-    flex: 0 0 auto;
-    height: 42px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 12px;
-    background: #1D5FB8;
-    color: #FFFFFF;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
+    flex: 0 0 auto; height: 42px; padding: 0 16px;
+    border: 0; border-radius: 12px;
+    background: var(--chat-navy); color: #FFFFFF;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .chat-send:disabled { opacity: .45; cursor: default; }
-
+  .wb-cam {
+    flex: 0 0 auto; height: 42px; width: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; cursor: pointer;
+  }
+  /* 첨부 그림 · 파일 */
+  .md-img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 11px;
+    margin-top: 6px;
+    border: 1px solid var(--chat-line);
+    background: var(--chat-card);
+    cursor: zoom-in;
+    object-fit: cover;
+  }
+  .file-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 6px; padding: 7px 11px;
+    border: 1px solid var(--chat-line);
+    background: var(--chat-card);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 12.5px;
+    text-decoration: none;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .file-chip b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 붙이기 전 대기 중인 사진 */
+  .att-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; background: var(--chat-card); }
+  .att-row:empty { display: none; }
+  .att-chip {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--chat-line);
+    background: var(--chat-bg);
+    border-radius: 10px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    max-width: 190px;
+  }
+  .att-chip img { width: 30px; height: 30px; object-fit: cover; border-radius: 6px; }
+  .att-chip .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att-chip button {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 13px; cursor: pointer; padding: 0 2px; line-height: 1;
+  }
+  .att-chip.up { opacity: .7; }
+  /* 카드(선택지) */
+  .req-card {
+    background: var(--chat-card);
+    border: 1px solid var(--chat-line);
+    border-left: 4px solid var(--chat-gold);
+    border-radius: 12px;
+    padding: 11px 12px;
+    max-width: 100%;
+  }
+  .req-q { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .req-opts { display: flex; flex-direction: column; gap: 6px; }
+  .req-opt {
+    text-align: left;
+    border: 1px solid var(--chat-line);
+    background: var(--chat-bg);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .req-opt:hover { border-color: var(--chat-navy); }
+  .req-opt:disabled { opacity: .5; cursor: default; }
+  .req-done { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   /* 연결 설정 */
   .set-toggle {
     width: 100%;
@@ -613,14 +690,74 @@
   .set-status.ok { color: #1D7A46; }
   .set-status.err { color: var(--red); }
   @media (prefers-color-scheme: dark) { .set-status.ok { color: #3FB950; } }
-  .help-list { font-size: 12.5px; line-height: 1.75; margin: 0; padding-left: 17px; }
-  .help-list li { margin-bottom: 3px; }
-  .help-list code {
+  .wb-sec {
+    border-top: 1px dashed var(--border);
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .wb-sec-title { font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+  .wb-help { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .wb-help code, .help-list code {
     background: var(--surface-sub);
     border: 1px solid var(--border);
     border-radius: 5px;
     padding: 1px 5px;
     font-size: 11.5px;
+  }
+  .wb-session {
+    width: 100%;
+    min-height: 74px;
+    max-height: 160px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 8px 9px;
+    margin-bottom: 8px;
+  }
+  .wb-room {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--blue-soft);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    margin-bottom: 9px;
+  }
+  .wb-room .dot { width: 7px; height: 7px; border-radius: 50%; background: #1D7A46; flex: 0 0 auto; }
+  .help-list { font-size: 12.5px; line-height: 1.75; margin: 0; padding-left: 17px; }
+  .help-list li { margin-bottom: 3px; }
+  /* 사진 크게 보기 */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(8, 14, 24, .92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 88vh; border-radius: 10px; background: #fff; }
+  .lb .x {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 14px;
+    border: 0; border-radius: 999px;
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,.16);
+    color: #fff; font-size: 17px; cursor: pointer;
+  }
+  .lb .cap {
+    position: absolute;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: 0; right: 0;
+    text-align: center;
+    color: #D8E0EC;
+    font-size: 12px;
   }
 
   .hidden { display: none !important; }
@@ -813,73 +950,100 @@
       </div>
     </div>
   </div>
-  <!-- LARA CHAT VIEW -->
+  <!-- LARA CHAT VIEW (Cloudflare Worker 실시간 브리지) -->
   <div id="laraView" class="chat-layout hidden">
     <div>
       <div class="card">
-        <button class="set-toggle" id="setToggle" onclick="toggleChatSettings()" aria-expanded="false" aria-controls="setBody" type="button">
+        <button class="set-toggle" id="wbSetToggle" onclick="wbToggleSettings()" aria-expanded="false" aria-controls="wbSetBody" type="button">
           <span>연결 설정</span>
           <span class="chev">▼</span>
         </button>
-        <div class="set-body" id="setBody">
+        <div class="set-body" id="wbSetBody">
           <div class="field">
-            <label>대화 저장소 (비공개)</label>
-            <input id="chatRepo" class="mono" placeholder="ssongbin58/laratalk-inbox" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="chatDirty()">
+            <label>Worker 주소</label>
+            <input id="wbUrl" class="mono" placeholder="https://laratalk.내계정.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="wbSettingsDirty()">
           </div>
           <div class="field">
-            <label>GitHub 토큰 (PAT)</label>
+            <label>접속 PIN</label>
             <div class="token-row">
-              <input id="chatToken" type="password" class="mono" placeholder="github_pat_..." autocomplete="new-password" autocapitalize="off" spellcheck="false" oninput="chatDirty()">
-              <button class="mini-btn" id="chatTokenEye" onclick="chatToggleToken()" type="button" aria-label="토큰 표시">표시</button>
+              <input id="wbPin" type="password" class="mono" placeholder="Worker에 넣은 비밀번호" autocomplete="new-password" autocapitalize="off" spellcheck="false" oninput="wbSettingsDirty()">
+              <button class="mini-btn" id="wbPinEye" onclick="wbTogglePin()" type="button" aria-label="PIN 표시">표시</button>
             </div>
           </div>
           <div class="set-btns">
-            <button class="btn-primary" onclick="chatSaveSettings()" type="button">저장</button>
-            <button class="btn-secondary" onclick="chatClearSettings()" type="button">저장 정보 삭제</button>
+            <button class="btn-primary" onclick="wbSave()" type="button">저장·연결</button>
+            <button class="btn-secondary" onclick="wbClear()" type="button">저장 정보 삭제</button>
           </div>
-          <div class="set-btns" style="grid-template-columns:1fr;margin-top:8px">
-            <button class="btn-prompt" style="margin:0" onclick="chatTest(false)" type="button">🔌 연결 테스트</button>
+          <div class="set-status" id="wbStatus"></div>
+
+          <!-- 아직 피클에 연결되지 않았을 때 -->
+          <div id="wbLoginBox" class="hidden">
+            <div class="wb-sec">
+              <div class="wb-sec-title">1) 카카오로 피클 연결 (처음 한 번만)</div>
+              <button class="btn-prompt" style="margin:0" onclick="wbKakaoStart()" type="button">카카오 로그인 창 열기</button>
+              <div class="wb-help">로그인을 마치면 주소창이 <code>kakao41aae…://oauth?code=…</code> 로 바뀝니다. 그 주소를 통째로 복사해 아래에 붙여넣어 주세요. (창이 안 열리면 팝업 차단을 풀어 주세요)</div>
+              <div class="field" style="margin-top:9px">
+                <label>로그인 후 주소 붙여넣기</label>
+                <input id="wbKakaoPaste" class="mono" placeholder="kakao41aae57a320049f89503212f8452b399://oauth?code=..." autocomplete="off" autocapitalize="off" spellcheck="false">
+              </div>
+              <button class="btn-secondary" style="width:100%" onclick="wbKakaoPasteNow()" type="button">이 주소로 연결</button>
+            </div>
+            <div class="wb-sec">
+              <div class="wb-sec-title">2) 또는 PC 라라톡 세션 붙여넣기</div>
+              <textarea id="wbSessionBox" class="wb-session" placeholder='PC 라라톡 폴더의 data\session.json 내용을 그대로 붙여넣기&#10;{ "login_session_token": "...", "login_session_jwt": "..." }' spellcheck="false"></textarea>
+              <button class="btn-secondary" style="width:100%" onclick="wbSessionPaste()" type="button">세션으로 연결</button>
+              <div class="wb-help">PC와 웹을 <b>동시에</b> 켜두면 세션이 서로 밀어낼 수 있어요. 끊기면 다시 붙여넣으면 됩니다.</div>
+            </div>
           </div>
-          <div class="set-status" id="chatSetStatus"></div>
-          <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px">
-            토큰은 이 브라우저(localStorage)에만 저장되고 라라톡 코드에는 들어가지 않아요.
-            대화는 위의 비공개 저장소에만 쌓이고, 공개 저장소는 연결을 막아 둡니다.
+
+          <!-- 연결된 뒤 -->
+          <div id="wbConnectedBox" class="hidden">
+            <div class="wb-room"><span class="dot"></span><span id="wbRoomName">연결 확인 중…</span></div>
+            <div class="set-btns" style="grid-template-columns:1fr">
+              <button class="btn-secondary" onclick="wbLogout()" type="button">이 브라우저 연결 해제</button>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="sec-title"><span>토큰 만드는 법</span></div>
+        <div class="sec-title"><span>쓰는 법</span></div>
         <ol class="help-list">
-          <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b></li>
-          <li><b>Repository access</b> → Only select repositories → <code>laratalk-inbox</code></li>
-          <li><b>Permissions</b> → Repository permissions → <b>Contents</b>: <b>Read and write</b></li>
-          <li>만든 토큰을 위 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b></li>
+          <li>Cloudflare 무료 Worker를 하나 올리고 주소를 위에 넣습니다. (설치 안내는 저장소 <code>cloudflare-worker/README_설치안내.md</code>)</li>
+          <li>PIN은 Worker의 <code>LARATALK_PIN</code> 비밀값과 같아야 합니다. PIN은 이 브라우저에만 저장돼요.</li>
+          <li>연결되면 폰·태블릿·PC방 어디서든 3초마다 새 답장을 받아 옵니다.</li>
+          <li>화면을 닫으면 확인을 멈추고, 다시 열면 바로 이어집니다.</li>
         </ol>
-        <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px">
-          답장은 라라가 저장소를 주기적으로 확인해서 올라옵니다(5분 안팎). 새 답장은 30초마다 자동으로 확인해요.
-        </div>
       </div>
     </div>
 
     <div class="chat-shell">
       <div class="chat-head">
-        <div class="chat-ava">라</div>
+        <div class="chat-ava" id="wbAva">라</div>
         <div class="chat-head-main">
-          <b>라라</b>
-          <small id="chatHeadStatus">연결 설정이 필요해요</small>
+          <b id="wbHeadName">라라</b>
+          <small id="wbHeadStatus">Worker 주소와 PIN을 넣어 주세요</small>
         </div>
         <div class="chat-head-actions">
-          <button class="icon-btn" id="chatRefreshBtn" onclick="chatRefresh(true)" title="새로고침" aria-label="새로고침" type="button">↻</button>
-          <button class="icon-btn" onclick="toggleChatSettings(true)" title="연결 설정" aria-label="연결 설정" type="button">⚙</button>
+          <button class="icon-btn" id="wbRefreshBtn" onclick="wbRefresh(true)" title="새로고침" aria-label="새로고침" type="button">↻</button>
+          <button class="icon-btn" onclick="wbToggleSettings(true)" title="연결 설정" aria-label="연결 설정" type="button">⚙</button>
         </div>
       </div>
-      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-body" id="wbBody"></div>
+      <div class="att-row" id="wbAttRow"></div>
       <div class="chat-composer">
-        <textarea id="chatInput" rows="1" placeholder="라라에게 업무 요청을 적어 주세요" oninput="chatAutoGrow(this)"></textarea>
-        <button class="chat-send" id="chatSendBtn" onclick="chatSend()" type="button">전송</button>
+        <label class="icon-btn wb-cam" for="wbFile" title="사진·파일 붙이기" aria-label="사진 첨부">📷</label>
+        <input type="file" id="wbFile" class="hidden" multiple accept="image/*,.pdf,.txt,.md,.csv,.zip,.js,.json,.html,.css,.log,.doc,.docx,.xls,.xlsx,.ppt,.pptx" onchange="wbFilesPicked(this)">
+        <textarea id="wbInput" rows="1" placeholder="라라에게 업무 요청을 적어 주세요" oninput="wbAutoGrow(this)"></textarea>
+        <button class="chat-send" id="wbSendBtn" onclick="wbSend()" type="button">전송</button>
       </div>
     </div>
+  </div>
+
+  <div class="lb" id="wbLightbox" onclick="wbCloseLightbox(event)">
+    <button class="x" onclick="wbCloseLightbox(event)" type="button" aria-label="닫기">✕</button>
+    <img id="wbLightImg" alt="첨부 그림">
+    <div class="cap" id="wbLightCap"></div>
   </div>
 </div>
 
@@ -1031,7 +1195,7 @@ function setView(v) {
   currentView = v;
   sessionStorage.setItem("est_view", v);
   renderAll();
-  chatOnViewChange();
+  wbOnViewChange();
 }
 function selectCar(id) {
   activeId = id;
@@ -1590,682 +1754,1028 @@ function downloadInfographic() {
   showToast("안내표 이미지를 저장했어요!");
 }
 
-/* ---------- 라라 채팅 : GitHub 비공개 저장소 동기화 ---------- */
-const CHAT_DEFAULT_REPO = "ssongbin58/laratalk-inbox";
-const CHAT_FILE_PATH = "chat/messages.json";
-const CHAT_POLL_MS = 30000;
-const CHAT_LATE_MS = 5 * 60 * 1000;
-const CHAT_KEY_REPO = "lara_chat_repo";
-const CHAT_KEY_TOKEN = "lara_chat_token";
+/* ---------- 라라 채팅 : Cloudflare Worker 실시간 브리지 ---------- */
+/* 폰·태블릿·PC방 브라우저에서 피클과 직접 통신할 수 없어서(CORS),
+   무료 Cloudflare Worker가 PIN 잠금 상태로 대신 중계한다. 세션은 Worker의 KV에 있고,
+   5분짜리 액세스 토큰은 Worker가 스스로 갱신하므로 여기서는 3초마다 새 메시지만 받아 온다. */
 
-const chat = {
-  repo: CHAT_DEFAULT_REPO,
-  token: "",
-  branch: "",
-  isPrivate: null,
-  verifiedRepo: "",
+const WB_KEY_URL = "lara_worker_url";
+const WB_KEY_PIN = "lara_worker_pin";
+const WB_POLL_MS = 3000;
+const WB_MAX_ATTACHMENTS = 10;
+const WB_MAX_FILE = 20 * 1024 * 1024;
+const WB_IMAGE_EXT = /\.(png|jpe?g|gif|webp|heic|bmp)$/i;
+
+const wb = {
+  url: "",
+  pin: "",
+  connected: false,
+  room: null,
+  characterName: "라라",
   messages: [],
-  sha: null,
-  loading: false,
-  sending: false,
-  pendingLocal: null,
+  lastSeq: 0,
   pollTimer: null,
-  lastSync: null,
+  busy: false,
+  sending: false,
   error: "",
-  blocked: false,
-  probed: false,
-  settingsOpen: false
+  settingsOpen: false,
+  authWaiting: false,
+  authUrl: "",
+  pending: [],          // 아직 보내지 않은 첨부
+  blobs: new Map(),     // ref → objectURL
+  blobPending: new Set(),
+  reqStates: new Map(),
+  lastSync: null,
+  hasMore: false,
+  loadingOlder: false,
+  loaded: false
 };
 
-function chatEsc(v) {
-  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-}
-function chatSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-function chatNewId() {
-  return "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-}
-function chatParseRepo(v) {
-  const m = String(v || "").trim().match(/^([A-Za-z0-9][A-Za-z0-9-_.]*)\/([A-Za-z0-9._-]+)$/);
-  if (!m) return null;
-  return { owner: m[1], name: m[2].replace(/\.git$/, "") };
-}
-function chatContentsUrl(p) {
-  return "https://api.github.com/repos/" + p.owner + "/" + p.name + "/contents/" + CHAT_FILE_PATH;
-}
-function chatConfigured() {
-  return !!(chat.token && chatParseRepo(chat.repo));
-}
-function b64EncodeUtf8(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(bin);
-}
-function b64DecodeUtf8(b64) {
-  const bin = atob(String(b64).replace(/\s+/g, ""));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
+/* ── 작은 도구 ─────────────────────────────────────────────────────────── */
 
-function chatHeaders() {
-  const h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-  if (chat.token) h["Authorization"] = "Bearer " + chat.token;
-  return h;
+function wbEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-async function chatRequest(method, url, body) {
-  let res;
-  try {
-    res = await fetch(url, {
-      method: method,
-      headers: chatHeaders(),
-      cache: "no-store",
-      body: body === undefined ? undefined : JSON.stringify(body)
-    });
-  } catch (e) {
-    const err = new Error("네트워크에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.");
-    err.network = true;
-    throw err;
-  }
-  let data = null;
-  try { data = await res.json(); } catch { data = null; }
-  return { status: res.status, ok: res.ok, data: data };
+function wbBase() {
+  return String(wb.url || "").trim().replace(/\/+$/, "");
 }
-function chatErrorOf(res, label) {
-  const st = res.status;
-  let msg;
-  if (st === 401) msg = "토큰이 올바르지 않아요. 만료됐는지, 잘 붙여넣었는지 확인해 주세요.";
-  else if (st === 403) msg = "토큰 권한이 부족해요. Contents: Read and write 권한을 확인해 주세요.";
-  else if (st === 404) msg = "저장소를 찾을 수 없어요. 이름과 토큰의 저장소 접근 권한을 확인해 주세요.";
-  else if (st === 409 || st === 422) msg = "방금 다른 곳에서 수정이 있었어요.";
-  else if (st === 429) msg = "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.";
-  else msg = "오류 " + st + ((res.data && res.data.message) ? ": " + res.data.message : "");
-  const e = new Error(label ? label + " " + msg : msg);
-  e.status = st;
-  return e;
+function wbConfigured() {
+  return !!(wbBase() && wb.pin);
 }
-
-function chatNormalize(m, i) {
-  if (!m || typeof m !== "object") return null;
-  const text = m.text == null ? "" : String(m.text);
-  if (!text.trim() && !m.id) return null;
-  const sender = (m.sender === "user" || m.role === "user") ? "user" : "lara";
-  const dt = m.createdAt ? new Date(m.createdAt) : new Date(NaN);
-  const createdAt = isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString();
-  const status = (m.status === "done" || m.status === "pending" || m.status === "failed") ? m.status : "";
-  return {
-    id: m.id ? String(m.id) : "m-" + createdAt + "-" + i,
-    sender: sender,
-    text: text,
-    createdAt: createdAt,
-    status: status,
-    replyTo: m.replyTo ? String(m.replyTo) : ""
-  };
+function wbApiUrl(path) {
+  return wbBase() + path;
 }
-function chatParseMessages(raw) {
-  let list = [];
-  try {
-    const parsed = raw ? JSON.parse(raw) : null;
-    if (Array.isArray(parsed)) list = parsed;
-    else if (parsed && Array.isArray(parsed.messages)) list = parsed.messages;
-  } catch { list = []; }
-  return list.map(chatNormalize).filter(Boolean).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+function wbToast(msg) {
+  if (typeof showToast === "function") showToast(msg);
 }
-function chatMerge(a, b) {
-  const map = new Map();
-  (a || []).forEach(m => map.set(m.id, m));
-  (b || []).forEach(m => map.set(m.id, m));
-  return Array.from(map.values()).sort((x, y) => new Date(x.createdAt) - new Date(y.createdAt));
-}
-
-async function chatFetchRemote() {
-  const p = chatParseRepo(chat.repo);
-  if (!p) throw new Error("저장소 이름을 확인해 주세요. 예: ssongbin58/laratalk-inbox");
-  if (!chat.token) throw new Error("토큰을 먼저 저장해 주세요.");
-  let url = chatContentsUrl(p) + "?t=" + Date.now();
-  if (chat.branch) url += "&ref=" + encodeURIComponent(chat.branch);
-  const res = await chatRequest("GET", url, undefined);
-  if (res.status === 404) return { exists: false, sha: null, messages: [] };
-  if (!res.ok) throw chatErrorOf(res, "대화를 불러오지 못했어요.");
-  const sha = res.data && res.data.sha ? res.data.sha : null;
-  const raw = (res.data && res.data.encoding === "base64" && typeof res.data.content === "string")
-    ? b64DecodeUtf8(res.data.content) : "";
-  return { exists: true, sha: sha, messages: chatParseMessages(raw) };
-}
-async function chatPut(messages, sha, commitMessage) {
-  const p = chatParseRepo(chat.repo);
-  const body = {
-    message: commitMessage || "라라톡: 새 메시지",
-    content: b64EncodeUtf8(JSON.stringify({
-      app: "라라톡",
-      version: 1,
-      updatedAt: new Date().toISOString(),
-      messages: messages
-    }, null, 2))
-  };
-  if (chat.branch) body.branch = chat.branch;
-  if (sha) body.sha = sha;
-  return await chatRequest("PUT", chatContentsUrl(p), body);
-}
-
-async function chatPushMessage(msg) {
-  let lastErr = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    let cur = { sha: null, messages: [] };
-    try {
-      cur = await chatFetchRemote();
-    } catch (e) {
-      if (e.status === 401 || e.status === 403 || e.status === 404) throw e;
-      lastErr = e;
-    }
-    const merged = chatMerge(cur.messages, [msg]);
-    const res = await chatPut(merged, cur.sha, "라라톡: 새 메시지 1건");
-    if (res.status === 200 || res.status === 201) {
-      if (res.data && res.data.content && res.data.content.sha) chat.sha = res.data.content.sha;
-      return merged;
-    }
-    if (res.status === 409 || res.status === 422) {
-      lastErr = chatErrorOf(res, "");
-      await chatSleep(500 * (attempt + 1));
-      continue;
-    }
-    throw chatErrorOf(res, "메시지를 저장하지 못했어요.");
-  }
-  throw lastErr || new Error("저장소가 계속 충돌하고 있어요. 잠시 후 다시 시도해 주세요.");
-}
-
-/* --- 화면 --- */
-function chatFmtTime(iso) {
-  const d = new Date(iso);
+function wbTime(at) {
+  const n = Number(at) || 0;
+  if (!n) return "";
+  const d = new Date(n * 1000);
   if (isNaN(d.getTime())) return "";
   const h = d.getHours();
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return (h < 12 ? "오전 " : "오후 ") + h12 + ":" + String(d.getMinutes()).padStart(2, "0");
 }
-function chatFmtDay(iso) {
-  const d = new Date(iso);
+function wbDay(at) {
+  const n = Number(at) || 0;
+  if (!n) return "";
+  const d = new Date(n * 1000);
   if (isNaN(d.getTime())) return "";
   const now = new Date();
   if (d.toDateString() === now.toDateString()) return "오늘";
   const y = new Date(now.getTime() - 86400000);
   if (d.toDateString() === y.toDateString()) return "어제";
-  const md = (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  const md = d.getMonth() + 1 + "월 " + d.getDate() + "일";
   return d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "년 " + md : md;
 }
-function chatStatusOf(m, doneIds, laraTimes) {
-  if (chat.pendingLocal && m.id === chat.pendingLocal.id) return "sending";
-  if (m.status === "failed") return "failed";
-  if (m.status === "done") return "done";
-  if (doneIds && doneIds.has(m.id)) return "done";
-  // status가 비어 있거나 아직 pending인데 뒤에 라라 답장이 있으면 답이 온 것으로 본다
-  const t = new Date(m.createdAt).getTime();
-  if (laraTimes && laraTimes.some(x => x > t)) return "done";
-  return "pending";
+function wbClock(d) {
+  if (!d) return "";
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
 }
-function chatStatusChip(st) {
-  if (st === "sending") return '<span class="st pending">전송 중</span>';
-  if (st === "done") return '<span class="st done">✓ 답변 완료</span>';
-  if (st === "failed") return '<span class="st failed">전송 실패</span>';
-  return '<span class="st pending">처리 대기 중</span>';
-}
+function wbSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-function chatRender() {
-  const body = document.getElementById("chatBody");
-  if (!body) return;
-  let html = "";
-  const list = chatMerge(chat.messages, chat.pendingLocal ? [chat.pendingLocal] : []);
-  const doneIds = new Set(list.filter(m => m.sender === "lara" && m.replyTo).map(m => m.replyTo));
-  const laraTimes = list.filter(m => m.sender === "lara").map(m => new Date(m.createdAt).getTime()).filter(t => !isNaN(t));
+/* ── Worker 호출 (PIN은 헤더로만 — 주소창·기록에 남기지 않는다) ───────────── */
 
-  if (chat.blocked) {
-    html += '<div class="chat-empty"><b>이 화면에서는 연결할 수 없어요</b>' +
-      '피클 미니앱 화면은 바깥 인터넷이 막혀 있어 GitHub과 직접 통신할 수 없어요.<br>' +
-      '브라우저나 홈 화면에 설치한 라라톡에서 열어 주세요.<br>' +
-      '<a href="https://ssongbin58.github.io/estimate-studio/" target="_blank" rel="noopener">ssongbin58.github.io/estimate-studio</a>' +
-      '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="chatRetryProbe()" type="button">다시 확인</button></div>';
-  } else if (!chatConfigured()) {
-    html += '<div class="chat-empty"><b>라라와 대화를 시작해 볼까요?</b>' +
-      '<b>연결 설정</b>에 비공개 저장소와 GitHub 토큰을 넣으면<br>여기서 주고받은 글이 안전하게 저장돼요.' +
-      '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="toggleChatSettings(true)" type="button">연결 설정 열기</button></div>';
-  } else {
-    if (chat.isPrivate === false) {
-      html += '<div class="chat-warn">이 저장소는 <b>공개</b>로 되어 있어요. 고객·업무 대화가 누구에게나 보일 수 있어 전송을 막았습니다. 비공개 저장소로 바꾸거나 새로 만들어 주세요.</div>';
-    }
-    if (!list.length) {
-      html += '<div class="chat-empty"><b>아직 대화가 없어요</b>라라에게 업무 요청을 적어 보세요.<br>답장은 보통 5분 안에 올라옵니다.</div>';
-    }
-    let lastDay = "";
-    list.forEach(m => {
-      const day = chatFmtDay(m.createdAt);
-      if (day !== lastDay) {
-        html += '<div class="day-div"><span>' + chatEsc(day) + '</span></div>';
-        lastDay = day;
-      }
-      const mine = m.sender === "user";
-      const st = mine ? chatStatusChip(chatStatusOf(m, doneIds, laraTimes)) : "";
-      html += '<div class="msg ' + (mine ? "me" : "her") + '">' +
-        (mine ? "" : '<div class="who">라</div>') +
-        '<div class="col"><div class="bubble">' + chatEsc(m.text) + '</div>' +
-        '<div class="msg-meta">' + st + '<span>' + chatEsc(chatFmtTime(m.createdAt)) + '</span></div></div>' +
-        '</div>';
-    });
-    const waiting = list.filter(m => m.sender === "user" && chatStatusOf(m, doneIds, laraTimes) === "pending");
-    if (waiting.length && Date.now() - new Date(waiting[0].createdAt).getTime() > CHAT_LATE_MS) {
-      html += '<div class="chat-hint">아직 답장이 없어요 · 라라가 5분마다 확인해서 올려요</div>';
-    }
+async function wbFetch(path, opts) {
+  const o = opts || {};
+  const headers = Object.assign({ "x-laratalk-pin": wb.pin }, o.headers || {});
+  let body = o.body;
+  if (body !== undefined && body !== null && typeof body === "object" &&
+      !(body instanceof FormData) && !(body instanceof Blob) && !(body instanceof Uint8Array)) {
+    headers["content-type"] = "application/json";
+    body = JSON.stringify(body);
   }
-  body.innerHTML = html;
-  chatRenderHead();
-  chatUpdateSendBtn();
+  let res;
+  try {
+    res = await fetch(wbApiUrl(path), { method: o.method || "GET", headers, body, cache: "no-store" });
+  } catch (e) {
+    const err = new Error("Worker에 연결하지 못했어요. 주소와 인터넷을 확인해 주세요.");
+    err.network = true;
+    throw err;
+  }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    const err = new Error((data && (data.message || data.error)) || ("HTTP " + res.status));
+    err.status = res.status;
+    err.code = (data && data.error) || "";
+    throw err;
+  }
+  return data || {};
 }
-function chatRenderHead() {
-  const el = document.getElementById("chatHeadStatus");
-  if (!el) return;
-  let text;
-  if (chat.blocked) text = "이 화면에서는 연결할 수 없어요";
-  else if (chat.loading) text = "불러오는 중…";
-  else if (chat.error) text = "연결 오류 · " + String(chat.error).slice(0, 44);
-  else if (!chatConfigured()) text = "연결 설정이 필요해요";
-  else if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) text = "연결을 확인해 주세요";
-  else if (chat.isPrivate === false) text = "공개 저장소라 전송을 막았어요";
-  else if (chat.lastSync) text = "새 답장 30초마다 확인 · " + chatFmtTime(chat.lastSync.toISOString()) + " 동기화";
-  else text = "라라 답장은 최대 5분";
-  el.textContent = text;
-}
-function chatUpdateSendBtn() {
-  const btn = document.getElementById("chatSendBtn");
-  if (btn) btn.disabled = !!chat.sending || !!chat.blocked;
-}
-function chatAutoGrow(ta) {
-  if (!ta) return;
-  ta.style.height = "auto";
-  ta.style.height = Math.min(Math.max(ta.scrollHeight, 42), 160) + "px";
-}
-function chatComposerPlaceholder() {
-  const ta = document.getElementById("chatInput");
-  if (!ta) return;
-  const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.innerWidth >= 880;
-  ta.placeholder = desktop
-    ? "라라에게 업무 요청을 적어 주세요 (Enter 전송 · Shift+Enter 줄바꿈)"
-    : "라라에게 업무 요청을 적어 주세요";
-}
-function chatScrollBottom(force) {
-  const body = document.getElementById("chatBody");
-  if (!body) return;
-  const near = body.scrollHeight - body.scrollTop - body.clientHeight < 140;
-  if (force || near) body.scrollTop = body.scrollHeight;
-}
-function chatSetStatus(msg, tone) {
-  const el = document.getElementById("chatSetStatus");
+
+/* ── 설정 저장 ─────────────────────────────────────────────────────────── */
+
+function wbSetStatus(msg, tone) {
+  const el = document.getElementById("wbStatus");
   if (!el) return;
   el.textContent = msg || "";
   el.className = "set-status" + (tone ? " " + tone : "");
 }
-function chatSetSettingsOpen(open) {
-  chat.settingsOpen = !!open;
-  const body = document.getElementById("setBody");
-  const btn = document.getElementById("setToggle");
-  if (body) body.classList.toggle("open", chat.settingsOpen);
+function wbSetStatusLink(text, url) {
+  const el = document.getElementById("wbStatus");
+  if (!el) return;
+  el.textContent = text + " ";
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "카카오 로그인 열기";
+  a.style.color = "var(--blue)";
+  a.style.fontWeight = "700";
+  el.appendChild(a);
+  el.className = "set-status";
+}
+function wbShowSettings(open) {
+  wb.settingsOpen = !!open;
+  const body = document.getElementById("wbSetBody");
+  const btn = document.getElementById("wbSetToggle");
+  if (body) body.classList.toggle("open", wb.settingsOpen);
   if (btn) {
-    btn.classList.toggle("open", chat.settingsOpen);
-    btn.setAttribute("aria-expanded", String(chat.settingsOpen));
+    btn.classList.toggle("open", wb.settingsOpen);
+    btn.setAttribute("aria-expanded", String(wb.settingsOpen));
   }
 }
-function toggleChatSettings(forceOpen) {
-  const open = typeof forceOpen === "boolean" ? forceOpen : !chat.settingsOpen;
-  chatSetSettingsOpen(open);
-  if (open && chatConfigured() && chat.verifiedRepo === chat.repo && !chat.blocked) {
-    // 열 때 저장된 메시지 건수와 연결 상태를 새로 확인한다
-    chatTest(true);
-  }
+function wbToggleSettings(force) {
+  wbShowSettings(typeof force === "boolean" ? force : !wb.settingsOpen);
 }
-function chatToggleToken() {
-  const el = document.getElementById("chatToken");
-  const btn = document.getElementById("chatTokenEye");
+function wbShowLogin(show) {
+  const box = document.getElementById("wbLoginBox");
+  const done = document.getElementById("wbConnectedBox");
+  if (box) box.classList.toggle("hidden", !show);
+  if (done) done.classList.toggle("hidden", !!show);
+  const roomName = document.getElementById("wbRoomName");
+  if (roomName) roomName.textContent = wb.room ? (wb.room.title || "라라") + " · 연결됨" : "연결 확인 중…";
+}
+function wbTogglePin() {
+  const el = document.getElementById("wbPin");
+  const btn = document.getElementById("wbPinEye");
   if (!el) return;
   const show = el.type === "password";
   el.type = show ? "text" : "password";
   if (btn) btn.textContent = show ? "숨김" : "표시";
 }
-function chatDirty() {
-  const r = document.getElementById("chatRepo");
-  const t = document.getElementById("chatToken");
-  const nextRepo = r ? r.value.trim() : chat.repo;
-  const nextToken = t ? t.value.trim() : chat.token;
-  const repoChanged = nextRepo !== chat.repo;
-  chat.repo = nextRepo;
-  chat.token = nextToken;
-  if (repoChanged) {
-    // 저장소를 바꿔 적는 중: 이전 저장소에서 읽은 내용과 상태를 섞지 않는다
-    chat.verifiedRepo = "";
-    chat.isPrivate = null;
-    chat.messages = [];
-    chat.sha = null;
-    chat.lastSync = null;
-    chat.error = "";
-    chatStopPolling();
-    chatRender();
+function wbSettingsDirty() {
+  const u = (document.getElementById("wbUrl") || {}).value || "";
+  const p = (document.getElementById("wbPin") || {}).value || "";
+  wbSetStatus("", "");
+  if (String(u).trim().replace(/\/+$/, "") !== wb.url || String(p).trim() !== wb.pin) {
+    // 주소·PIN을 고치는 중: 예전 연결과 섞지 않는다
+    wbStopPolling();
+    wb.connected = false;
+    wbRenderHead();
   }
-  chatSetStatus("", "");
-  chatRenderHead();
 }
 
-/* --- 연결 --- */
-async function chatProbe() {
-  chat.probed = true;
-  try {
-    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch {} }, 7000) : null;
-    await fetch("https://api.github.com/zen", { cache: "no-store", signal: ctl ? ctl.signal : undefined });
-    if (timer) clearTimeout(timer);
-    chat.blocked = false;
-  } catch (e) {
-    chat.blocked = true;
+/* ── 연결 ─────────────────────────────────────────────────────────────── */
+
+function wbResetChat() {
+  wbStopPolling();
+  wb.connected = false;
+  wb.messages = [];
+  wb.lastSeq = 0;
+  wb.error = "";
+  wb.lastSync = null;
+  wb.hasMore = false;
+  wb.loaded = false;
+  wb.reqStates.clear();
+  for (const url of wb.blobs.values()) {
+    try { URL.revokeObjectURL(url); } catch {}
   }
-  chatRender();
-  return !chat.blocked;
+  wb.blobs.clear();
+  wb.blobPending.clear();
+  wb.pending = [];
+  wbRenderPending();
+  wbRender();
 }
-function chatRetryProbe() {
-  chat.probed = false;
-  chat.blocked = false;
-  chatRender();
-  chatEnter();
-}
-async function chatTest(quiet) {
-  if (chat.blocked) { chatSetStatus("이 화면에서는 바깥 인터넷에 연결할 수 없어요.", "err"); return false; }
-  const p = chatParseRepo(chat.repo);
+
+async function wbSave() {
+  const u = ((document.getElementById("wbUrl") || {}).value || "").trim().replace(/\/+$/, "");
+  const p = ((document.getElementById("wbPin") || {}).value || "").trim();
+  if (!/^https?:\/\/[^\s]+$/i.test(u)) {
+    wbSetStatus("Worker 주소를 https://… 형식으로 넣어 주세요. (예: https://laratalk.내계정.workers.dev)", "err");
+    wbShowSettings(true);
+    return;
+  }
   if (!p) {
-    chatSetStatus("저장소는 owner/repo 형식으로 적어 주세요. 예: ssongbin58/laratalk-inbox", "err");
-    if (!quiet) chatSetSettingsOpen(true);
-    return false;
+    wbSetStatus("PIN을 넣어 주세요.", "err");
+    wbShowSettings(true);
+    return;
   }
-  if (!chat.token) {
-    chatSetStatus("토큰을 붙여넣어 주세요.", "err");
-    if (!quiet) chatSetSettingsOpen(true);
-    return false;
-  }
-  chatSetStatus("확인 중…", "");
   try {
-    const res = await chatRequest("GET", "https://api.github.com/repos/" + p.owner + "/" + p.name, undefined);
-    if (!res.ok) throw chatErrorOf(res, "저장소를 확인하지 못했어요.");
-    const data = res.data || {};
-    chat.branch = data.default_branch || "";
-    chat.isPrivate = data.private === true;
-    if (chat.isPrivate === false) {
-      chat.verifiedRepo = chat.repo;
-      chatSetStatus("⚠ 공개 저장소예요. 대화가 누구에게나 보일 수 있어 전송을 막았습니다. 비공개 저장소로 바꾸거나 새로 만들어 주세요.", "err");
+    localStorage.setItem(WB_KEY_URL, u);
+    localStorage.setItem(WB_KEY_PIN, p);
+  } catch {
+    wbSetStatus("이 브라우저에 저장하지 못했어요. (시크릿 모드일 수 있어요)", "err");
+    return;
+  }
+  wb.url = u;
+  wb.pin = p;
+  wbResetChat();
+  const ok = await wbConnect(true);
+  if (ok) wbToast("라라에게 연결됐어요!");
+}
+
+function wbClear() {
+  try {
+    localStorage.removeItem(WB_KEY_URL);
+    localStorage.removeItem(WB_KEY_PIN);
+  } catch {}
+  wb.url = "";
+  wb.pin = "";
+  wbResetChat();
+  const u = document.getElementById("wbUrl");
+  const p = document.getElementById("wbPin");
+  if (u) u.value = "";
+  if (p) p.value = "";
+  wbShowLogin(true);
+  wbShowSettings(true);
+  wbSetStatus("저장된 주소·PIN을 지웠어요.", "");
+  wbRenderHead();
+}
+
+async function wbConnect(manual) {
+  if (!wbConfigured()) {
+    wbSetStatus("Worker 주소와 PIN을 먼저 넣어 주세요.", "err");
+    wbShowSettings(true);
+    wbRenderHead();
+    return false;
+  }
+  wbSetStatus("Worker 확인 중…", "");
+  wbRenderHead();
+  try {
+    const h = await wbFetch("/api/health");
+    if (!h.connected) {
+      wb.connected = false;
+      wbShowLogin(true);
+      wb.room = null;
+      wbSetStatus(
+        h.signed_out
+          ? "로그인 세션이 끝났어요. 아래에서 다시 연결해 주세요."
+          : "Worker는 정상이에요. 아래에서 카카오 로그인(또는 PC 세션 붙여넣기)을 해 주세요.",
+        h.signed_out ? "err" : "ok"
+      );
+      wbRender();
+      wbRenderHead();
       return false;
     }
-    const file = await chatFetchRemote();
-    chat.verifiedRepo = chat.repo;
-    chat.error = "";
-    chatSetStatus("연결됨 · 비공개 저장소 ✓ · 저장된 메시지 " + file.messages.length + "건" +
-      (file.exists ? "" : " (첫 메시지를 보내면 파일이 만들어져요)"), "ok");
-    chatRenderHead();
+    wb.connected = true;
+    if (h.room) wb.room = h.room;
+    if (h.character && h.character.name) wb.characterName = h.character.name;
+    wbShowLogin(false);
+    wbSetStatus("연결됐어요 · 방: " + (wb.room ? wb.room.title : "라라"), "ok");
+    if (manual) wbShowSettings(false);
+    await wbRefresh(false);
+    wbStartPolling();
     return true;
   } catch (e) {
-    chat.isPrivate = null;
-    chat.verifiedRepo = "";
-    if (e && e.network && !chat.lastSync) chat.blocked = true;
-    chatSetStatus(e && e.message ? e.message : "연결하지 못했어요.", "err");
-    chatRender();
+    wb.connected = false;
+    wbSetStatus((e && e.message ? e.message : "Worker에 연결하지 못했어요.") + (e && e.status === 401 ? " PIN을 확인해 주세요." : ""), "err");
+    wbShowSettings(true);
+    wbRender();
+    wbRenderHead();
     return false;
   }
 }
-async function chatSaveSettings() {
-  const repoEl = document.getElementById("chatRepo");
-  const tokenEl = document.getElementById("chatToken");
-  const repo = (repoEl && repoEl.value.trim()) || CHAT_DEFAULT_REPO;
-  const token = (tokenEl && tokenEl.value.trim()) || "";
-  if (!chatParseRepo(repo)) {
-    chatSetStatus("저장소는 owner/repo 형식으로 적어 주세요. 예: ssongbin58/laratalk-inbox", "err");
-    chatSetSettingsOpen(true);
-    return;
-  }
-  if (!token) {
-    chatSetStatus("토큰을 붙여넣어 주세요.", "err");
-    chatSetSettingsOpen(true);
-    return;
-  }
-  try {
-    localStorage.setItem(CHAT_KEY_REPO, repo);
-    localStorage.setItem(CHAT_KEY_TOKEN, token);
-  } catch (e) {
-    chatSetStatus("이 브라우저에 저장하지 못했어요.", "err");
-    return;
-  }
-  chat.repo = repo;
-  chat.token = token;
-  chat.branch = "";
-  chat.verifiedRepo = "";
-  chat.isPrivate = null;
-  chat.messages = [];
-  chat.sha = null;
-  chat.lastSync = null;
-  chat.error = "";
-  chatSetStatus("저장했어요. 연결을 확인하는 중…", "");
-  const ok = await chatTest(true);
-  if (ok) {
-    chatSetSettingsOpen(false);
-    await chatRefresh(false);
-    chatStartPolling();
-    showToast("라라와 연결됐어요!");
-  } else {
-    chatSetSettingsOpen(true);
-  }
-  chatRender();
+
+async function wbAfterLogin(data) {
+  wb.connected = true;
+  wb.room = data && data.room ? data.room : wb.room;
+  wbShowLogin(false);
+  wbShowSettings(false);
+  wbSetStatus("연결됐어요 · " + (wb.room ? wb.room.title : "라라"), "ok");
+  await wbLoadRoom();
+  await wbRefresh(false);
+  wbStartPolling();
+  wbToast("라라에게 연결됐어요!");
 }
-function chatClearSettings() {
+
+async function wbLoadRoom() {
   try {
-    localStorage.removeItem(CHAT_KEY_REPO);
-    localStorage.removeItem(CHAT_KEY_TOKEN);
+    const r = await wbFetch("/api/room");
+    if (r.room) wb.room = { id: r.room.id, title: r.room.title || "라라" };
+    if (r.character && r.character.name) wb.characterName = r.character.name;
+    wbShowLogin(false);
+    wbRenderHead();
+  } catch (e) {
+    if (e && e.code === "signed_out") {
+      wb.connected = false;
+      wbShowLogin(true);
+      wbSetStatus("세션이 끝났어요. 다시 연결해 주세요.", "err");
+    }
+  }
+}
+
+/* ── 카카오 로그인 / PC 세션 ───────────────────────────────────────────── */
+
+async function wbKakaoStart() {
+  if (!wbConfigured()) {
+    wbSetStatus("먼저 Worker 주소와 PIN을 저장해 주세요.", "err");
+    wbShowSettings(true);
+    return;
+  }
+  wbSetStatus("카카오 로그인 주소를 만드는 중…", "");
+  try {
+    const r = await wbFetch("/api/auth/kakao/start", { method: "POST", body: {} });
+    wb.authUrl = r.url;
+    wb.authWaiting = true;
+    let opened = null;
+    try { opened = window.open(r.url, "_blank", "noopener"); } catch {}
+    wbSetStatusLink(
+      opened ? "새 창에서 카카오 로그인을 마쳐 주세요." : "팝업이 차단됐어요.",
+      r.url
+    );
+    const paste = document.getElementById("wbKakaoPaste");
+    if (paste) paste.focus();
+  } catch (e) {
+    wbSetStatus(e && e.message ? e.message : "카카오 로그인을 시작하지 못했어요.", "err");
+  }
+}
+
+async function wbKakaoPasteNow() {
+  const el = document.getElementById("wbKakaoPaste");
+  const text = el ? el.value.trim() : "";
+  if (!text) {
+    wbSetStatus("로그인 후 바뀐 주소를 붙여넣어 주세요.", "err");
+    return;
+  }
+  wbSetStatus("카카오 로그인을 확인하는 중…", "");
+  try {
+    const r = await wbFetch("/api/auth/kakao/paste", { method: "POST", body: { text } });
+    if (el) el.value = "";
+    await wbAfterLogin(r);
+  } catch (e) {
+    wbSetStatus(e && e.message ? e.message : "카카오 로그인에 실패했어요.", "err");
+  }
+}
+
+async function wbSessionPaste() {
+  const el = document.getElementById("wbSessionBox");
+  const raw = el ? el.value.trim() : "";
+  if (!raw) {
+    wbSetStatus("session.json 내용을 붙여넣어 주세요.", "err");
+    return;
+  }
+  let session = raw;
+  try { session = JSON.parse(raw); } catch {}
+  wbSetStatus("세션을 확인하는 중…", "");
+  try {
+    const r = await wbFetch("/api/auth/session", { method: "POST", body: { session } });
+    if (el) el.value = "";
+    await wbAfterLogin(r);
+  } catch (e) {
+    wbSetStatus(e && e.message ? e.message : "세션으로 연결하지 못했어요.", "err");
+  }
+}
+
+async function wbLogout() {
+  wbStopPolling();
+  try {
+    await wbFetch("/api/auth/logout", { method: "POST", body: {} });
   } catch {}
-  chatStopPolling();
-  chat.token = "";
-  chat.verifiedRepo = "";
-  chat.isPrivate = null;
-  chat.messages = [];
-  chat.sha = null;
-  chat.lastSync = null;
-  chat.error = "";
-  const t = document.getElementById("chatToken");
-  if (t) t.value = "";
-  chatSetStatus("저장된 토큰을 지웠어요. (GitHub에 만든 토큰은 직접 폐기해 주세요)", "");
-  chatSetSettingsOpen(true);
-  chatRender();
+  wb.connected = false;
+  wb.room = null;
+  wb.messages = [];
+  wb.lastSeq = 0;
+  wb.loaded = false;
+  wbShowLogin(true);
+  wbSetStatus("연결을 해제했어요. 다시 쓰시려면 로그인해 주세요.", "");
+  wbRender();
+  wbRenderHead();
 }
 
-/* --- 새로고침 / 전송 --- */
-async function chatRefresh(manual) {
-  if (chat.loading || chat.sending) return;
-  if (chat.blocked) {
-    if (manual) showToast("이 화면에서는 연결할 수 없어요.");
-    return;
-  }
-  if (!chatConfigured()) {
-    chatRender();
-    if (manual) {
-      chatSetSettingsOpen(true);
-      showToast("저장소와 토큰을 먼저 저장해 주세요.");
+/* ── 메시지 받아오기 ───────────────────────────────────────────────────── */
+
+function wbMsgKey(m) {
+  if (!m) return "";
+  if (m.role === "user") return "u:" + (m.id || ("t" + (m.at || 0)));
+  return "a:" + (m.id || "") + ":" + (m.seq || 0);
+}
+
+function wbMerge(items) {
+  let added = 0;
+  for (const raw of items || []) {
+    if (!raw) continue;
+    const m = Object.assign({}, raw);
+    if (!m.id) m.id = m.role === "user" ? "u" + (m.seq || m.at || 0) : "a" + (m.seq || m.at || 0);
+    const key = wbMsgKey(m);
+    const i = wb.messages.findIndex(x => wbMsgKey(x) === key);
+    if (i >= 0) {
+      wb.messages[i] = Object.assign({}, wb.messages[i], m, { local: false });
+    } else {
+      wb.messages.push(m);
+      added++;
     }
+  }
+  if (added) wb.loaded = true;
+  return added;
+}
+
+async function wbRefresh(manual) {
+  if (manual && !wbConfigured()) {
+    wbShowSettings(true);
+    wbToast("Worker 주소와 PIN을 먼저 넣어 주세요.");
     return;
   }
-  if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
-    const ok = await chatTest(true);
-    if (!ok) { chatRender(); return; }
+  if (!wb.connected) {
+    if (wbConfigured()) await wbConnect(manual);
+    return;
   }
-  chat.loading = true;
-  const btn = document.getElementById("chatRefreshBtn");
+  const btn = document.getElementById("wbRefreshBtn");
   if (btn) btn.disabled = true;
-  chatRenderHead();
+  const first = !wb.loaded;
   try {
-    const cur = await chatFetchRemote();
-    chat.messages = cur.messages;
-    chat.sha = cur.sha;
-    chat.lastSync = new Date();
-    chat.error = "";
+    const r = await wbFetch("/api/messages?limit=60" + (first ? "&read=1" : ""));
+    wbMerge(r.messages);
+    if (Number(r.head_seq) > wb.lastSeq) wb.lastSeq = Number(r.head_seq);
+    wb.hasMore = first ? (r.messages || []).length >= 60 : wb.hasMore;
+    wb.error = "";
+    wb.lastSync = new Date();
+    wbRender();
+    wbScrollBottom(first);
   } catch (e) {
-    chat.error = e && e.message ? e.message : "불러오지 못했어요.";
-    if (e && e.network && !chat.lastSync) chat.blocked = true;
-    if (manual && !chat.blocked) showToast("불러오지 못했어요. 설정을 확인해 주세요.");
+    wbHandleError(e, manual);
   } finally {
-    chat.loading = false;
     if (btn) btn.disabled = false;
-    chatRender();
-    chatScrollBottom(false);
+    wbRenderHead();
   }
 }
-async function chatSend() {
-  if (chat.sending) return;
-  const ta = document.getElementById("chatInput");
-  if (!ta) return;
-  const text = ta.value.replace(/[ \t]+$/gm, "").replace(/\s+$/, "");
-  if (!text.trim()) return;
-  if (chat.blocked) { showToast("이 화면에서는 전송할 수 없어요."); return; }
-  if (!chatConfigured()) {
-    chatSetSettingsOpen(true);
-    chatSetStatus("먼저 저장소와 토큰을 저장해 주세요.", "err");
-    return;
-  }
-  if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
-    const ok = await chatTest(true);
-    if (!ok) { chatSetSettingsOpen(true); chatRender(); return; }
-  }
-  if (chat.isPrivate !== true) {
-    chatSetSettingsOpen(true);
-    chatRender();
-    showToast("공개 저장소에는 보낼 수 없어요.");
-    return;
-  }
-  const msg = { id: chatNewId(), sender: "user", text: text, createdAt: new Date().toISOString(), status: "pending", replyTo: "" };
-  chat.sending = true;
-  chat.pendingLocal = msg;
-  chatUpdateSendBtn();
-  chatRender();
-  chatScrollBottom(true);
-  let sent = false;
+
+async function wbPoll() {
+  if (wb.busy || !wb.connected || wb.sending) return;
+  wb.busy = true;
   try {
-    const merged = await chatPushMessage(msg);
-    chat.messages = merged;
-    chat.lastSync = new Date();
-    chat.error = "";
-    sent = true;
+    const q = wb.lastSeq > 0 ? "/api/messages?after_seq=" + wb.lastSeq + "&limit=100" : "/api/messages?limit=60";
+    const r = await wbFetch(q);
+    const added = wbMerge(r.messages);
+    if (Number(r.head_seq) > wb.lastSeq) wb.lastSeq = Number(r.head_seq);
+    wb.error = "";
+    wb.lastSync = new Date();
+    if (added || !wb.loaded) {
+      wbRender();
+      wbScrollBottom(false);
+    } else {
+      wbRenderHead();
+    }
   } catch (e) {
-    // 응답을 못 받았어도 저장됐을 수 있어 한 번 더 확인한다
-    try {
-      const cur = await chatFetchRemote();
-      if (cur.messages.some(m => m.id === msg.id)) {
-        chat.messages = cur.messages;
-        chat.sha = cur.sha;
-        chat.lastSync = new Date();
-        chat.error = "";
-        sent = true;
+    wbHandleError(e, false);
+  } finally {
+    wb.busy = false;
+  }
+}
+
+function wbHandleError(e, manual) {
+  const code = (e && e.code) || "";
+  if (code === "signed_out" || code === "not_connected") {
+    wbStopPolling();
+    wb.connected = false;
+    wbShowLogin(true);
+    wbSetStatus("로그인 세션이 끝났어요. 다시 연결해 주세요.", "err");
+    wbRender();
+    wbRenderHead();
+    return;
+  }
+  if (code === "pin_invalid" || code === "pin_required") {
+    wbStopPolling();
+    wb.connected = false;
+    wbSetStatus(e.message || "PIN이 맞지 않습니다.", "err");
+    wbShowSettings(true);
+  } else {
+    wb.error = (e && e.message) || "연결이 잠깐 끊겼어요.";
+  }
+  if (manual && !wb.error) wbToast(e && e.message ? e.message : "불러오지 못했어요.");
+  wbRenderHead();
+}
+
+async function wbLoadOlder() {
+  if (wb.loadingOlder || !wb.connected) return;
+  const firstSeq = wb.messages.reduce((min, m) => (m.seq && (!min || m.seq < min) ? m.seq : min), 0);
+  if (!firstSeq) return;
+  wb.loadingOlder = true;
+  const body = document.getElementById("wbBody");
+  const before = body ? body.scrollHeight - body.scrollTop : 0;
+  try {
+    const r = await wbFetch("/api/messages?before_seq=" + firstSeq + "&limit=40");
+    const list = r.messages || [];
+    if (list.length) {
+      const keyed = new Set(wb.messages.map(wbMsgKey));
+      const add = list.filter(m => !keyed.has(wbMsgKey(m)));
+      wb.messages = add.concat(wb.messages);
+    }
+    wb.hasMore = list.length >= 40;
+    wbRender();
+    if (body) body.scrollTop = body.scrollHeight - before;
+  } catch (e) {
+    wbToast(e && e.message ? e.message : "이전 대화를 불러오지 못했어요.");
+  } finally {
+    wb.loadingOlder = false;
+  }
+}
+
+/* ── 화면 그리기 ───────────────────────────────────────────────────────── */
+
+function wbSplitBubbles(text) {
+  const s = String(text || "");
+  const out = [];
+  const re = /<bubble>([\s\S]*?)<\/bubble>/g;
+  let m;
+  while ((m = re.exec(s))) out.push(String(m[1]).trim());
+  const kept = out.filter(Boolean);
+  if (kept.length) return kept;
+  const plain = s.replace(/<\/?bubble>/g, "").trim();
+  return plain ? [plain] : [];
+}
+
+function wbRichText(text) {
+  let s = wbEsc(text);
+  s = s.replace(/`([^`\n]{1,200})`/g, (_, code) => "<code>" + code + "</code>");
+  s = s.replace(/\*\*([^*\n]{1,200})\*\*/g, "<b>$1</b>");
+  s = s.replace(/(https?:\/\/[^\s<)]+)/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>");
+  s = s.replace(/\n/g, "<br>");
+  return s;
+}
+
+function wbAttHtml(ref, localUrl) {
+  if (!ref) return "";
+  const name = String(ref).split("/").pop() || "파일";
+  const isImg = WB_IMAGE_EXT.test(name);
+  if (isImg) {
+    const src = localUrl ? ' src="' + wbEsc(localUrl) + '"' : "";
+    return '<img class="md-img" data-att="' + wbEsc(ref) + '" data-name="' + wbEsc(name) + '"' + src + ' alt="첨부 그림" loading="lazy">';
+  }
+  return '<a class="file-chip" data-att="' + wbEsc(ref) + '" data-name="' + wbEsc(name) + '" href="#" target="_blank" rel="noopener">📎 <b>' + wbEsc(name) + "</b></a>";
+}
+
+function wbMessageHtml(m) {
+  const mine = m.role === "user";
+  const at = Number(m.at) || 0;
+  const time = wbTime(at);
+  const meta = [];
+  if (m.local) meta.push('<span class="st pending">' + (m.failed ? "전송 실패" : "전송 중") + "</span>");
+  else if (mine && m.failed) meta.push('<span class="st failed">전송 실패</span>');
+  if (time) meta.push("<span>" + wbEsc(time) + "</span>");
+
+  if (m.role === "agent_request") {
+    const r = m.request || {};
+    const done = wb.reqStates.get(m.id) || (m.state && m.state !== "pending" ? m.state : "");
+    let opts = [];
+    if (r.kind === "approval") {
+      const raw = Array.isArray(r.approval_options) && r.approval_options.length ? r.approval_options : r.options || [];
+      opts = raw.map(o => typeof o === "string" ? { id: o, label: ({ approve: "승인", approve_always: "항상 승인", decline: "거절" })[o] || o } : { id: o.id, label: o.label || o.id });
+    } else if (Array.isArray(r.options)) {
+      opts = r.options.filter(o => o && typeof o === "object").map(o => ({ id: o.id, label: (o.emoji ? o.emoji + " " : "") + (o.label || o.id) }));
+    }
+    const disabled = done ? " disabled" : "";
+    return '<div class="msg her wide"><div class="who">라</div><div class="col">' +
+      '<div class="req-card">' +
+      (r.question ? '<div class="req-q">' + wbEsc(r.question) + "</div>" : "") +
+      (opts.length
+        ? '<div class="req-opts">' + opts.map(o =>
+            '<button class="req-opt" type="button" data-req="' + wbEsc(m.id) + '" data-opt="' + wbEsc(o.id) + '"' + disabled + ">" + wbEsc(o.label) + "</button>"
+          ).join("") + "</div>"
+        : '<div class="req-done">피클 앱에서 이어서 진행해 주세요.</div>') +
+      (done ? '<div class="req-done">답변을 보냈어요.</div>' : "") +
+      "</div>" +
+      '<div class="msg-meta">' + meta.join("") + "</div></div></div>";
+  }
+
+  const bubbles = wbSplitBubbles(m.text);
+  const atts = Array.isArray(m.attachments) ? m.attachments : [];
+  const files = Array.isArray(m.files) ? m.files : [];
+  const allAtts = atts.concat(files).filter(Boolean);
+  if (!bubbles.length && !allAtts.length && !m.text) return "";
+  return '<div class="msg ' + (mine ? "me" : "her") + '">' +
+    (mine ? "" : '<div class="who">' + wbEsc((wb.characterName || "라").slice(0, 1)) + "</div>") +
+    '<div class="col">' +
+    (bubbles.length ? bubbles.map(b => '<div class="bubble">' + wbRichText(b) + "</div>").join("") : "") +
+    allAtts.map(ref => wbAttHtml(ref)).join("") +
+    '<div class="msg-meta">' + meta.join("") + "</div>" +
+    "</div></div>";
+}
+
+function wbRender() {
+  const body = document.getElementById("wbBody");
+  if (!body) return;
+  let html = "";
+
+  if (!wbConfigured()) {
+    html = '<div class="chat-empty"><b>폰·태블릿에서도 라라와 대화해요</b>' +
+      "왼쪽 <b>연결 설정</b>에 Cloudflare Worker 주소와 PIN을 넣으면<br>어디서든 실시간으로 이어집니다." +
+      '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="wbToggleSettings(true)" type="button">연결 설정 열기</button></div>';
+  } else if (!wb.connected) {
+    html = '<div class="chat-empty"><b>연결을 확인해 주세요</b>' +
+      "Worker는 그대로 있고, 피클 로그인만 다시 하면 됩니다.<br>" +
+      (wb.error ? "<span style=\"color:var(--red)\">" + wbEsc(wb.error) + "</span><br>" : "") +
+      '<button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="wbConnect(true)" type="button">다시 연결</button></div>';
+  } else {
+    if (wb.hasMore) {
+      html += '<div class="chat-hint"><button class="mini-btn" onclick="wbLoadOlder()" type="button">이전 대화 더 보기</button></div>';
+    }
+    if (!wb.messages.length) {
+      html += '<div class="chat-empty"><b>아직 대화가 없어요</b>라라에게 업무 요청을 적어 보세요.</div>';
+    }
+    let lastDay = "";
+    for (const m of wb.messages) {
+      const day = wbDay(m.at);
+      if (day && day !== lastDay) {
+        html += '<div class="day-div"><span>' + wbEsc(day) + "</span></div>";
+        lastDay = day;
       }
+      html += wbMessageHtml(m);
+    }
+    if (wb.sending) html += '<div class="chat-hint">보내는 중…</div>';
+    if (wb.error) html += '<div class="chat-hint" style="color:var(--red)">' + wbEsc(wb.error) + " · 다시 시도합니다</div>";
+  }
+  body.innerHTML = html;
+  wbRenderHead();
+  wbUpdateSend();
+  wbHydrateAttachments();
+}
+
+function wbRenderHead() {
+  const st = document.getElementById("wbHeadStatus");
+  const name = document.getElementById("wbHeadName");
+  const ava = document.getElementById("wbAva");
+  const who = wb.characterName || "라라";
+  if (name) name.textContent = who;
+  if (ava) ava.textContent = who.slice(0, 1);
+  if (!st) return;
+  let text;
+  if (!wbConfigured()) text = "Worker 주소와 PIN을 넣어 주세요";
+  else if (!wb.connected) text = wb.error ? "연결 오류 · " + String(wb.error).slice(0, 40) : "연결이 필요해요 (⚙ 연결 설정)";
+  else if (wb.error) text = "연결이 잠깐 끊겼어요 · 다시 시도 중";
+  else if (wb.sending) text = "보내는 중…";
+  else if (wb.lastSync) text = "실시간 · 3초마다 확인 (" + wbClock(wb.lastSync) + " 갱신)";
+  else text = "실시간 · 3초마다 확인";
+  st.textContent = text;
+}
+
+function wbUpdateSend() {
+  const btn = document.getElementById("wbSendBtn");
+  if (btn) btn.disabled = !!wb.sending || !wb.connected;
+}
+
+function wbAutoGrow(ta) {
+  if (!ta) return;
+  ta.style.height = "auto";
+  ta.style.height = Math.min(Math.max(ta.scrollHeight, 42), 160) + "px";
+}
+
+function wbScrollBottom(force) {
+  const body = document.getElementById("wbBody");
+  if (!body) return;
+  const near = body.scrollHeight - body.scrollTop - body.clientHeight < 160;
+  if (force || near) body.scrollTop = body.scrollHeight;
+}
+
+/* ── 첨부 그림 불러오기 (PIN은 헤더로만 — <img> 주소에는 안 붙인다) ───────── */
+
+function wbHydrateAttachments() {
+  const body = document.getElementById("wbBody");
+  if (!body) return;
+  body.querySelectorAll("[data-att]").forEach(el => {
+    const ref = el.getAttribute("data-att");
+    if (!ref) return;
+    const cached = wb.blobs.get(ref);
+    if (cached) {
+      if (el.tagName === "IMG" && el.src !== cached) el.src = cached;
+      else if (el.tagName === "A") el.href = cached;
+      return;
+    }
+    if (wb.blobPending.has(ref)) return;
+    wb.blobPending.add(ref);
+    wbFetchBlob(ref)
+      .then(url => {
+        wb.blobs.set(ref, url);
+        wb.blobPending.delete(ref);
+        body.querySelectorAll('[data-att="' + CSS.escape(ref) + '"]').forEach(e => {
+          if (e.tagName === "IMG") e.src = url;
+          else if (e.tagName === "A") e.href = url;
+        });
+      })
+      .catch(() => {
+        wb.blobPending.delete(ref);
+        body.querySelectorAll('[data-att="' + CSS.escape(ref) + '"]').forEach(e => {
+          if (e.tagName === "IMG") e.alt = "그림을 불러오지 못했어요";
+        });
+      });
+  });
+}
+
+async function wbFetchBlob(ref) {
+  const res = await fetch(wbApiUrl("/api/attachment?id=" + encodeURIComponent(ref)), {
+    headers: { "x-laratalk-pin": wb.pin },
+    cache: "no-store"
+  });
+  if (!res.ok) throw new Error("attachment " + res.status);
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
+}
+
+/* ── 사진 크게 보기 ───────────────────────────────────────────────────── */
+
+function wbOpenLightbox(src, name) {
+  const lb = document.getElementById("wbLightbox");
+  const img = document.getElementById("wbLightImg");
+  const cap = document.getElementById("wbLightCap");
+  if (!lb || !img) return;
+  img.src = src;
+  if (cap) cap.textContent = name || "";
+  lb.classList.add("open");
+}
+function wbCloseLightbox(e) {
+  if (e && e.target && e.target.id === "wbLightImg") return;
+  const lb = document.getElementById("wbLightbox");
+  const img = document.getElementById("wbLightImg");
+  if (lb) lb.classList.remove("open");
+  if (img) img.removeAttribute("src");
+}
+
+/* ── 사진·파일 붙이기 ─────────────────────────────────────────────────── */
+
+function wbAllowedName(name) {
+  return /\.(jpe?g|png|heic|gif|webp|pdf|txt|md|csv|docx?|xlsx?|pptx?|zip|js|mjs|ts|py|json|jsonl|html|css|bat|sh|log)$/i.test(String(name || ""));
+}
+
+async function wbFilesPicked(input) {
+  const files = Array.from((input && input.files) || []);
+  if (input) input.value = "";
+  if (!wb.connected) {
+    wbToast("먼저 연결해 주세요.");
+    return;
+  }
+  for (const file of files) {
+    if (wb.pending.length >= WB_MAX_ATTACHMENTS) {
+      wbToast("한 번에 " + WB_MAX_ATTACHMENTS + "개까지 붙일 수 있어요.");
+      break;
+    }
+    if (!wbAllowedName(file.name)) {
+      wbToast(file.name + " 은(는) 보낼 수 없는 형식이에요.");
+      continue;
+    }
+    if (file.size > WB_MAX_FILE) {
+      wbToast("파일 하나는 20MB까지 보낼 수 있어요.");
+      continue;
+    }
+    const slot = {
+      name: file.name || "file",
+      kind: /^image\//.test(file.type) ? "image" : "file",
+      state: "up",
+      localUrl: URL.createObjectURL(file)
+    };
+    wb.pending.push(slot);
+    wbRenderPending();
+    try {
+      const res = await fetch(wbApiUrl("/api/upload?filename=" + encodeURIComponent(slot.name)), {
+        method: "POST",
+        headers: { "x-laratalk-pin": wb.pin, "content-type": file.type || "application/octet-stream" },
+        body: file,
+        cache: "no-store"
+      });
+      let data = null;
+      try { data = await res.json(); } catch {}
+      if (!res.ok) throw new Error((data && (data.message || data.error)) || ("HTTP " + res.status));
+      slot.ref = data.ref;
+      slot.upload_id = data.upload_id;
+      slot.state = "done";
+      slot.kind = data.kind || slot.kind;
+    } catch (e) {
+      slot.state = "err";
+      slot.error = e && e.message ? e.message : "올리지 못했어요";
+      wbToast("사진을 올리지 못했어요: " + slot.error);
+    }
+    wbRenderPending();
+  }
+}
+
+function wbRenderPending() {
+  const row = document.getElementById("wbAttRow");
+  if (!row) return;
+  row.innerHTML = wb.pending.map((a, i) => {
+    const thumb = a.kind === "image" && a.localUrl
+      ? '<img src="' + wbEsc(a.localUrl) + '" alt="">'
+      : "<span>" + (a.kind === "image" ? "🖼" : "📎") + "</span>";
+    const cls = "att-chip" + (a.state === "up" ? " up" : "");
+    return '<span class="' + cls + '">' + thumb + '<span class="nm">' + wbEsc(a.name) + "</span>" +
+      (a.state === "up" ? "<span>…</span>" : "") +
+      '<button type="button" onclick="wbRemovePending(' + i + ')" aria-label="첨부 빼기">✕</button></span>';
+  }).join("");
+}
+
+async function wbRemovePending(i) {
+  const a = wb.pending[i];
+  if (!a) return;
+  wb.pending.splice(i, 1);
+  wbRenderPending();
+  if (a.upload_id) {
+    try {
+      await wbFetch("/api/upload/release", { method: "POST", body: { upload_id: a.upload_id } });
     } catch {}
-    if (!sent) {
-      chat.error = e && e.message ? e.message : "전송하지 못했어요.";
-      chat.pendingLocal = null;
-    }
   }
-  chat.sending = false;
-  chat.pendingLocal = null;
-  chatUpdateSendBtn();
-  if (sent) {
-    ta.value = "";
-    chatAutoGrow(ta);
-    chatRender();
-    chatScrollBottom(true);
-    if (!chat.pollTimer) chatStartPolling();
-  } else {
-    chatRender();
-    showToast("전송하지 못했어요. 위 ⚙ 연결 상태를 확인해 주세요.");
+  if (a.localUrl) {
+    try { URL.revokeObjectURL(a.localUrl); } catch {}
   }
-  ta.focus();
 }
 
-/* --- 자동 새로고침 --- */
-function chatStartPolling() {
-  chatStopPolling();
-  if (currentView !== "lara" || document.hidden) return;
-  if (chat.blocked || !chatConfigured()) return;
-  chat.pollTimer = setInterval(() => {
-    if (document.hidden || currentView !== "lara" || chat.sending) return;
-    chatRefresh(false);
-  }, CHAT_POLL_MS);
-}
-function chatStopPolling() {
-  if (chat.pollTimer) {
-    clearInterval(chat.pollTimer);
-    chat.pollTimer = null;
+/* ── 보내기 ───────────────────────────────────────────────────────────── */
+
+async function wbSend() {
+  if (wb.sending) return;
+  if (!wb.connected) {
+    wbToast(wbConfigured() ? "연결을 확인해 주세요." : "Worker 주소와 PIN을 먼저 넣어 주세요.");
+    wbShowSettings(true);
+    return;
   }
-}
-async function chatEnter() {
-  chatComposerPlaceholder();
-  chatRender();
-  if (!chat.probed) await chatProbe();
-  if (chat.blocked) { chatRender(); return; }
-  if (chatConfigured()) {
-    if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) {
-      const ok = await chatTest(true);
-      if (!ok) { chatSetSettingsOpen(true); chatRender(); return; }
-    }
-    chatSetSettingsOpen(false);
-    await chatRefresh(false);
-    chatStartPolling();
-  } else {
-    chatSetSettingsOpen(true);
+  const ta = document.getElementById("wbInput");
+  if (!ta) return;
+  const text = ta.value.replace(/\s+$/, "");
+  const atts = wb.pending.filter(a => a.state === "done" && a.ref);
+  if (!text.trim() && !atts.length) return;
+  if (wb.pending.some(a => a.state === "up")) {
+    wbToast("사진을 올리는 중이에요. 잠깐만 기다려 주세요.");
+    return;
   }
-  chatScrollBottom(true);
-}
-function chatOnViewChange() {
-  if (currentView === "lara") {
-    chatEnter();
-  } else {
-    chatStopPolling();
-  }
-}
-function chatInit() {
+  const id = "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  const local = {
+    id,
+    role: "user",
+    text,
+    at: Math.floor(Date.now() / 1000),
+    seq: 0,
+    attachments: atts.map(a => a.ref),
+    local: true
+  };
+  wb.sending = true;
+  wb.messages.push(local);
+  wb.pending = [];
+  wbRenderPending();
+  ta.value = "";
+  wbAutoGrow(ta);
+  wbRender();
+  wbScrollBottom(true);
   try {
-    chat.repo = localStorage.getItem(CHAT_KEY_REPO) || CHAT_DEFAULT_REPO;
-    chat.token = localStorage.getItem(CHAT_KEY_TOKEN) || "";
+    await wbFetch("/api/messages", {
+      method: "POST",
+      body: { text, client_msg_id: id, attachments: atts.map(a => ({ ref: a.ref, upload_id: a.upload_id })) }
+    });
+    wb.lastSync = new Date();
+    if (!wb.pollTimer) wbStartPolling();
+    wbPoll();
   } catch (e) {
-    chat.repo = CHAT_DEFAULT_REPO;
-    chat.token = "";
+    const m = wb.messages.find(x => x.id === id && x.local);
+    if (m) m.failed = true;
+    wb.error = e && e.message ? e.message : "보내지 못했어요.";
+    wbToast("보내지 못했어요: " + wb.error);
+    if (!ta.value) {
+      ta.value = text;
+      wbAutoGrow(ta);
+    }
+    if (!wb.pending.length) wb.pending = atts;
+    wbRenderPending();
+  } finally {
+    wb.sending = false;
+    wbRender();
+    wbUpdateSend();
+    try { ta.focus(); } catch {}
   }
-  const repoEl = document.getElementById("chatRepo");
-  if (repoEl) repoEl.value = chat.repo;
-  const tokenEl = document.getElementById("chatToken");
-  if (tokenEl) tokenEl.value = chat.token;
-  chatSetSettingsOpen(!chatConfigured());
-  chatComposerPlaceholder();
-  chatRender();
+}
 
-  const ta = document.getElementById("chatInput");
+async function wbAnswer(requestId, optionId) {
+  if (!requestId) return;
+  wb.reqStates.set(requestId, "sent");
+  wbRender();
+  try {
+    await wbFetch("/api/answer", {
+      method: "POST",
+      body: { request_id: requestId, action: "answered", option_id: optionId }
+    });
+    wbToast("답변을 보냈어요.");
+    setTimeout(() => { if (wb.connected) wbPoll(); }, 700);
+  } catch (e) {
+    wb.reqStates.delete(requestId);
+    wbRender();
+    wbToast("답변을 보내지 못했어요: " + (e && e.message ? e.message : ""));
+  }
+}
+
+/* ── 자동 확인(3초) ───────────────────────────────────────────────────── */
+
+function wbStartPolling() {
+  wbStopPolling();
+  if (currentView !== "lara" || document.hidden) return;
+  if (!wb.connected) return;
+  wb.pollTimer = setInterval(() => {
+    if (document.hidden || currentView !== "lara") return;
+    wbPoll();
+  }, WB_POLL_MS);
+}
+function wbStopPolling() {
+  if (wb.pollTimer) {
+    clearInterval(wb.pollTimer);
+    wb.pollTimer = null;
+  }
+}
+
+async function wbEnter() {
+  wbRender();
+  if (!wbConfigured()) {
+    wbShowSettings(true);
+    wbRender();
+    return;
+  }
+  if (!wb.connected) {
+    await wbConnect(false);
+  } else if (!wb.loaded) {
+    await wbRefresh(false);
+  }
+  wbStartPolling();
+  wbScrollBottom(true);
+}
+
+function wbOnViewChange() {
+  if (currentView === "lara") wbEnter();
+  else wbStopPolling();
+}
+
+/* ── 시작 ─────────────────────────────────────────────────────────────── */
+
+function wbInit() {
+  try {
+    wb.url = localStorage.getItem(WB_KEY_URL) || "";
+    wb.pin = localStorage.getItem(WB_KEY_PIN) || "";
+  } catch {
+    wb.url = "";
+    wb.pin = "";
+  }
+  const u = document.getElementById("wbUrl");
+  const p = document.getElementById("wbPin");
+  if (u) u.value = wb.url;
+  if (p) p.value = wb.pin;
+  wbShowSettings(!wbConfigured());
+  wbShowLogin(true);
+  wbRender();
+
+  const ta = document.getElementById("wbInput");
   if (ta) {
     ta.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
-      if (e.isComposing || e.keyCode === 229) return;
+      if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중 Enter는 글자 확정
       const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.innerWidth >= 880;
       if (!e.shiftKey && desktop) {
         e.preventDefault();
-        chatSend();
+        wbSend();
       }
     });
-    chatAutoGrow(ta);
+    wbAutoGrow(ta);
   }
-  window.addEventListener("resize", chatComposerPlaceholder);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) chatStopPolling();
-    else if (currentView === "lara") { chatRefresh(false); chatStartPolling(); }
+
+  const body = document.getElementById("wbBody");
+  if (body) {
+    body.addEventListener("click", function (e) {
+      const t = e.target;
+      if (!t || !t.getAttribute) return;
+      const opt = t.closest ? t.closest(".req-opt") : null;
+      if (opt) {
+        wbAnswer(opt.getAttribute("data-req"), opt.getAttribute("data-opt"));
+        return;
+      }
+      const img = t.tagName === "IMG" && t.getAttribute("data-att") ? t : null;
+      if (img && img.src) {
+        wbOpenLightbox(img.src, img.getAttribute("data-name"));
+        return;
+      }
+      const file = t.tagName === "A" && t.getAttribute("data-att") ? t : null;
+      if (file) {
+        if (!file.href || file.href.endsWith("#")) {
+          e.preventDefault();
+          wbToast("파일을 아직 받아오는 중이에요.");
+        }
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") wbCloseLightbox();
   });
-  if (currentView === "lara") chatEnter();
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) wbStopPolling();
+    else if (currentView === "lara") {
+      wbPoll();
+      wbStartPolling();
+    }
+  });
+  window.addEventListener("online", function () {
+    if (currentView === "lara" && wb.connected) wbPoll();
+  });
+
+  if (currentView === "lara") wbEnter();
 }
 
 loadReplyState();
 renderAll();
-chatInit();
+wbInit();
+
 </script>
 <script>
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

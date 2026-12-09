@@ -16,42 +16,20 @@
 
 ## 라라 채팅 탭
 
-브라우저에서 라라와 비동기로 주고받는 채팅창입니다. 대화 내용은 이 공개 저장소가 아니라
-사용자가 따로 만든 **비공개 저장소**(기본값 `ssongbin58/laratalk-inbox`)에만 저장됩니다.
+폰·태블릿·PC방 브라우저 어디서든 **라라와 실시간으로** 대화하는 탭입니다.
+그냥 브라우저에서 피클 서버로 요청하면 CORS에 막히기 때문에, 무료 **Cloudflare Worker**
+(`cloudflare-worker/`)가 PIN 잠금 상태로 대신 중계합니다.
 
-- **연결**: `연결 설정` 패널에 저장소(`owner/repo`)와 Fine-grained PAT를 넣고 **저장**합니다.
-  토큰은 그 브라우저의 `localStorage`(`lara_chat_token`)에만 저장되고 코드에는 들어가지 않습니다.
-- **토큰 권한**: Repository access → Only select repositories → `laratalk-inbox`,
-  Permissions → Repository permissions → **Contents: Read and write**.
-- **공개 저장소 차단**: 연결 대상이 공개 저장소면(`private: false`) 전송을 막습니다.
-- **자동 확인**: 채팅 탭이 열려 있고 화면이 보이는 동안 30초마다 `messages.json`을 다시 읽습니다.
-  탭을 벗어나거나 백그라운드로 가면 멈춥니다.
+- **준비**: `cloudflare-worker/README_설치안내.md` 대로 Worker를 한 번 올리고 **KV(`LARATALK_KV`)** 와
+  **PIN(`LARATALK_PIN`)** 을 설정합니다. (무료, 복붙 1~2분)
+- **연결**: 라라 채팅 탭 → `연결 설정` 에 Worker 주소와 PIN을 넣고 **저장·연결**.
+  주소·PIN은 그 브라우저의 `localStorage`(`lara_worker_url`, `lara_worker_pin`)에만 저장됩니다.
+- **피클 로그인**(처음 한 번): ① 카카오 로그인 창 → 로그인 후 바뀐 주소(`kakao41aae…://oauth?code=…`)를
+  붙여넣기, 또는 ② PC 라라톡의 `data\session.json` 내용을 붙여넣기. 세션은 Worker의 KV에 보관되고
+  액세스 토큰은 Worker가 스스로 갱신하므로, 웹에서는 다시 로그인하지 않아도 됩니다(30일).
+- **실시간**: 채팅 탭이 보이는 동안 **3초마다** 새 메시지만 받아 옵니다(`?after_seq=`).
+  화면을 닫거나 백그라운드로 가면 멈춥니다.
+- **첨부**: 사진·PDF·문서·ZIP·코드 20MB까지. 사진은 눌러서 크게 볼 수 있습니다.
+- **카드 답변**: 라라가 보낸 선택지는 말풍선 안 버튼으로 바로 답할 수 있습니다.
 
-### 저장 파일 규약 — `chat/messages.json`
-
-GitHub Contents API로 읽고 씁니다(`GET`/`PUT` `https://api.github.com/repos/{owner}/{repo}/contents/chat/messages.json`).
-파일이 없으면(404) 첫 메시지를 보낼 때 새로 만듭니다.
-
-```json
-{
-  "app": "라라톡",
-  "version": 1,
-  "updatedAt": "2026-12-09T04:30:00.000Z",
-  "messages": [
-    { "id": "u-m3k2-8fa1c9", "sender": "user", "text": "내일 오전 그랜저 견적 정리해 줘",
-      "createdAt": "2026-12-09T04:30:00.000Z", "status": "pending" },
-    { "id": "l-m3k7-1b22de", "sender": "lara", "text": "정리했어요...",
-      "createdAt": "2026-12-09T04:33:12.000Z", "status": "done", "replyTo": "u-m3k2-8fa1c9" }
-  ]
-}
-```
-
-- 배열만 있는 `[{...}]` 형식도 읽습니다(처음 만들 때는 위 객체 형식으로 씁니다).
-- `sender`: `"user"`(사용자) 또는 `"lara"`(라라). 그 밖의 값은 `lara`로 읽습니다.
-- `status`: `pending` | `done` | `failed`. 사용자 메시지의 상태 표시에 씁니다.
-  (`status`가 `pending`인 채로 남아 있어도, 그 뒤에 라라 메시지가 있으면 화면은 `답변 완료`로 보여 줍니다.)
-- `replyTo`(선택): 라라 답장이 어느 메시지에 대한 답인지. 있으면 그 사용자 메시지는 `답변 완료`로 표시합니다.
-- 정렬은 `createdAt` 오름차순, 병합은 `id` 기준입니다. 그래서 라라가 답장을 쓸 때는
-  기존 배열을 그대로 두고 항목만 덧붙이면 되고, 해당 사용자 메시지의 `status`를 `done`으로 바꾸면 됩니다.
-- 파일 전체를 매번 다시 쓰므로, 쓰기 전에 최신 `sha`를 `GET`으로 받아 `PUT`에 함께 보내야 합니다
-  (409가 나면 최신 파일을 다시 읽어 `id` 기준으로 병합한 뒤 재시도 — 페이지가 이렇게 동작합니다).
+API·한도·문제 해결은 [`cloudflare-worker/README_설치안내.md`](cloudflare-worker/README_설치안내.md) 에 있습니다.

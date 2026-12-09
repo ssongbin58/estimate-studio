@@ -1,0 +1,26 @@
+# 라라톡 웹 브리지 (Cloudflare Worker)
+#
+# 대시보드에서 복붙으로 올릴 때는 이 파일이 필요 없습니다(README_설치안내.md 참고).
+# PC에서 wrangler 로 올릴 때만 씁니다.
+#
+#   npx wrangler kv namespace create LARATALK_KV     ← 나온 id 를 아래에 넣기
+#   npx wrangler secret put LARATALK_PIN             ← 접속 비밀번호 입력
+#   npx wrangler deploy
+
+name = "laratalk"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 무료 플랜에서 그대로 돕니다. 유료 기능은 쓰지 않습니다.
+
+[[kv_namespaces]]
+binding = "LARATALK_KV"
+id = "여기에_KV_네임스페이스_ID"
+
+# 선택: 허용 주소를 바꿀 때 (기본값은 아래 한 줄과 같습니다)
+# [vars]
+# LARATALK_ORIGINS = "https://ssongbin58.github.io"
+#
+# LARATALK_PIN 은 [vars] 에 쓰지 마세요 — 반드시 secret 으로 넣습니다.
+# (wrangler secret put LARATALK_PIN / 대시보드 Settings → Variables and Secrets → Secret)
