@@ -1799,9 +1799,9 @@ function chatStatusOf(m, doneIds, laraTimes) {
   if (m.status === "failed") return "failed";
   if (m.status === "done") return "done";
   if (doneIds && doneIds.has(m.id)) return "done";
-  if (m.status === "pending") return "pending";
-  // status가 없는 예전 메시지: 뒤에 라라 답장이 있으면 완료로 본다
-  if (laraTimes && laraTimes.some(t => t > new Date(m.createdAt).getTime())) return "done";
+  // status가 비어 있거나 아직 pending인데 뒤에 라라 답장이 있으면 답이 온 것으로 본다
+  const t = new Date(m.createdAt).getTime();
+  if (laraTimes && laraTimes.some(x => x > t)) return "done";
   return "pending";
 }
 function chatStatusChip(st) {
@@ -1867,6 +1867,7 @@ function chatRenderHead() {
   else if (chat.loading) text = "불러오는 중…";
   else if (chat.error) text = "연결 오류 · " + String(chat.error).slice(0, 44);
   else if (!chatConfigured()) text = "연결 설정이 필요해요";
+  else if (chat.verifiedRepo !== chat.repo || chat.isPrivate === null) text = "연결을 확인해 주세요";
   else if (chat.isPrivate === false) text = "공개 저장소라 전송을 막았어요";
   else if (chat.lastSync) text = "새 답장 30초마다 확인 · " + chatFmtTime(chat.lastSync.toISOString()) + " 동기화";
   else text = "라라 답장은 최대 5분";
