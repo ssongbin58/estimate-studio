@@ -406,6 +406,15 @@
   @media (min-width: 880px) {
     .chat-layout { grid-template-columns: 330px 1fr; }
   }
+  @media (max-width: 879px) {
+    .chat-layout > div:first-child { order: 2; }
+    .chat-shell {
+      order: 1;
+      height: calc(100vh - 178px);
+      height: calc(100dvh - 178px);
+      min-height: 380px;
+    }
+  }
   /* 웜 크림 · 네이비 (고객관리센터와 한 세트) */
   .chat-shell {
     --chat-bg: #FAF6EC;
@@ -549,6 +558,7 @@
     font-size: 12.5px; line-height: 1.7; padding: 26px 12px;
   }
   .chat-empty b { display: block; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+  .chat-empty strong { font-weight: 700; color: var(--text); }
   .chat-empty a { color: var(--blue); }
   .chat-hint { text-align: center; font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
   .chat-composer {
@@ -2002,6 +2012,7 @@ async function wbConnect(manual) {
     wbRenderHead();
     return false;
   }
+  wb.error = "";
   wbSetStatus("Worker 확인 중…", "");
   wbRenderHead();
   try {
@@ -2021,6 +2032,7 @@ async function wbConnect(manual) {
       return false;
     }
     wb.connected = true;
+    wb.error = "";
     if (h.room) wb.room = h.room;
     if (h.character && h.character.name) wb.characterName = h.character.name;
     wbShowLogin(false);
@@ -2031,7 +2043,8 @@ async function wbConnect(manual) {
     return true;
   } catch (e) {
     wb.connected = false;
-    wbSetStatus((e && e.message ? e.message : "Worker에 연결하지 못했어요.") + (e && e.status === 401 ? " PIN을 확인해 주세요." : ""), "err");
+    wb.error = (e && e.message ? e.message : "Worker에 연결하지 못했어요.") + (e && e.status === 401 ? " PIN을 확인해 주세요." : "");
+    wbSetStatus(wb.error, "err");
     wbShowSettings(true);
     wbRender();
     wbRenderHead();
@@ -2361,12 +2374,12 @@ function wbRender() {
 
   if (!wbConfigured()) {
     html = '<div class="chat-empty"><b>폰·태블릿에서도 라라와 대화해요</b>' +
-      "왼쪽 <b>연결 설정</b>에 Cloudflare Worker 주소와 PIN을 넣으면<br>어디서든 실시간으로 이어집니다." +
+      "왼쪽 <strong>연결 설정</strong>에 Cloudflare Worker 주소와 PIN을 넣으면<br>어디서든 실시간으로 이어집니다." +
       '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="wbToggleSettings(true)" type="button">연결 설정 열기</button></div>';
   } else if (!wb.connected) {
-    html = '<div class="chat-empty"><b>연결을 확인해 주세요</b>' +
-      "Worker는 그대로 있고, 피클 로그인만 다시 하면 됩니다.<br>" +
-      (wb.error ? "<span style=\"color:var(--red)\">" + wbEsc(wb.error) + "</span><br>" : "") +
+    html = '<div class="chat-empty"><b>' + (wb.error ? "연결하지 못했어요" : "연결을 확인해 주세요") + "</b>" +
+      (wb.error ? wbEsc(wb.error)
+                : "Worker는 그대로 있고, 피클 로그인만 다시 하면 됩니다.") + "<br>" +
       '<button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="wbConnect(true)" type="button">다시 연결</button></div>';
   } else {
     if (wb.hasMore) {
