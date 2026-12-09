@@ -9,7 +9,7 @@
 
 name = "laratalk"
 main = "worker.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2024-09-23"
 workers_dev = true
 
 # 무료 플랜에서 그대로 돕니다. 유료 기능은 쓰지 않습니다.

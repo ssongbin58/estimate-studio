@@ -2217,8 +2217,9 @@ async function wbRefresh(manual) {
   }
 }
 
-async function wbPoll() {
-  if (wb.busy || !wb.connected || wb.sending) return;
+async function wbPoll(force) {
+  if (wb.busy || !wb.connected) return;
+  if (wb.sending && !force) return;
   wb.busy = true;
   try {
     const q = wb.lastSeq > 0 ? "/api/messages?after_seq=" + wb.lastSeq + "&limit=100" : "/api/messages?limit=60";
@@ -2636,7 +2637,7 @@ async function wbSend() {
     });
     wb.lastSync = new Date();
     if (!wb.pollTimer) wbStartPolling();
-    wbPoll();
+    await wbPoll(true);
   } catch (e) {
     const m = wb.messages.find(x => x.id === id && x.local);
     if (m) m.failed = true;
