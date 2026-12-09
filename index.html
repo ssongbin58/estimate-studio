@@ -573,7 +573,8 @@
   #wbInput {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 42px;
+    min-height: 44px;
+    scrollbar-width: none;
     max-height: 160px;
     resize: none;
     border: 1px solid var(--chat-line);
@@ -585,16 +586,17 @@
     font-size: 14px;
     line-height: 1.5;
   }
+  #wbInput::-webkit-scrollbar { width: 0; height: 0; }
   #wbInput:focus { outline: 2px solid var(--chat-navy); outline-offset: -1px; }
   .chat-send {
-    flex: 0 0 auto; height: 42px; padding: 0 16px;
+    flex: 0 0 auto; height: 44px; padding: 0 16px;
     border: 0; border-radius: 12px;
     background: var(--chat-navy); color: #FFFFFF;
     font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .chat-send:disabled { opacity: .45; cursor: default; }
   .wb-cam {
-    flex: 0 0 auto; height: 42px; width: 42px;
+    flex: 0 0 auto; height: 44px; width: 44px;
     display: flex; align-items: center; justify-content: center;
     font-size: 17px; cursor: pointer;
   }
@@ -2432,7 +2434,7 @@ function wbUpdateSend() {
 function wbAutoGrow(ta) {
   if (!ta) return;
   ta.style.height = "auto";
-  ta.style.height = Math.min(Math.max(ta.scrollHeight, 42), 160) + "px";
+  ta.style.height = Math.min(Math.max(ta.scrollHeight, 44), 160) + "px";
 }
 
 function wbScrollBottom(force) {
