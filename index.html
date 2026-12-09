@@ -1821,8 +1821,9 @@ function chatRender() {
 
   if (chat.blocked) {
     html += '<div class="chat-empty"><b>이 화면에서는 연결할 수 없어요</b>' +
-      '피클 미니앱 화면은 바깥 인터넷이 막혀 있어요.<br>' +
-      '브라우저에서 <a href="https://ssongbin58.github.io/estimate-studio/" target="_blank" rel="noopener">ssongbin58.github.io/estimate-studio</a> 를 열거나,<br>홈 화면에 설치한 라라톡에서 사용해 주세요.' +
+      '피클 미니앱 화면은 바깥 인터넷이 막혀 있어 GitHub과 직접 통신할 수 없어요.<br>' +
+      '브라우저나 홈 화면에 설치한 라라톡에서 열어 주세요.<br>' +
+      '<a href="https://ssongbin58.github.io/estimate-studio/" target="_blank" rel="noopener">ssongbin58.github.io/estimate-studio</a>' +
       '<br><button class="btn-prompt" style="width:auto;margin:12px auto 0;padding:8px 14px" onclick="chatRetryProbe()" type="button">다시 확인</button></div>';
   } else if (!chatConfigured()) {
     html += '<div class="chat-empty"><b>라라와 대화를 시작해 볼까요?</b>' +
@@ -2007,8 +2008,9 @@ async function chatTest(quiet) {
   } catch (e) {
     chat.isPrivate = null;
     chat.verifiedRepo = "";
+    if (e && e.network && !chat.lastSync) chat.blocked = true;
     chatSetStatus(e && e.message ? e.message : "연결하지 못했어요.", "err");
-    chatRenderHead();
+    chatRender();
     return false;
   }
 }
@@ -2106,7 +2108,8 @@ async function chatRefresh(manual) {
     chat.error = "";
   } catch (e) {
     chat.error = e && e.message ? e.message : "불러오지 못했어요.";
-    if (manual) showToast("불러오지 못했어요. 설정을 확인해 주세요.");
+    if (e && e.network && !chat.lastSync) chat.blocked = true;
+    if (manual && !chat.blocked) showToast("불러오지 못했어요. 설정을 확인해 주세요.");
   } finally {
     chat.loading = false;
     if (btn) btn.disabled = false;
