@@ -1,13 +1,13 @@
 {
-  "name": "라라톡",
-  "short_name": "라라톡",
-  "description": "현대자동차 견적서를 고객 안내용 화면으로 정리해 주는 웹 앱",
+  "name": "RaraTalk 지휘소 · 라라톡",
+  "short_name": "RaraTalk",
+  "description": "현대자동차 견적서를 고객 안내용 화면으로 정리하는 RaraTalk 지휘소 (단일 안내·차종 비교·답문의·라라 채팅)",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#0F2747",
+  "background_color": "#FAF7F0",
+  "theme_color": "#F59E0B",
   "icons": [
     {
       "src": "icon-192.png",
