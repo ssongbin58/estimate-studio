@@ -57,6 +57,14 @@ check('Cloudflare Worker 연결 설정 UI(주소·PIN·저장·카카오·세션
 check('첫 화면 기본은 지휘소(home)', /return "home";/.test(html) && /if \(v === "chat"\) return "lara";/.test(html));
 check('setMode·setView가 지휘소 메뉴와 동기화된다', /data-rt-view/.test(html) && /pageTitle/.test(html) && /cc-car-row/.test(html));
 
+// 🚀 2차 대개편 — 뒤로가기 · 단계별 편집기 · AI 비서 팀 홈
+check('상단 ← 뒤로 단추(#navBackBtn)와 history 연동(pushState·popstate·navBack)이 있다', /id="navBackBtn"/.test(html) && /history\.pushState/.test(html) && /addEventListener\("popstate"/.test(html) && /function navBack\(\)/.test(html));
+check('지휘소 홈이 AI 비서 팀 카드 4개로 구성된다', ['고객·안부 비서', '스레드 비서', '견적·영업 비서', 'PC 개발 비서'].every((t) => html.includes(t)) && (html.match(/class="cc-card cc-team-card/g) || []).length === 4);
+check('단일 안내·차종 비교가 4단계 편집 카드를 쓴다', /id="estimateEditor"/.test(html) && /id="singleEditorMount"/.test(html) && /id="compareEditorMount"/.test(html) && ['차량 선택 · 기본가', '지원혜택 · 할인', '특장 · 용품 / 별도 품목', '실시간 합계 · 카톡 안내 멘트'].every((t) => html.includes(t)));
+check('지원혜택 원클릭 프리셋 6종+직접 추가, 특장·용품 프리셋 7종+직접 추가가 있다', ['연말 특별조건', '전시차 기본', '순수 전시차', '탁송료 할인', '다자녀/세제 감면', '노후차 지원'].every((t) => html.includes(t)) && ['썬팅', '블랙박스', '언더코팅', '유리막코팅', '전동 윙바디', '냉동탑/리프트'].every((t) => html.includes(t)) && /addBenefitPreset\(id\)/.test(html) && /addExtraPreset\(id\)/.test(html));
+check('혜택·특장 행에서 이름·세부조건·금액·삭제를 자유 편집한다', /updateBenefit\([^,]+, 'name'/.test(html) && /updateBenefit\([^,]+, 'note'/.test(html) && /updateBenefit\([^,]+, 'amount'/.test(html) && /updateExtra\([^,]+, 'name'/.test(html) && /updateExtra\([^,]+, 'note'/.test(html) && /updateExtra\([^,]+, 'amount'/.test(html) && /removeBenefit\(/.test(html) && /removeExtra\(/.test(html));
+check('카톡 멘트는 별표 없는 순수 텍스트로 만든다', /buildSingleMessage/.test(html) && /buildCompareMessage/.test(html) && !/\*\*/.test((html.match(/function buildSingleMessage[\s\S]*?function previewRows/) || [''])[0]));
+
 // 인라인 스크립트 문법
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 check('인라인 스크립트가 3개 이상 있다', scripts.length >= 3, String(scripts.length));
