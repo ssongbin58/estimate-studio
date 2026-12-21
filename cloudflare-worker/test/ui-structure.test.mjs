@@ -65,6 +65,17 @@ check('지원혜택 원클릭 프리셋 6종+직접 추가, 특장·용품 프�
 check('혜택·특장 행에서 이름·세부조건·금액·삭제를 자유 편집한다', /updateBenefit\([^,]+, 'name'/.test(html) && /updateBenefit\([^,]+, 'note'/.test(html) && /updateBenefit\([^,]+, 'amount'/.test(html) && /updateExtra\([^,]+, 'name'/.test(html) && /updateExtra\([^,]+, 'note'/.test(html) && /updateExtra\([^,]+, 'amount'/.test(html) && /removeBenefit\(/.test(html) && /removeExtra\(/.test(html));
 check('카톡 멘트는 별표 없는 순수 텍스트로 만든다', /buildSingleMessage/.test(html) && /buildCompareMessage/.test(html) && !/\*\*/.test((html.match(/function buildSingleMessage[\s\S]*?function previewRows/) || [''])[0]));
 
+// 🧮 더블픽(월납지원) · 주행거리 초과 패널티 안내 생성기
+check('지휘소 메뉴에 더블픽 안내·주행거리 패널티가 있다', /data-rt-view="doublepick"[^>]*>.*?더블픽 안내/.test(html) && /data-rt-view="mileage"[^>]*>.*?주행거리 패널티/.test(html));
+check('더블픽·주행거리 패널티 화면이 따로 있다', ['doublepickView', 'mileageView'].every((id) => new RegExp(`id="${id}"`).test(html)) && /RT_VIEW_NAMES = \{[^}]*doublepick: "더블픽 안내"[^}]*mileage: "주행거리 패널티"/.test(html));
+check('더블픽 입력(모델·월납입금·1회차 할인·추가 지원금·계약기간·브랜드 톤·약정거리)이 있다', ['dpModel', 'dpMonthly', 'dpBaseDiscount', 'dpExtra', 'dpMonths', 'dpDistanceLabel', 'dpToneChips', 'dpDistancePresets', 'dpDistanceList'].every((id) => new RegExp(`id="${id}"`).test(html)) && html.includes('제네시스 차콜+골드') && html.includes('현대 네이비+블루'));
+check('주행거리 입력(차종·신차가격·계약기간 2~5년·예상 총 주행거리)이 있다', ['mlModel', 'mlMsrp', 'mlYears', 'mlExpected', 'mlPresets'].every((id) => new RegExp(`id="${id}"`).test(html)) && ['value="2"', 'value="3"', 'value="4"', 'value="5"'].every((v) => html.includes(v)));
+check('두 생성기 모두 화면 미리보기 캔버스·이미지 저장/공유·카톡 멘트 복사가 있다', ['dpPreviewCanvas', 'mlPreviewCanvas', 'dpMsgPreview', 'mlMsgPreview'].every((id) => new RegExp(`id="${id}"`).test(html)) && ['dpSaveImage()', 'dpShareImage()', 'mlSaveImage()', 'mlShareImage()'].every((f) => html.includes(f)) && html.includes('navigator.share'));
+check('생성기 계산·이미지 함수(dpCalc·dpMessage·drawDoublePickCanvas·mlCalc·mlMessage·drawMileageCanvas)가 있다', ['function dpCalc(', 'function dpMessage(', 'function drawDoublePickCanvas(', 'function dpCompareRows(', 'function mlCalc(', 'function mlMessage(', 'function drawMileageCanvas(', 'function mlBracketRows('].every((f) => html.includes(f)));
+check('생성기 카톡 멘트 빌더에 마크다운 별표(**)가 없다', !/\*\*/.test((html.match(/function dpMessage[\s\S]*?\n}\n/) || [''])[0]) && !/\*\*/.test((html.match(/function mlMessage[\s\S]*?\n}\n/) || [''])[0]));
+check('안내 이미지 하단 바에 대리점·카마스터·전화번호가 들어간다', html.includes('현대자동차 어등대리점 | 김성빈 카마스터 · 010-6279-1680') && /genFooterText\(\)/.test(html));
+check('서비스워커 캐시가 v7 이상으로 올라갔다', /CACHE = 'raratalk-v([7-9]|\d{2,})'/.test(sw));
+
 // 인라인 스크립트 문법
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 check('인라인 스크립트가 3개 이상 있다', scripts.length >= 3, String(scripts.length));
