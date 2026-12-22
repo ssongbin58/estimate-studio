@@ -58,6 +58,7 @@
 | 대화 중계 | 최근 대화 60건 / `after_seq` 이후 새 메시지만 돌려줌 → 웹은 3초마다 이것만 호출 |
 | 사진·파일 | 20MB까지 업로드 중계, 첨부 원본은 `GET /api/attachment?id=` 로 중계 |
 | 카드 답변 | 라라가 보낸 선택지를 눌렀을 때 답변을 피클로 전달 |
+| 구글 캘린더 중계 | `GET /api/calendar?url=…` — Google Calendar 비공개 iCal(.ics) 주소(calendar.google.com 만 허용)를 대신 읽어 오피스 홈 캘린더 카드에 보여 줌 |
 
 ### 주소 목록
 
@@ -123,6 +124,7 @@ npx wrangler deploy
 node cloudflare-worker/test/worker.test.mjs       # Worker 단독: PIN·CORS·카카오·세션·메시지·첨부·갱신 38개
 node cloudflare-worker/test/dev-server.mjs 8788   # 로컬 서버 (index.html + 진짜 worker + 가짜 피클)
 node cloudflare-worker/test/ui-logic.test.mjs 8788  # 화면 로직: 연결·전송·사진·카드·폴링 11개
+node --test cloudflare-worker/test/calendar.test.mjs  # 오피스 홈·5개 카테고리·캘린더 파싱·Worker 중계
 ```
 
 모두 실제 네트워크 없이(가짜 피클·가짜 카카오) 돌아갑니다.

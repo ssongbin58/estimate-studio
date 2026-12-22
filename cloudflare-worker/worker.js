@@ -662,6 +662,22 @@ export function originAllowed(origin, env) {
   return false;
 }
 
+/** 구글 캘린더 비공개 iCal(.ics) 중계에 쓸 수 있는 주소인지 확인한다(calendar.google.com 만). */
+export function calendarUrlAllowed(value) {
+  const v = String(value ?? '').trim();
+  if (!v || v.length > 1000) return false;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
+    if (u.hostname !== 'calendar.google.com') return false;
+    if (!/\/calendar\/ical\//.test(u.pathname) && !/\.ics$/i.test(u.pathname)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function corsHeaders(origin, env) {
   const h = {
     'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -897,6 +913,27 @@ async function handle(request, env, url, cors) {
       },
       401,
     );
+  }
+
+  // ── 구글 캘린더 비공개 iCal(.ics) 중계 — 브라우저 CORS 를 피해 Worker 가 대신 읽는다 ──
+  if (p === '/api/calendar' && method === 'GET') {
+    const target = String(url.searchParams.get('url') || '');
+    if (!calendarUrlAllowed(target)) {
+      return R({ ok: false, error: 'bad_calendar_url', message: 'Google Calendar 비공개 iCal(.ics) 주소만 불러올 수 있습니다.' }, 400);
+    }
+    try {
+      const upstream = await fetchWithTimeout(target, { headers: { accept: 'text/calendar, text/plain;q=0.9, */*;q=0.5' } }, 12000);
+      if (!upstream.ok) {
+        return R({ ok: false, error: 'calendar_failed', message: `캘린더를 받지 못했습니다 (HTTP ${upstream.status})` }, 502);
+      }
+      const text = await upstream.text();
+      return new Response(text, {
+        status: 200,
+        headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'private, max-age=60', ...cors },
+      });
+    } catch (e) {
+      return R({ ok: false, error: 'calendar_failed', message: (e && e.message) || '캘린더에 연결하지 못했습니다.' }, 502);
+    }
   }
 
   // ── 상태 ──

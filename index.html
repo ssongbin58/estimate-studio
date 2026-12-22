@@ -1067,6 +1067,93 @@
   .dp-dist-row { grid-template-columns:minmax(0,1fr) 128px 32px; }
   .field select { width:100%; border:1px solid var(--border); background:var(--surface-sub); color:var(--text); border-radius:9px; padding:8px 10px; font-size:13.5px; font-family:inherit; }
   @media (max-width: 620px) { .gen-grid { grid-template-columns:1fr 1fr; } }
+
+  /* ===== 🏰 라라랜드 오피스 홈 · 5개 카테고리 메뉴 · 📅 캘린더 · 스하리 ===== */
+  .cc-office { margin-bottom: 16px; }
+  .cc-office-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #FAF7F0; box-shadow: var(--shadow); aspect-ratio: 1344 / 756; }
+  .cc-office-img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+  .cc-pin { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 9px 6px; border-radius: 11px; background: rgba(255,251,242,.88); border: 1px solid rgba(224,185,96,.8); box-shadow: 0 4px 12px rgba(64,51,29,.16); color: #3d2f10; line-height: 1.15; cursor: pointer; max-width: 150px; font-family: inherit; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  .cc-pin:hover { background: rgba(255,244,214,.96); box-shadow: 0 6px 16px rgba(64,51,29,.22); transform: translate(-50%, -50%) scale(1.04); z-index: 2; }
+  .cc-pin svg { width: 13px; height: 13px; color: #A17C38; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .cc-pin b { font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .cc-pin span { font-size: 9.5px; color: #7a5a20; white-space: nowrap; }
+  .cc-pin em { font-size: 8.5px; font-style: normal; font-weight: 700; color: #4A6C1E; background: #EEF5E0; border-radius: 999px; padding: 1px 6px; margin-top: 1px; white-space: nowrap; }
+  .cc-pin-boss { left: 53%; top: 12.5%; background: rgba(255,246,222,.92); border-color: #E0B960; }
+  .cc-pin-layul { left: 20%; top: 43%; }
+  .cc-pin-lael { left: 40%; top: 57.5%; }
+  .cc-pin-labom { left: 61%; top: 59%; }
+  .cc-pin-lao { left: 80%; top: 40%; }
+  .cc-office-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  .cc-office-quick button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; font-size: 10px; background: #FFFBF2; border: 1px solid #EFE0BC; border-radius: 9px; cursor: pointer; font-family: inherit; color: var(--text); }
+  .cc-office-quick button:hover { background: #FFF4D6; border-color: #D7BD8B; }
+  .cc-office-quick b { font-size: 11px; color: #553800; }
+  .cc-office-quick span { font-size: 9.5px; color: #7A5A20; }
+  .cc-office-quick svg { width: 15px; height: 15px; color: #A17C38; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 1000px) { .cc-pin { padding: 4px 6px; max-width: 120px; } .cc-pin b { font-size: 10px; } .cc-pin span { font-size: 9px; } .cc-office-quick b { font-size: 10.5px; } }
+  @media (max-width: 720px) { .cc-pin { display: none; } .cc-office-quick { grid-template-columns: 1fr 1fr; } }
+
+  /* 📅 오늘 일정 · 이번 주 일정 */
+  .cc-calendar { margin-bottom: 16px; }
+  .cc-cal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cc-cal-actions .cc-tag[data-state="ok"] { background: #EFF5E3; color: #3F5A1E; }
+  .cc-cal-actions .cc-tag[data-state="warn"] { background: #FDEEE8; color: #9C3B24; }
+  .cc-cal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+  .cc-cal-col { min-width: 0; }
+  .cc-cal-today { background: #FFFBF2; border: 1px solid #EFE0BC; border-radius: 12px; padding: 12px; }
+  .cc-cal-dayhead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .cc-cal-dayhead b { font-size: 12px; color: #553800; }
+  .cc-cal-dayhead span { font-size: 10px; color: #8D8B81; }
+  .cc-cal-day { padding: 8px 0; border-top: 1px dashed var(--border); }
+  .cc-cal-day:first-of-type { border-top: 0; padding-top: 0; }
+  .cc-cal-event { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; }
+  .cc-cal-time { flex: 0 0 auto; min-width: 42px; font-size: 10px; font-weight: 700; color: #6B4E16; background: #FFF3D9; border: 1px solid #F1DFB4; border-radius: 6px; padding: 2px 5px; text-align: center; white-space: nowrap; }
+  .cc-cal-event[data-source="customer"] .cc-cal-time { background: #EAF2E0; border-color: #CFE0B8; color: #3F5A1E; }
+  .cc-cal-info { flex: 1; min-width: 0; }
+  .cc-cal-info b { display: block; font-size: 11.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .cc-cal-info small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .cc-cal-src { flex: 0 0 auto; font-size: 9px; color: #8A8069; background: #F6F3EC; border-radius: 5px; padding: 2px 5px; white-space: nowrap; }
+  .cc-cal-none { font-size: 11px; color: #938E83; padding: 8px 0; }
+  .cc-cal-loading { font-size: 11px; color: #8D8B81; padding: 8px 0; }
+  .cc-cal-warn { font-size: 10.5px; color: #9C3B24; margin: 8px 0 0; }
+  .cc-cal-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; font-size: 10px; color: #8D8B81; }
+  .cc-cal-empty { text-align: center; padding: 18px 10px; background: #FFFBF2; border: 1px dashed #EFE0BC; border-radius: 12px; }
+  .cc-cal-empty b { display: block; font-size: 12.5px; color: #553800; margin-bottom: 4px; }
+  .cc-cal-empty p { font-size: 11.5px; margin: 0 auto 12px; max-width: 480px; }
+  .cc-cal-help { font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
+  @media (max-width: 720px) { .cc-cal-grid { grid-template-columns: 1fr; } .cc-cal-today { padding: 10px; } }
+
+  /* 5개 카테고리 사이드바 */
+  .sb-nav.sb-cat-nav { gap: 5px; }
+  .sb-cat { display: flex; flex-direction: column; gap: 1px; }
+  .sb-nav .sb-nav-home, .sb-nav .sb-cat-head { display: flex; align-items: center; gap: 9px; padding: 10px 10px; font-size: 12.5px; border-radius: 9px; font-weight: 700; color: #666962; }
+  .sb-nav .sb-cat-head { font-size: 12px; letter-spacing: -.2px; color: #4d4637; }
+  .sb-nav .sb-cat-head .sb-cat-caret { margin-left: auto; width: 6px; height: 6px; border-right: 1.5px solid #8C887F; border-bottom: 1.5px solid #8C887F; transform: rotate(45deg); transition: transform .15s; flex: 0 0 auto; }
+  .sb-nav .sb-cat-head[aria-expanded="false"] .sb-cat-caret { transform: rotate(-45deg); }
+  .sb-cat-items { display: flex; flex-direction: column; gap: 1px; margin: 1px 0 4px 12px; padding-left: 9px; border-left: 1.5px solid #E7DEC9; }
+  .sb-cat-items.is-collapsed { display: none; }
+  .sb-nav .sb-cat-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; font-size: 11.5px; border-radius: 8px; font-weight: 500; color: #6b6c64; line-height: 1.25; }
+  .sb-nav .sb-cat-item svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  .sb-nav .sb-cat-item.active { color: #553800; background: var(--side-active); font-weight: 700; }
+  .sb-nav .sb-cat-item.active::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #D38708; margin-left: auto; flex: 0 0 auto; }
+  .sb-cat.has-active > .sb-cat-head { color: #553800; background: #FBF1D8; }
+  .sb-nav .sb-nav-home.active { color: #553800; background: var(--side-active); font-weight: 700; }
+  .sb-tools-link { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .sb-nav .sb-tool-config { padding: 6px 10px; font-size: 10.5px; font-weight: 600; color: #9A7333; }
+
+  /* 📣 스하리 현황 · 마케팅 */
+  .cc-shari-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .cc-shari-step { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: #FFFEFB; cursor: pointer; }
+  .cc-shari-step input { width: 17px; height: 17px; accent-color: var(--gold); flex: 0 0 auto; }
+  .cc-shari-step b { display: block; font-size: 12px; }
+  .cc-shari-step small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .cc-shari-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cc-shari-day { padding: 10px 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
+  .cc-shari-day:first-child { border-top: 0; }
+  .cc-shari-day b { font-size: 11.5px; }
+  .cc-shari-day span { font-size: 10.5px; color: var(--muted); }
+  .cc-shari-day p { font-size: 11.5px; color: var(--text); margin: 2px 0 0; white-space: pre-wrap; }
+  .cc-marketing-handle { font-size: 17px; font-weight: 700; letter-spacing: -.5px; margin: 0 0 8px; }
+  @media (max-width: 600px) { .cc-shari-nums { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1085,6 +1172,14 @@
   <symbol id="rti-car" viewBox="0 0 24 24"><path d="M5 16h14l1-5-2-5H6L4 11Zm0 0v3M19 16v3M7 16a2 2 0 1 0 4 0M13 16a2 2 0 1 0 4 0"/></symbol>
   <symbol id="rti-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="rti-settings" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm8 3-2-1 .4-2.2-2-1.1-1.3 1.8h-2.2L11.6 7.7 9.6 8.8 10 11l-2 1 .4 2.2 2 1.1 1.3-1.8h2.2l1.3 1.8 2-1.1L18 12Z"/></symbol>
+  <symbol id="rti-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="rti-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+  <symbol id="rti-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Zm13-2a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="rti-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="rti-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="rti-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M19 8v6M16 11h6"/></symbol>
+  <symbol id="rti-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></symbol>
+  <symbol id="rti-tool" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></symbol>
 </svg>
 
 <div class="app">
@@ -1095,14 +1190,45 @@
     </div>
     <div class="sb-scroll">
       <div class="sb-label">나의 업무 공간</div>
-      <nav class="sb-nav" id="sbNav" aria-label="주 메뉴">
-        <button type="button" data-rt-view="home" onclick="setView('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-home"/></svg>지휘소</button>
-        <button type="button" data-rt-view="single" onclick="setView('single')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-file"/></svg>단일 안내</button>
-        <button type="button" data-rt-view="compare" onclick="setView('compare')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-scale"/></svg>차종 비교</button>
-        <button type="button" data-rt-view="doublepick" onclick="setView('doublepick')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-coin"/></svg>더블픽 안내</button>
-        <button type="button" data-rt-view="mileage" onclick="setView('mileage')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-road"/></svg>주행거리 패널티</button>
-        <button type="button" data-rt-view="reply" onclick="setView('reply')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-mail"/></svg>답문의</button>
-        <button type="button" data-rt-view="lara" onclick="setView('lara')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>라라 채팅</button>
+      <nav class="sb-nav sb-cat-nav" id="sbNav" aria-label="주 메뉴">
+        <button type="button" class="sb-nav-home" data-rt-view="home" title="지휘소 · 오피스 홈" onclick="setView('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-home"/></svg>오피스 홈</button>
+        <div class="sb-cat" data-rt-cat="sales">
+          <button type="button" class="sb-cat-head" data-rt-cat-toggle="sales" onclick="rtToggleCat('sales')" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-briefcase"/></svg>영업·견적실<i class="sb-cat-caret" aria-hidden="true"></i></button>
+          <div class="sb-cat-items" id="rtCat-sales">
+            <button type="button" class="sb-cat-item" data-rt-view="single" onclick="setView('single')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-file"/></svg>단일 안내</button>
+            <button type="button" class="sb-cat-item" data-rt-view="compare" onclick="setView('compare')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-scale"/></svg>차종 비교</button>
+            <button type="button" class="sb-cat-item" data-rt-view="reply" onclick="setView('reply')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-mail"/></svg>답문의</button>
+            <button type="button" class="sb-cat-item" data-rt-view="doublepick" onclick="setView('doublepick')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-coin"/></svg>더블픽 안내</button>
+            <button type="button" class="sb-cat-item" data-rt-view="mileage" onclick="setView('mileage')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-road"/></svg>주행거리 패널티</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="forecast" onclick="rtToolOpen('forecast')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-car"/></svg>예측물량 조회</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="commission" onclick="rtToolOpen('commission')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-coin"/></svg>수당 계산기</button>
+          </div>
+        </div>
+        <div class="sb-cat" data-rt-cat="care">
+          <button type="button" class="sb-cat-head" data-rt-cat-toggle="care" onclick="rtToggleCat('care')" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-users"/></svg>고객·안부실<i class="sb-cat-caret" aria-hidden="true"></i></button>
+          <div class="sb-cat-items" id="rtCat-care">
+            <button type="button" class="sb-cat-item" data-rt-tool="care" onclick="rtToolOpen('care')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-users"/></svg>고객·안부</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="leads" onclick="rtToolOpen('leads')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-userplus"/></svg>가망고객</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="customers" onclick="rtToolOpen('customers')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-window"/></svg>고객관리센터 실행</button>
+          </div>
+        </div>
+        <div class="sb-cat" data-rt-cat="marketing">
+          <button type="button" class="sb-cat-head" data-rt-cat-toggle="marketing" onclick="rtToggleCat('marketing')" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-megaphone"/></svg>마케팅실<i class="sb-cat-caret" aria-hidden="true"></i></button>
+          <div class="sb-cat-items" id="rtCat-marketing">
+            <button type="button" class="sb-cat-item" data-rt-view="marketing" onclick="setView('marketing')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>스레드 마케팅</button>
+            <button type="button" class="sb-cat-item" data-rt-view="shari" onclick="setView('shari')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-heart"/></svg>스하리 현황</button>
+          </div>
+        </div>
+        <div class="sb-cat" data-rt-cat="dev">
+          <button type="button" class="sb-cat-head" data-rt-cat-toggle="dev" onclick="rtToggleCat('dev')" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-settings"/></svg>개발·PC실<i class="sb-cat-caret" aria-hidden="true"></i></button>
+          <div class="sb-cat-items" id="rtCat-dev">
+            <button type="button" class="sb-cat-item" data-rt-tool="codex" onclick="rtToolOpen('codex')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-settings"/></svg>PC 작업 (코덱스·제미니)</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="evwork" onclick="rtToolOpen('evwork')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-bolt"/></svg>전기차 업무센터 실행</button>
+            <button type="button" class="sb-cat-item" data-rt-tool="archive" onclick="rtToolOpen('archive')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-tool"/></svg>작업 보관함</button>
+            <button type="button" class="sb-cat-item" data-rt-view="lara" onclick="setView('lara')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>라라 채팅</button>
+          </div>
+        </div>
+        <div class="sb-tools-link"><button type="button" class="sb-tool-config" onclick="rtOpenToolConfig()">도구 연결 설정</button></div>
       </nav>
       <div class="sb-note"><b>라라와 함께하는 하루</b>고객에게 더 가까이,<br>일하는 하루는 더 가볍게.</div>
     </div>
@@ -1140,6 +1266,29 @@
       </div>
       <span class="cc-intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rti-sun"/></svg></span>
     </div>
+    <section class="cc-office" aria-label="라라랜드 AI 오피스">
+      <div class="cc-office-stage">
+        <img class="cc-office-img" src="assets/raraland-office.png" alt="라라랜드 네 남매 AI 오피스 — 대표 책상의 김성빈 대표와 라라, 고객·안부 라율, 마케팅 라엘, 영업·견적 라봄, PC 개발 라오" draggable="false">
+        <button type="button" class="cc-pin cc-pin-boss" onclick="setView('home')" title="김성빈 대표 &amp; 라라 — 오피스 홈"><b>김성빈 대표 &amp; 라라</b><em>지휘 중</em></button>
+        <button type="button" class="cc-pin cc-pin-layul" onclick="rtToolOpen('care')" title="라율 — 고객·안부실로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-users"/></svg><b>라율</b><span>고객·안부</span><em>고객·안부실</em></button>
+        <button type="button" class="cc-pin cc-pin-lael" onclick="setView('marketing')" title="라엘 — 마케팅실로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-megaphone"/></svg><b>라엘</b><span>마케팅</span><em>마케팅실</em></button>
+        <button type="button" class="cc-pin cc-pin-labom" onclick="setView('single')" title="라봄 — 영업·견적실로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-file"/></svg><b>라봄</b><span>영업·견적</span><em id="rtPinLabom">영업·견적실</em></button>
+        <button type="button" class="cc-pin cc-pin-lao" onclick="rtToolOpen('codex')" title="라오 — 개발·PC실로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-settings"/></svg><b>라오</b><span>PC 개발</span><em>개발·PC실</em></button>
+      </div>
+      <div class="cc-office-quick" role="group" aria-label="네 남매 퀵 이동">
+        <button type="button" onclick="rtToolOpen('care')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-users"/></svg><b>라율</b><span>고객·안부</span></button>
+        <button type="button" onclick="setView('marketing')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-megaphone"/></svg><b>라엘</b><span>마케팅</span></button>
+        <button type="button" onclick="setView('single')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-file"/></svg><b>라봄</b><span>영업·견적</span></button>
+        <button type="button" onclick="rtToolOpen('codex')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-settings"/></svg><b>라오</b><span>PC 개발</span></button>
+      </div>
+    </section>
+    <article class="cc-card cc-calendar" id="calendarCard">
+      <div class="cc-card-head">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-calendar"/></svg>오늘 일정 · 이번 주 일정</h2>
+        <div class="cc-cal-actions"><span class="cc-tag" id="calStatus">연결 전</span><button type="button" class="cc-btn" onclick="calOpenSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-settings"/></svg>캘린더 연결 설정</button></div>
+      </div>
+      <div id="calendarBody" class="cc-cal-body"><div class="cc-cal-empty"><b>아직 캘린더가 연결되지 않았어요.</b><p>기본 캘린더와 성빈 고객관리 Google Calendar의 비공개 iCal(.ics) 주소를 넣으면 오늘과 이번 주 일정을 여기서 바로 보여 드려요.</p><button class="cc-primary-btn" type="button" onclick="calOpenSettings()">캘린더 연결 설정</button></div></div>
+    </article>
     <div class="cc-team-grid">
       <article class="cc-card cc-team-card cc-team-care">
         <div class="cc-card-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-users"/></svg>고객·안부 비서</h2><span class="cc-tag">PC 라라톡 연동</span></div>
@@ -1205,6 +1354,58 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- 마케팅실: 스레드 마케팅 -->
+  <section id="marketingView" class="cc-home hidden" aria-label="스레드 마케팅">
+    <div class="cc-intro">
+      <div>
+        <span class="cc-eyebrow">라라랜드의 다음 이야기</span>
+        <h1>스레드 마케팅</h1>
+        <p>계정 정보와 게시 준비 메모를 관리하세요.</p>
+      </div>
+      <span class="cc-intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rti-megaphone"/></svg></span>
+    </div>
+    <article class="cc-card">
+      <div class="cc-card-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>내 스레드 계정</h2><span class="cc-tag">영업 유입 채널</span></div>
+      <p class="cc-marketing-handle">@hyundai.raraland</p>
+      <p class="cc-muted">팔로워·조회수 통계는 아직 연결되지 않았습니다. 숫자를 추측해서 보여 주지 않아요.</p>
+      <div class="cc-inline">
+        <a class="cc-primary-btn" href="https://www.threads.net/@hyundai.raraland" target="_blank" rel="noopener">내 스레드 열기 ↗</a>
+        <button type="button" class="cc-btn" onclick="setView('shari')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-heart"/></svg>스하리 현황 보기</button>
+        <button type="button" class="cc-btn" onclick="setView('lara')"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>라라와 게시글 준비</button>
+      </div>
+      <h3 style="margin-top:18px">게시 준비 메모</h3>
+      <div class="field"><textarea id="rtMarketingMemo" rows="6" maxlength="3000" placeholder="다음 스레드 글 소재·문구 후보를 적어 두세요 (이 브라우저에만 저장)"></textarea></div>
+      <div class="cc-inline"><button type="button" class="cc-primary-btn" onclick="rtSaveMarketingMemo()">메모 저장</button><span class="cc-muted" id="rtMarketingSavedAt"></span></div>
+    </article>
+  </section>
+
+  <!-- 마케팅실: 스하리 현황 -->
+  <section id="shariView" class="cc-home hidden" aria-label="스하리 현황">
+    <div class="cc-intro">
+      <div>
+        <span class="cc-eyebrow">매일의 소통 루틴</span>
+        <h1>스하리 현황</h1>
+        <p>오늘의 스레드 소통(스하리) 루틴을 체크하고 좋아요·팔로우·리포스트 기록을 남겨요.</p>
+      </div>
+      <span class="cc-intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#rti-heart"/></svg></span>
+    </div>
+    <article class="cc-card">
+      <div class="cc-card-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-heart"/></svg>오늘의 스하리 체크</h2><span class="cc-tag" id="shariTodayTag"></span></div>
+      <div id="shariChecklist" class="cc-shari-list"></div>
+      <div class="field-grid cc-shari-nums">
+        <div class="field"><label>좋아요</label><input id="shariLikes" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>팔로우</label><input id="shariFollows" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>리포스트</label><input id="shariReposts" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label>오늘 메모</label><textarea id="shariMemo" rows="3" maxlength="600" placeholder="오늘 스하리에서 쓴 소통 멘트·반응 좋았던 글을 적어 두세요"></textarea></div>
+      <div class="cc-inline"><button type="button" class="cc-primary-btn" onclick="shariSave()">저장</button><button type="button" class="cc-btn" onclick="shariClearToday()">오늘 기록 초기화</button><span class="cc-muted" id="shariSavedAt"></span></div>
+    </article>
+    <article class="cc-card" style="margin-top:16px">
+      <div class="cc-card-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rti-chat"/></svg>최근 7일 기록</h2><a class="cc-btn" href="https://www.threads.net/@hyundai.raraland" target="_blank" rel="noopener">내 스레드 열기 ↗</a></div>
+      <div id="shariHistory"></div>
+    </article>
   </section>
 
   <!-- Car Strip -->
@@ -1726,6 +1927,36 @@
   </div>
 </div>
 
+<!-- 📅 캘린더 연결 설정 -->
+<div class="modal-backdrop" id="calModal">
+  <div class="modal">
+    <h3>캘린더 연결 설정</h3>
+    <p class="cc-cal-help">Google Calendar → 설정 → 내 캘린더 → 캘린더 통합 → <b>비공개 주소의 iCal 형식</b>을 복사해 붙여넣으세요.</p>
+    <div class="field"><label>기본 캘린더 (.ics 주소)</label><input id="calPrimaryUrl" type="url" maxlength="1000" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></div>
+    <div class="field"><label>성빈 고객관리 (.ics 주소)</label><input id="calCustomerUrl" type="url" maxlength="1000" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></div>
+    <p class="cc-cal-help">주소는 이 브라우저(localStorage)에만 저장됩니다. 브라우저에서 바로 읽기 어려우면 라라 채팅의 Cloudflare Worker(연결 설정)를 통해 읽어 옵니다.</p>
+    <p class="cc-cal-warn" id="calModalError"></p>
+    <div class="action-row">
+      <button class="btn-prompt" style="margin:0" onclick="calCloseSettings()">취소</button>
+      <button class="btn-primary" onclick="calSaveSettings()">저장하고 불러오기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🧰 도구 연결 설정 (PC 라라톡 도구·예측물량 조회·수당 계산기 등에 주소/링크 연결) -->
+<div class="modal-backdrop" id="rtToolModal">
+  <div class="modal">
+    <h3 id="rtToolTitle">도구 연결 설정</h3>
+    <p class="cc-cal-help" id="rtToolNote"></p>
+    <div id="rtToolFields"></div>
+    <p class="cc-cal-warn" id="rtToolError"></p>
+    <div class="action-row">
+      <button class="btn-prompt" style="margin:0" onclick="rtCloseToolModal()">닫기</button>
+      <button class="btn-primary" id="rtToolSaveBtn" onclick="rtSaveToolModal()">저장</button>
+    </div>
+  </div>
+</div>
+
 <canvas id="exportCanvas" width="1400" height="1900" class="hidden"></canvas>
 <div class="toast" id="toast"></div>
 
@@ -1849,7 +2080,7 @@ let currentView = (() => {
   try {
     const v = sessionStorage.getItem("est_view");
     if (v === "chat") return "lara";
-    if (["home", "single", "compare", "doublepick", "mileage", "reply", "lara"].includes(v)) return v;
+    if (["home", "single", "compare", "doublepick", "mileage", "reply", "marketing", "shari", "lara"].includes(v)) return v;
   } catch {}
   return "home";
 })();
@@ -2006,7 +2237,7 @@ function showToast(msg) {
 }
 
 /* ── 뒤로가기(브라우저 history + 상단 ← 뒤로 단추) ────────────────── */
-const RT_VIEW_NAMES = { home: "지휘소", single: "단일 안내", compare: "차종 비교", doublepick: "더블픽 안내", mileage: "주행거리 패널티", reply: "답문의", lara: "라라 채팅" };
+const RT_VIEW_NAMES = { home: "지휘소", single: "단일 안내", compare: "차종 비교", doublepick: "더블픽 안내", mileage: "주행거리 패널티", reply: "답문의", marketing: "스레드 마케팅", shari: "스하리 현황", lara: "라라 채팅" };
 let rtNavReady = false;
 function rtValidView(v) { return Object.prototype.hasOwnProperty.call(RT_VIEW_NAMES, v); }
 function rtHistoryState(view, depth) { return { raratalkEstimate: true, view, depth }; }
@@ -2704,6 +2935,201 @@ function renderReply() {
   renderReplyPreview();
 }
 
+/* ── 5개 카테고리 메뉴 · 도구 연결 · 스하리 현황 · 스레드 마케팅 ───────────── */
+const RT_CATS = {
+  office: ["home"],
+  sales: ["single", "compare", "reply", "doublepick", "mileage"],
+  care: [],
+  marketing: ["marketing", "shari"],
+  dev: ["lara"],
+};
+const rtClosedCats = {};
+const RT_TOOLS = {
+  forecast: { name: "예측물량 조회", hint: "PC 라라톡 [내 도구 모음]에서 연결해 쓰는 예측물량 조회 도구예요. 주소(또는 pickle:// 미니앱 링크)를 넣어 두면 여기서 바로 열 수 있어요." },
+  commission: { name: "수당 계산기", hint: "PC 라라톡 [내 도구 모음]의 수당 계산기예요. 주소(또는 pickle:// 미니앱 링크)를 넣어 두면 여기서 바로 열 수 있어요." },
+  care: { name: "고객·안부", hint: "PC 라라톡의 고객·안부 화면이에요. 이 PC에서 라라톡을 쓰고 있다면 주소(예: http://127.0.0.1:48700)를 넣어 바로 열 수 있어요." },
+  leads: { name: "가망고객", hint: "PC 라라톡의 가망고객 화면이에요. 이 PC에서 라라톡 주소(예: http://127.0.0.1:48700)를 넣어 두면 여기서도 바로 열려요." },
+  customers: { name: "고객관리센터 실행", hint: "PC 라라톡 [도구 연결 설정]에서 고객관리센터 실행 파일이나 웹 주소를 연결해 써요. 웹에서는 고객관리센터 웹 주소가 있으면 여기에 넣어 바로 열 수 있어요." },
+  codex: { name: "PC 작업 (코덱스·제미니)", hint: "코덱스·제미나이 실행은 PC 라라톡의 PC 작업 화면에서 해요. PC 라라톡 주소(예: http://127.0.0.1:48700)를 넣어 두면 여기서 바로 열려요." },
+  evwork: { name: "전기차 업무센터 실행", hint: "PC 라라톡 [도구 연결 설정]에서 EVWorkCenter 실행 파일을 연결해 써요. 웹 주소가 있으면 여기에 넣어 바로 열 수 있어요." },
+  archive: { name: "작업 보관함", hint: "PC 라라톡의 작업 보관함은 이 PC 데이터 폴더에 저장돼요. PC 라라톡 주소(예: http://127.0.0.1:48700)를 넣어 두면 여기서 바로 열려요." },
+};
+const RT_TOOLS_KEY = "raratalk.tools.v1";
+function rtToolUrlValid(url) { return /^(https?:\/\/|pickle:\/\/)/i.test(String(url || "").trim()); }
+function rtLoadTools() { try { const raw = JSON.parse(localStorage.getItem(RT_TOOLS_KEY) || "{}"); return raw && typeof raw === "object" ? raw : {}; } catch { return {}; } }
+function rtSaveTools(map) { try { localStorage.setItem(RT_TOOLS_KEY, JSON.stringify(map)); return true; } catch { return false; } }
+function rtToolUrl(id) { const map = rtLoadTools(); const u = String(map[id] || "").trim(); return rtToolUrlValid(u) ? u : ""; }
+let rtToolEditing = "";
+function rtToolRow(id) {
+  const t = RT_TOOLS[id];
+  if (!t) return "";
+  const url = rtToolUrl(id);
+  return '<div class="field"><label>' + escAttr(t.name) + '</label><input data-rt-tool-input="' + id + '" type="text" maxlength="1000" value="' + escAttr(url) + '" placeholder="https://… 또는 pickle://mini-app?id=…"></div>';
+}
+function rtOpenToolModal(id) {
+  const t = RT_TOOLS[id];
+  if (!t) return;
+  rtToolEditing = id;
+  const title = document.getElementById("rtToolTitle");
+  if (title) title.textContent = t.name + " 연결";
+  const note = document.getElementById("rtToolNote");
+  if (note) note.innerHTML = escAttr(t.hint) + (rtToolUrl(id) ? "" : "<br>아직 주소가 연결되지 않았어요.");
+  const box = document.getElementById("rtToolFields");
+  if (box) box.innerHTML = rtToolRow(id);
+  const err = document.getElementById("rtToolError");
+  if (err) err.textContent = "";
+  const save = document.getElementById("rtToolSaveBtn");
+  if (save) save.textContent = "저장하고 열기";
+  const modal = document.getElementById("rtToolModal");
+  if (modal) modal.classList.add("open");
+}
+function rtOpenToolConfig() {
+  rtToolEditing = "config";
+  const title = document.getElementById("rtToolTitle");
+  if (title) title.textContent = "도구 연결 설정";
+  const note = document.getElementById("rtToolNote");
+  if (note) note.textContent = "주소를 넣어 두면 사이드바에서 바로 열 수 있어요. 비워 두면 연결이 해제됩니다. 이 브라우저(localStorage)에만 저장됩니다.";
+  const box = document.getElementById("rtToolFields");
+  if (box) box.innerHTML = Object.keys(RT_TOOLS).map(rtToolRow).join("");
+  const err = document.getElementById("rtToolError");
+  if (err) err.textContent = "";
+  const save = document.getElementById("rtToolSaveBtn");
+  if (save) save.textContent = "저장";
+  const modal = document.getElementById("rtToolModal");
+  if (modal) modal.classList.add("open");
+}
+function rtCloseToolModal() { const modal = document.getElementById("rtToolModal"); if (modal) modal.classList.remove("open"); }
+function rtSaveToolModal() {
+  const box = document.getElementById("rtToolFields");
+  const err = document.getElementById("rtToolError");
+  if (!box) return;
+  const map = rtLoadTools();
+  const inputs = box.querySelectorAll("[data-rt-tool-input]");
+  let firstUrl = "";
+  for (const input of inputs) {
+    const id = input.getAttribute("data-rt-tool-input");
+    const url = String(input.value || "").trim();
+    if (url && !rtToolUrlValid(url)) {
+      if (err) err.textContent = (RT_TOOLS[id] ? RT_TOOLS[id].name : id) + " 주소는 http(s):// 또는 pickle:// 로 시작해야 해요.";
+      return;
+    }
+    if (url) { map[id] = url; if (id === rtToolEditing) firstUrl = url; }
+    else delete map[id];
+  }
+  rtSaveTools(map);
+  rtCloseToolModal();
+  showToast("도구 연결을 저장했어요.");
+  if (rtToolEditing !== "config" && firstUrl) { try { window.open(firstUrl, "_blank", "noopener"); } catch {} }
+}
+function rtToolOpen(id) {
+  const url = rtToolUrl(id);
+  if (url) { try { window.open(url, "_blank", "noopener"); } catch {} return; }
+  rtOpenToolModal(id);
+}
+function rtToggleCat(id) {
+  rtClosedCats[id] = !rtClosedCats[id];
+  rtSyncNavCats();
+}
+function rtSyncNavCats() {
+  const activeCat = Object.keys(RT_CATS).find((id) => (RT_CATS[id] || []).includes(currentView));
+  document.querySelectorAll("[data-rt-cat]").forEach((el) => { el.classList.toggle("has-active", el.getAttribute("data-rt-cat") === activeCat); });
+  document.querySelectorAll("[data-rt-cat-toggle]").forEach((head) => {
+    const id = head.getAttribute("data-rt-cat-toggle");
+    const closed = !!rtClosedCats[id];
+    head.setAttribute("aria-expanded", String(!closed));
+    const box = document.getElementById("rtCat-" + id);
+    if (box) box.classList.toggle("is-collapsed", closed);
+  });
+}
+function rtRenderOfficeStatus() {
+  const el = document.getElementById("rtPinLabom");
+  if (el) el.textContent = (Array.isArray(cars) && cars.length ? "견적 차종 " + cars.length + "대" : "영업·견적실");
+  const memo = document.getElementById("rtMarketingMemo");
+  if (memo && !memo.dataset.loaded) { try { memo.value = localStorage.getItem("raratalk.marketing.memo") || ""; } catch {} memo.dataset.loaded = "1"; }
+}
+function rtSaveMarketingMemo() {
+  const memo = document.getElementById("rtMarketingMemo");
+  if (!memo) return;
+  try { localStorage.setItem("raratalk.marketing.memo", memo.value); } catch {}
+  const saved = document.getElementById("rtMarketingSavedAt");
+  if (saved) saved.textContent = "저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  showToast("게시 준비 메모를 저장했어요.");
+}
+const RT_SHARI_STEPS = [
+  { id: "morning", label: "오전 스하리", hint: "좋아요 10 · 맞팔 위주" },
+  { id: "lunch", label: "낮 12:30 스하리", hint: "좋아요 10" },
+  { id: "evening", label: "오후 17:30 스하리", hint: "좋아요 10" },
+  { id: "reply", label: "답글·문의 확인", hint: "새 답글·차량 문의·DM" },
+  { id: "set", label: "맞팔·리포스트 세트", hint: "일반 실사용자 위주" },
+];
+const RT_SHARI_KEY = "raratalk.shari.v1";
+function shariDateStr(d) { const t = d || new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+function shariLoadAll() { try { const raw = JSON.parse(localStorage.getItem(RT_SHARI_KEY) || "{}"); return raw && typeof raw === "object" ? raw : {}; } catch { return {}; } }
+function shariSaveAll(all) { try { localStorage.setItem(RT_SHARI_KEY, JSON.stringify(all)); } catch {} }
+function shariBlank() { return { checks: {}, likes: "", follows: "", reposts: "", memo: "" }; }
+function shariRenderHistory() {
+  const hist = document.getElementById("shariHistory");
+  if (!hist) return;
+  const all = shariLoadAll();
+  const dates = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); dates.push(shariDateStr(d)); }
+  const rows = dates.filter((dt) => all[dt]).map((dt) => {
+    const s = all[dt];
+    const done = RT_SHARI_STEPS.filter((st) => s.checks && s.checks[st.id]).length;
+    return '<div class="cc-shari-day"><b>' + dt + '</b><span>' + done + '/' + RT_SHARI_STEPS.length + ' 체크 · 좋아요 ' + escAttr(s.likes || '0') + ' · 팔로우 ' + escAttr(s.follows || '0') + ' · 리포스트 ' + escAttr(s.reposts || '0') + '</span>' + (s.memo ? '<p>' + escAttr(s.memo) + '</p>' : '') + '</div>';
+  });
+  hist.innerHTML = rows.length ? rows.join("") : '<div class="cc-empty">최근 7일 기록이 없어요. 오늘 스하리를 체크해 보세요.</div>';
+}
+function shariRender() {
+  const box = document.getElementById("shariChecklist");
+  if (!box) return;
+  const all = shariLoadAll();
+  const date = shariDateStr();
+  const today = all[date] || shariBlank();
+  const tag = document.getElementById("shariTodayTag");
+  if (tag) tag.textContent = date + " (" + "일월화수목금토"[new Date().getDay()] + ")";
+  box.innerHTML = RT_SHARI_STEPS.map((step) => '<label class="cc-shari-step"><input type="checkbox" data-shari-check="' + step.id + '"' + (today.checks && today.checks[step.id] ? " checked" : "") + '><span><b>' + escAttr(step.label) + '</b><small>' + escAttr(step.hint) + '</small></span></label>').join("");
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? "" : String(v); };
+  setVal("shariLikes", today.likes); setVal("shariFollows", today.follows); setVal("shariReposts", today.reposts); setVal("shariMemo", today.memo);
+  const saved = document.getElementById("shariSavedAt");
+  if (saved) saved.textContent = today.savedAt ? "저장됨 · " + today.savedAt : "";
+  shariRenderHistory();
+}
+function shariSave() {
+  const all = shariLoadAll();
+  const date = shariDateStr();
+  const prev = all[date] || shariBlank();
+  const checks = Object.assign({}, prev.checks || {});
+  document.querySelectorAll("[data-shari-check]").forEach((cb) => { checks[cb.getAttribute("data-shari-check")] = !!cb.checked; });
+  const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  all[date] = { checks, likes: val("shariLikes"), follows: val("shariFollows"), reposts: val("shariReposts"), memo: val("shariMemo"), savedAt: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) };
+  shariSaveAll(all);
+  const saved = document.getElementById("shariSavedAt");
+  if (saved) saved.textContent = "저장됨 · " + all[date].savedAt;
+  shariRenderHistory();
+  showToast("오늘 스하리 기록을 저장했어요.");
+}
+function shariToggleStep(id, checked) {
+  const all = shariLoadAll();
+  const date = shariDateStr();
+  const cur = all[date] || shariBlank();
+  cur.checks = cur.checks || {};
+  cur.checks[id] = !!checked;
+  all[date] = cur;
+  shariSaveAll(all);
+  shariRenderHistory();
+}
+function shariClearToday() {
+  if (!window.confirm("오늘 스하리 기록을 지울까요?")) return;
+  const all = shariLoadAll();
+  delete all[shariDateStr()];
+  shariSaveAll(all);
+  shariRender();
+}
+document.addEventListener("change", (e) => {
+  const cb = e.target && e.target.closest ? e.target.closest("[data-shari-check]") : null;
+  if (cb) shariToggleStep(cb.getAttribute("data-shari-check"), cb.checked);
+});
 function renderAll() {
   const modeCorpEl = document.getElementById("modeCorp");
   const modePersonalEl = document.getElementById("modePersonal");
@@ -2712,18 +3138,19 @@ function renderAll() {
   // 옛 탭 버튼(숨김)과 지휘소 화면 전환을 함께 맞춘다.
   const tabMap = { tabSingle: "single", tabCompare: "compare", tabReply: "reply", tabLara: "lara" };
   Object.keys(tabMap).forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("active", currentView === tabMap[id]); });
-  const viewMap = { homeView: "home", singleView: "single", compareView: "compare", doublepickView: "doublepick", mileageView: "mileage", replyView: "reply", laraView: "lara" };
+  const viewMap = { homeView: "home", singleView: "single", compareView: "compare", doublepickView: "doublepick", mileageView: "mileage", replyView: "reply", marketingView: "marketing", shariView: "shari", laraView: "lara" };
   Object.keys(viewMap).forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", currentView !== viewMap[id]); });
   const carCardEl = document.getElementById("carCard");
-  if (carCardEl) carCardEl.classList.toggle("hidden", currentView === "home" || currentView === "reply" || currentView === "lara" || currentView === "doublepick" || currentView === "mileage");
+  if (carCardEl) carCardEl.classList.toggle("hidden", currentView === "home" || currentView === "reply" || currentView === "lara" || currentView === "doublepick" || currentView === "mileage" || currentView === "marketing" || currentView === "shari");
 
   // 지휘소 왼쪽 메뉴 · 상단 제목
-  const rtLabels = { home: "지휘소", single: "단일 안내", compare: "차종 비교", doublepick: "더블픽 안내", mileage: "주행거리 패널티", reply: "답문의", lara: "라라 채팅" };
+  const rtLabels = { home: "지휘소", single: "단일 안내", compare: "차종 비교", doublepick: "더블픽 안내", mileage: "주행거리 패널티", reply: "답문의", marketing: "스레드 마케팅", shari: "스하리 현황", lara: "라라 채팅" };
   document.querySelectorAll("[data-rt-view]").forEach(btn => {
     const active = btn.getAttribute("data-rt-view") === currentView;
     btn.classList.toggle("active", active);
     if (active) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
   });
+  if (typeof rtSyncNavCats === "function") rtSyncNavCats();
   const titleEl = document.getElementById("pageTitle");
   if (titleEl) titleEl.textContent = rtLabels[currentView] || "지휘소";
 
@@ -2733,6 +3160,9 @@ function renderAll() {
   renderPreview();
   renderCompare();
   renderReply();
+  if (typeof rtRenderOfficeStatus === "function") rtRenderOfficeStatus();
+  if (currentView === "shari") shariRender();
+  if (typeof calSync === "function") calSync();
   if (typeof rtSyncBack === "function") rtSyncBack();
   if (typeof renderHome === "function") renderHome();
   if (typeof dpRender === "function") dpRender();
@@ -4785,6 +5215,444 @@ if (typeof rtInitHistory === "function") rtInitHistory();
 renderAll();
 wbInit();
 
+</script>
+<script id="rtCalendarScript">
+/* ── 📅 구글 캘린더 비공개 iCal(.ics) — 브라우저에서 직접 읽고, 막히면 라라 채팅 Worker로 중계 ──
+   오늘(KST)부터 7일 뒤까지 8일로 묶어 '오늘 일정 · 이번 주 일정' 카드에 보여 준다. */
+const CAL_KEY = "raratalk.calendar.v1";
+const CAL_KST_TZ = "Asia/Seoul";
+const CAL_DAY_MS = 24 * 60 * 60 * 1000;
+const CAL_MAX_OCC = 1500;
+const CAL_WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+const CAL_BYDAY_INDEX = { MO: 0, TU: 1, WE: 2, TH: 3, FR: 4, SA: 5, SU: 6 };
+const calState = { feed: null, loading: false, at: 0, key: "", lastError: "" };
+function calPad2(n) { return String(n).padStart(2, "0"); }
+function calEscape(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+
+function calIsIcsUrl(value) {
+  const v = String(value == null ? "" : value).trim();
+  if (!v || v.length > 1000) return false;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:") return false;
+    if (u.username || u.password) return false;
+    if (u.hostname !== "calendar.google.com") return false;
+    if (!/\/calendar\/ical\//.test(u.pathname) && !/\.ics$/i.test(u.pathname)) return false;
+    return true;
+  } catch { return false; }
+}
+function calSanitize(raw) {
+  const r = raw && typeof raw === "object" ? raw : {};
+  const primary = String(r.primary == null ? "" : r.primary).trim();
+  const customer = String(r.customer == null ? "" : r.customer).trim();
+  return { primary: calIsIcsUrl(primary) ? primary : "", customer: calIsIcsUrl(customer) ? customer : "" };
+}
+function calLoadSettings() {
+  try { return calSanitize(JSON.parse(localStorage.getItem(CAL_KEY) || "{}")); } catch { return { primary: "", customer: "" }; }
+}
+function calOpenSettings() {
+  const s = calLoadSettings();
+  const a = document.getElementById("calPrimaryUrl");
+  const b = document.getElementById("calCustomerUrl");
+  if (a) a.value = s.primary;
+  if (b) b.value = s.customer;
+  const err = document.getElementById("calModalError");
+  if (err) err.textContent = "";
+  const modal = document.getElementById("calModal");
+  if (modal) modal.classList.add("open");
+}
+function calCloseSettings() { const modal = document.getElementById("calModal"); if (modal) modal.classList.remove("open"); }
+function calSaveSettings() {
+  const a = document.getElementById("calPrimaryUrl");
+  const b = document.getElementById("calCustomerUrl");
+  const err = document.getElementById("calModalError");
+  const primary = String(a && a.value ? a.value : "").trim();
+  const customer = String(b && b.value ? b.value : "").trim();
+  for (const [v, label] of [[primary, "기본 캘린더"], [customer, "성빈 고객관리"]]) {
+    if (v && !calIsIcsUrl(v)) {
+      if (err) err.textContent = label + " 주소는 Google Calendar 비공개 iCal 주소(https://calendar.google.com/.../basic.ics)를 넣어 주세요.";
+      return;
+    }
+  }
+  try { localStorage.setItem(CAL_KEY, JSON.stringify({ primary, customer })); } catch {}
+  calCloseSettings();
+  calState.key = "";
+  calState.feed = null;
+  showToast(primary || customer ? "캘린더 주소를 저장했어요. 일정을 불러올게요." : "캘린더 연결을 해제했어요.");
+  calRefresh(true);
+}
+
+/* ── 시간대 도우미 ── */
+function calPartsInTz(ms, timeZone) {
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  const map = {};
+  for (const p of fmt.formatToParts(new Date(ms))) if (p.type !== "literal") map[p.type] = p.value;
+  return { y: +map.year, m: +map.month, d: +map.day, hh: +map.hour, mm: +map.minute, ss: +map.second };
+}
+function calTzOffsetMs(ms, timeZone) {
+  if (timeZone === "UTC" || timeZone === "Etc/UTC") return 0;
+  const p = calPartsInTz(ms, timeZone);
+  const asUTC = Date.UTC(p.y, p.m - 1, p.d, p.hh, p.mm, p.ss);
+  return asUTC - Math.floor(ms / 1000) * 1000;
+}
+function calZonedToUtcMs(y, m, d, hh, mm, ss, timeZone) {
+  const guess = Date.UTC(y, m - 1, d, hh, mm, ss);
+  if (timeZone === "UTC" || timeZone === "Etc/UTC") return guess;
+  let off = calTzOffsetMs(guess, timeZone);
+  const out = guess - off;
+  off = calTzOffsetMs(out, timeZone);
+  return guess - off;
+}
+function calDayIdx(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / CAL_DAY_MS); }
+function calDateFromIdx(i) { const dt = new Date(i * CAL_DAY_MS); return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() }; }
+function calDateStr(y, m, d) { return y + "-" + calPad2(m) + "-" + calPad2(d); }
+function calWeekdayOfIdx(i) { return CAL_WEEKDAY_KO[new Date(i * CAL_DAY_MS).getUTCDay()]; }
+function calAddMonths(y, m, n) { const total = y * 12 + (m - 1) + n; return { y: Math.floor(total / 12), m: (total % 12) + 1 }; }
+function calDaysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+/* ── iCal 읽기 ── */
+function calParseProp(line) {
+  const colon = line.indexOf(":");
+  if (colon < 0) return null;
+  const head = line.slice(0, colon);
+  const value = line.slice(colon + 1);
+  const segs = [];
+  let cur = "", quoted = false;
+  for (const ch of head) {
+    if (ch === '"') quoted = !quoted;
+    if (ch === ";" && !quoted) { segs.push(cur); cur = ""; } else cur += ch;
+  }
+  segs.push(cur);
+  const name = segs[0].toUpperCase();
+  const params = {};
+  for (const s of segs.slice(1)) { const eq = s.indexOf("="); if (eq > 0) params[s.slice(0, eq).toUpperCase()] = s.slice(eq + 1).replace(/^"|"$/g, ""); }
+  return { name, params, value };
+}
+function calUnescape(v) { return String(v == null ? "" : v).replace(/\\n/gi, "\n").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\").trim(); }
+function calParseDateValue(value, params, defaultTz) {
+  const v = String(value == null ? "" : value).trim();
+  if (!v) return null;
+  const p = params || {};
+  if (p.VALUE === "DATE" || /^\d{8}$/.test(v)) {
+    if (!/^\d{8}$/.test(v)) return null;
+    return { allDay: true, y: +v.slice(0, 4), m: +v.slice(4, 6), d: +v.slice(6, 8), hh: 0, mi: 0, ss: 0, tz: CAL_KST_TZ };
+  }
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/.exec(v);
+  if (!m) return null;
+  return { allDay: false, y: +m[1], m: +m[2], d: +m[3], hh: +m[4], mi: +m[5], ss: +(m[6] || 0), tz: m[7] ? "UTC" : p.TZID || defaultTz || CAL_KST_TZ };
+}
+function calParseDateList(value, params) {
+  const out = [];
+  for (const piece of String(value == null ? "" : value).split(",")) { const parsed = calParseDateValue(piece.trim(), params); if (parsed) out.push(parsed); }
+  return out;
+}
+function calParseDuration(value) {
+  const m = /^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(String(value == null ? "" : value).trim());
+  if (!m) return 0;
+  const sign = m[1] === "-" ? -1 : 1;
+  return sign * (((+(m[2] || 0) * 7 + +(m[3] || 0)) * CAL_DAY_MS) + ((+(m[4] || 0) * 3600 + +(m[5] || 0) * 60 + +(m[6] || 0)) * 1000));
+}
+function calParseRule(value) {
+  const rule = { freq: "", interval: 1, count: 0, until: null, byday: [] };
+  for (const part of String(value == null ? "" : value).toUpperCase().split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    const k = part.slice(0, eq).trim(), v = part.slice(eq + 1).trim();
+    if (k === "FREQ") rule.freq = v;
+    else if (k === "INTERVAL") rule.interval = Math.max(1, parseInt(v, 10) || 1);
+    else if (k === "COUNT") rule.count = Math.max(0, parseInt(v, 10) || 0);
+    else if (k === "UNTIL") rule.until = calParseDateValue(v, {});
+    else if (k === "BYDAY") rule.byday = v.split(",").map((s) => s.trim().replace(/^[+-]?\d+/, "")).filter((s) => CAL_BYDAY_INDEX[s] !== undefined);
+  }
+  return rule;
+}
+function calOccMs(desc) { return desc.allDay ? Date.UTC(desc.y, desc.m - 1, desc.d) : calZonedToUtcMs(desc.y, desc.m, desc.d, desc.hh, desc.mi, desc.ss, desc.tz); }
+function calOccDayIdx(desc) { return calDayIdx(desc.y, desc.m, desc.d); }
+function calExpandDates(startDesc, rule, win) {
+  const out = [];
+  if (!rule || !rule.freq) return [startDesc];
+  const interval = rule.interval || 1;
+  const firstDay = calOccDayIdx(startDesc);
+  const winFirstDay = calDayIdx(win.startKst.y, win.startKst.m, win.startKst.d);
+  const winLastDay = calDayIdx(win.endKst.y, win.endKst.m, win.endKst.d);
+  const untilMs = rule.until ? calOccMs(rule.until) : null;
+  const untilDay = rule.until && rule.until.allDay ? calDayIdx(rule.until.y, rule.until.m, rule.until.d) : null;
+  let produced = 0;
+  const push = (y, m, d) => {
+    const desc = { ...startDesc, y, m, d };
+    if (rule.until) {
+      if (rule.until.allDay) { if (calDayIdx(y, m, d) > untilDay) return false; }
+      else if (calOccMs(desc) > untilMs) return false;
+    }
+    out.push(desc);
+    return true;
+  };
+  if (rule.freq === "DAILY") {
+    const fromK = Math.max(0, Math.floor((winFirstDay - firstDay) / interval) - 1);
+    for (let k = fromK; k < fromK + CAL_MAX_OCC; k++) {
+      if (rule.count && k >= rule.count) break;
+      const day = firstDay + k * interval;
+      if (day > winLastDay + 1) break;
+      const dd = calDateFromIdx(day);
+      if (!push(dd.y, dd.m, dd.d)) break;
+    }
+  } else if (rule.freq === "WEEKLY") {
+    const weekStep = 7 * interval;
+    const startMon = ((firstDay + 3) % 7 + 7) % 7;
+    const weekStart = firstDay - startMon;
+    if (rule.byday.length) {
+      const days = rule.byday.map((d) => CAL_BYDAY_INDEX[d]).sort((a, b) => a - b);
+      let w = rule.count ? 0 : Math.max(0, Math.floor((winFirstDay - weekStart) / weekStep) - 1);
+      for (let loops = 0; loops < CAL_MAX_OCC && out.length < CAL_MAX_OCC; w++, loops++) {
+        const ws = weekStart + w * weekStep;
+        if (ws > winLastDay + 1) break;
+        let exceeded = false;
+        for (const wd of days) {
+          const day = ws + wd;
+          if (day < firstDay) continue;
+          if (rule.count && produced >= rule.count) break;
+          if (day > winLastDay + 1) continue;
+          const dd = calDateFromIdx(day);
+          produced++;
+          if (!push(dd.y, dd.m, dd.d)) { exceeded = true; break; }
+        }
+        if (exceeded) break;
+      }
+    } else {
+      const fromK = Math.max(0, Math.floor((winFirstDay - firstDay) / weekStep) - 1);
+      for (let k = fromK; k < fromK + CAL_MAX_OCC; k++) {
+        if (rule.count && k >= rule.count) break;
+        const day = firstDay + k * weekStep;
+        if (day > winLastDay + 1) break;
+        const dd = calDateFromIdx(day);
+        if (!push(dd.y, dd.m, dd.d)) break;
+      }
+    }
+  } else if (rule.freq === "MONTHLY") {
+    const fromK = Math.max(0, Math.floor((winFirstDay - firstDay) / (31 * interval)) - 1);
+    for (let k = fromK; k < fromK + CAL_MAX_OCC; k++) {
+      if (rule.count && k >= rule.count) break;
+      const ym = calAddMonths(startDesc.y, startDesc.m, k * interval);
+      const firstOfMonth = calDayIdx(ym.y, ym.m, 1);
+      if (firstOfMonth > winLastDay + 1) break;
+      if (startDesc.d > calDaysInMonth(ym.y, ym.m)) continue;
+      if (firstOfMonth + startDesc.d - 1 <= winLastDay + 1 && !push(ym.y, ym.m, startDesc.d)) break;
+    }
+  } else if (rule.freq === "YEARLY") {
+    const fromK = rule.count ? 0 : Math.max(0, startDesc.y - win.startKst.y - 1);
+    for (let k = fromK; k < fromK + CAL_MAX_OCC; k++) {
+      if (rule.count && k >= rule.count) break;
+      const y = startDesc.y + k * interval;
+      if (calDayIdx(y, startDesc.m, startDesc.d) > winLastDay + 1) break;
+      if (!push(y, startDesc.m, startDesc.d)) break;
+    }
+  } else return [startDesc];
+  return out;
+}
+function calMakeWindow(now) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const p = calPartsInTz(nowMs, CAL_KST_TZ);
+  const todayIdx = calDayIdx(p.y, p.m, p.d);
+  const days = [];
+  for (let i = 0; i < 8; i++) { const dd = calDateFromIdx(todayIdx + i); days.push({ date: calDateStr(dd.y, dd.m, dd.d), weekday: calWeekdayOfIdx(todayIdx + i) }); }
+  const startMs = calZonedToUtcMs(p.y, p.m, p.d, 0, 0, 0, CAL_KST_TZ);
+  const endKst = calDateFromIdx(todayIdx + 8);
+  return { nowMs, todayIdx, today: days[0].date, todayLabel: p.m + "월 " + p.d + "일 " + calWeekdayOfIdx(todayIdx) + "요일", days, startMs, endMs: startMs + 8 * CAL_DAY_MS, startKst: { y: p.y, m: p.m, d: p.d }, endKst };
+}
+function calWindow(now) {
+  const w = calMakeWindow(now || new Date());
+  return { nowMs: w.nowMs, today: w.today, todayLabel: w.todayLabel, days: w.days.map((d) => d.date), firstDate: w.days[0].date, lastDate: w.days[7].date, startMs: w.startMs, endMs: w.endMs };
+}
+function calParseIcs(text, opts) {
+  const options = opts || {};
+  const source = options.source || "primary";
+  const sourceLabel = options.sourceLabel || "기본 캘린더";
+  const now = options.now || new Date();
+  if (typeof text !== "string" || !text.trim()) return [];
+  const win = calMakeWindow(now);
+  const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\n[ \t]/g, "").split("\n");
+  const raw = [];
+  let cur = null;
+  for (const line of lines) {
+    if (!line) continue;
+    const prop = calParseProp(line);
+    if (!prop) continue;
+    if (prop.name === "BEGIN" && prop.value.trim().toUpperCase() === "VEVENT") { cur = { exdates: [], rdates: [] }; continue; }
+    if (prop.name === "END" && prop.value.trim().toUpperCase() === "VEVENT") { if (cur) raw.push(cur); cur = null; continue; }
+    if (!cur) continue;
+    if (prop.name === "UID") cur.uid = calUnescape(prop.value);
+    else if (prop.name === "SUMMARY") cur.summary = calUnescape(prop.value);
+    else if (prop.name === "LOCATION") cur.location = calUnescape(prop.value);
+    else if (prop.name === "DESCRIPTION") cur.description = calUnescape(prop.value);
+    else if (prop.name === "DTSTART") cur.dtstart = calParseDateValue(prop.value, prop.params);
+    else if (prop.name === "DTEND") cur.dtend = calParseDateValue(prop.value, prop.params);
+    else if (prop.name === "DURATION") cur.duration = calParseDuration(prop.value);
+    else if (prop.name === "RRULE") cur.rrule = calParseRule(prop.value);
+    else if (prop.name === "EXDATE") cur.exdates.push(...calParseDateList(prop.value, prop.params));
+    else if (prop.name === "RDATE") cur.rdates.push(...calParseDateList(prop.value, prop.params));
+  }
+  const events = [];
+  const winFirstDate = win.days[0].date, winLastDate = win.days[7].date;
+  for (const ev of raw) {
+    if (!ev.dtstart) continue;
+    const startDesc = { ...ev.dtstart };
+    startDesc.ms = startDesc.allDay ? Date.UTC(startDesc.y, startDesc.m - 1, startDesc.d) : calOccMs(startDesc);
+    let durationMs = 0, allDaySpan = 1;
+    if (startDesc.allDay) {
+      if (ev.dtend) allDaySpan = Math.max(1, Math.round(calOccDayIdx(ev.dtend) - calOccDayIdx(startDesc)));
+      else if (ev.duration) allDaySpan = Math.max(1, Math.round(ev.duration / CAL_DAY_MS));
+    } else {
+      if (ev.dtend) durationMs = calOccMs(ev.dtend) - startDesc.ms;
+      else if (ev.duration) durationMs = ev.duration;
+      if (!Number.isFinite(durationMs) || durationMs < 0) durationMs = 0;
+    }
+    const exTimed = new Set(), exAllDay = new Set();
+    for (const ex of ev.exdates || []) {
+      if (ex.allDay) exAllDay.add("D:" + ex.y + "-" + calPad2(ex.m) + "-" + calPad2(ex.d));
+      else exTimed.add(calOccMs(ex));
+    }
+    const dates = calExpandDates(startDesc, ev.rrule, win);
+    for (const rd of ev.rdates || []) {
+      if (rd.allDay && rd.y === startDesc.y && rd.m === startDesc.m && rd.d === startDesc.d) continue;
+      dates.push(rd.allDay ? { ...startDesc, y: rd.y, m: rd.m, d: rd.d } : { ...startDesc, y: rd.y, m: rd.m, d: rd.d, hh: rd.hh, mi: rd.mi, ss: rd.ss, tz: rd.tz });
+    }
+    if (!dates.length) dates.push(startDesc);
+    for (const d of dates) {
+      if (startDesc.allDay) {
+        if (exAllDay.has("D:" + d.y + "-" + calPad2(d.m) + "-" + calPad2(d.d))) continue;
+        const dStr = calDateStr(d.y, d.m, d.d);
+        const endD = calDateFromIdx(calDayIdx(d.y, d.m, d.d) + allDaySpan);
+        const endStr = calDateStr(endD.y, endD.m, endD.d);
+        if (!(dStr <= winLastDate && endStr > winFirstDate)) continue;
+        events.push({ uid: ev.uid || source + "-" + dStr + "-" + (ev.summary || ""), summary: ev.summary || "(제목 없음)", location: ev.location || "", description: ev.description || "", allDay: true, date: dStr, endDate: endStr, startMs: Date.UTC(d.y, d.m - 1, d.d), endMs: Date.UTC(endD.y, endD.m - 1, endD.d), startTime: "", endTime: "", source, sourceLabel });
+      } else {
+        const sMs = calOccMs(d);
+        if (exTimed.has(sMs)) continue;
+        const eMs = sMs + durationMs;
+        if (!(sMs < win.endMs && eMs > win.startMs)) continue;
+        const sp = calPartsInTz(sMs, CAL_KST_TZ), ep = calPartsInTz(eMs, CAL_KST_TZ);
+        events.push({ uid: ev.uid || source + "-" + sMs + "-" + (ev.summary || ""), summary: ev.summary || "(제목 없음)", location: ev.location || "", description: ev.description || "", allDay: false, date: calDateStr(sp.y, sp.m, sp.d), endDate: calDateStr(ep.y, ep.m, ep.d), startMs: sMs, endMs: eMs, startTime: calPad2(sp.hh) + ":" + calPad2(sp.mm), endTime: durationMs > 0 ? calPad2(ep.hh) + ":" + calPad2(ep.mm) : "", source, sourceLabel });
+      }
+    }
+  }
+  const seen = new Set();
+  return events.filter((e) => { const k = e.uid + "|" + e.startMs; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => (a.allDay !== b.allDay ? (a.allDay ? -1 : 1) : a.startMs - b.startMs || a.summary.localeCompare(b.summary)));
+}
+function calPublicEvent(e) {
+  return { uid: e.uid, summary: e.summary, location: e.location, description: e.description, allDay: e.allDay, date: e.date, endDate: e.endDate, startMs: e.startMs, endMs: e.endMs, startTime: e.startTime, endTime: e.endTime, time: e.allDay ? "종일" : (e.endTime && e.endTime !== e.startTime ? e.startTime + "~" + e.endTime : e.startTime), source: e.source, sourceLabel: e.sourceLabel };
+}
+function calBuildFeed(sources, now) {
+  const win = calMakeWindow(now || new Date());
+  const all = [], status = [];
+  for (const src of sources || []) {
+    if (src.error) { status.push({ key: src.key, label: src.label, ok: false, count: 0, error: String(src.error) }); continue; }
+    let evs = [];
+    try { evs = calParseIcs(src.ics || "", { source: src.key, sourceLabel: src.label, now: win.nowMs }); }
+    catch { status.push({ key: src.key, label: src.label, ok: false, count: 0, error: "일정을 읽지 못했습니다" }); continue; }
+    all.push(...evs);
+    status.push({ key: src.key, label: src.label, ok: true, count: evs.length, error: "" });
+  }
+  all.sort((a, b) => (a.allDay !== b.allDay ? (a.allDay ? -1 : 1) : a.startMs - b.startMs || a.summary.localeCompare(b.summary)));
+  const days = win.days.map((d, i) => {
+    const events = all.filter((e) => (e.allDay ? (e.date <= d.date && e.endDate > d.date) : e.date === d.date));
+    return { date: d.date, weekday: d.weekday, label: i === 0 ? "오늘" : i === 1 ? "내일" : d.weekday + "요일", shortDate: (+d.date.slice(5, 7)) + "/" + (+d.date.slice(8, 10)), isToday: i === 0, events: events.map(calPublicEvent) };
+  });
+  return { ok: true, configured: true, today: win.today, todayLabel: win.todayLabel, updatedAt: new Date(win.nowMs).toISOString(), sources: status, todayEvents: days[0].events, days, error: "" };
+}
+
+/* ── 불러오기: 직접 fetch → 실패하면 라라 채팅 Worker(/api/calendar) 중계 ── */
+async function calFetchSource(url) {
+  let directErr = "";
+  try {
+    const r = await fetch(url, { cache: "no-store", redirect: "follow" });
+    if (r.ok) return { ok: true, text: await r.text() };
+    directErr = "HTTP " + r.status;
+  } catch { directErr = "브라우저 직접 연결 차단(CORS)"; }
+  let wu = "", wp = "";
+  try { wu = String(localStorage.getItem("lara_worker_url") || "").trim(); wp = String(localStorage.getItem("lara_worker_pin") || "").trim(); } catch {}
+  wu = wu.replace(/\/+$/, "");
+  if (wu && wp) {
+    try {
+      const r2 = await fetch(wu + "/api/calendar?url=" + encodeURIComponent(url), { headers: { "x-laratalk-pin": wp }, cache: "no-store" });
+      if (r2.ok) return { ok: true, text: await r2.text() };
+      let msg = "";
+      try { const j = await r2.json(); msg = j && (j.message || j.error); } catch {}
+      return { ok: false, error: msg ? msg + " (HTTP " + r2.status + ")" : "Worker HTTP " + r2.status };
+    } catch { return { ok: false, error: "Worker에도 연결하지 못했어요" }; }
+  }
+  return { ok: false, error: directErr + " — 라라 채팅의 Worker 연결 설정을 하면 Worker를 통해 읽어 옵니다." };
+}
+async function calRefresh(force) {
+  if (calState.loading) return;
+  const settings = calLoadSettings();
+  const entries = [["primary", "기본 캘린더", settings.primary], ["customer", "성빈 고객관리", settings.customer]].filter((e) => e[2]);
+  if (!entries.length) {
+    calState.feed = { ok: true, configured: false, today: "", todayLabel: "", updatedAt: new Date().toISOString(), sources: [], todayEvents: [], days: [], error: "" };
+    calState.at = Date.now();
+    calRender();
+    return;
+  }
+  calState.loading = true;
+  if (!calState.feed) calRender();
+  const results = await Promise.all(entries.map(async (e) => {
+    const res = await calFetchSource(e[2]);
+    return res.ok ? { key: e[0], label: e[1], ics: res.text } : { key: e[0], label: e[1], error: res.error };
+  }));
+  calState.feed = calBuildFeed(results, new Date());
+  calState.at = Date.now();
+  calState.loading = false;
+  calRender();
+}
+function calSync() {
+  const s = calLoadSettings();
+  const key = (s.primary || "") + "|" + (s.customer || "");
+  if (key !== calState.key) { calState.key = key; calState.feed = null; calRefresh(false); return; }
+  if (calState.feed && !calState.loading) calRender();
+  else if (key && !calState.loading && !calState.feed) calRefresh(false);
+}
+
+/* ── 그리기 ── */
+function calEventHtml(e) {
+  const time = e.allDay ? "종일" : (e.time || (e.endTime && e.endTime !== e.startTime ? e.startTime + "–" + e.endTime : (e.startTime || "")));
+  const src = e.source === "customer" ? "고객관리" : "기본";
+  return '<div class="cc-cal-event" data-source="' + calEscape(e.source || "") + '"><span class="cc-cal-time">' + calEscape(time) + '</span><div class="cc-cal-info"><b>' + calEscape(e.summary || "(제목 없음)") + '</b>' + (e.location ? "<small>" + calEscape(e.location) + "</small>" : "") + '</div><span class="cc-cal-src">' + calEscape(src) + "</span></div>";
+}
+function calEmptyText(t) { return '<div class="cc-cal-none">' + calEscape(t) + "</div>"; }
+function calRender() {
+  const body = document.getElementById("calendarBody");
+  if (!body) return;
+  const status = document.getElementById("calStatus");
+  const feed = calState.feed;
+  if (!feed) {
+    if (status) { status.textContent = "불러오는 중"; status.setAttribute("data-state", "off"); }
+    body.innerHTML = '<div class="cc-cal-loading">일정을 불러오고 있어요…</div>';
+    return;
+  }
+  if (!feed.configured) {
+    if (status) { status.textContent = "연결 전"; status.setAttribute("data-state", "off"); }
+    body.innerHTML = '<div class="cc-cal-empty"><b>아직 캘린더가 연결되지 않았어요.</b><p>기본 캘린더와 성빈 고객관리 Google Calendar의 비공개 iCal(.ics) 주소를 넣으면 오늘과 이번 주 일정을 여기서 바로 보여 드려요.</p><button class="cc-primary-btn" type="button" onclick="calOpenSettings()">캘린더 연결 설정</button></div>';
+    return;
+  }
+  const days = feed.days || [];
+  const today = days[0] || { label: "오늘", events: [] };
+  const week = days.slice(1);
+  const errs = (feed.sources || []).filter((s) => s && !s.ok);
+  if (status) { status.textContent = errs.length ? "일부 연결 오류" : "연결됨"; status.setAttribute("data-state", errs.length ? "warn" : "ok"); }
+  const todayHtml = today.events && today.events.length ? today.events.map(calEventHtml).join("") : calEmptyText("오늘은 일정이 없어요.");
+  const weekDays = week.filter((d) => d.events && d.events.length);
+  const weekHtml = weekDays.length ? weekDays.map((d) => '<div class="cc-cal-day"><div class="cc-cal-dayhead"><b>' + calEscape(d.label) + "</b><span>" + calEscape(d.shortDate || "") + "</span></div>" + d.events.map(calEventHtml).join("") + "</div>").join("") : calEmptyText("이번 주 예정된 일정이 없어요.");
+  const updated = feed.updatedAt ? new Date(feed.updatedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "";
+  body.innerHTML = '<div class="cc-cal-grid"><div class="cc-cal-col cc-cal-today"><div class="cc-cal-dayhead"><b>오늘</b><span>' + calEscape(feed.todayLabel || "") + '</span></div>' + todayHtml + '</div><div class="cc-cal-col"><div class="cc-cal-dayhead"><b>이번 주</b><span>오늘부터 7일</span></div>' + weekHtml + "</div></div>"
+    + (errs.length ? '<p class="cc-cal-warn">일부 캘린더를 불러오지 못했어요: ' + errs.map((e) => calEscape(e.label + " (" + e.error + ")")).join(", ") + "</p>" : "")
+    + '<div class="cc-cal-foot"><span>마지막 확인 ' + calEscape(updated) + '</span><button class="cc-btn" type="button" onclick="calRefresh(true)" style="padding:4px 8px;font-size:10px">새로고침</button></div>';
+}
+function calInit() {
+  calState.key = "";
+  calSync();
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { calCloseSettings(); if (typeof rtCloseToolModal === "function") rtCloseToolModal(); } });
+calInit();
 </script>
 <script>
 /* RaraTalk 지휘소 — 좁은 화면(휴대폰·태블릿 세로) 메뉴 서랍 */

@@ -1,6 +1,6 @@
 /* RaraTalk 지휘소 (견적 안내 스튜디오) - minimal service worker for PWA installability */
-const CACHE = 'raratalk-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'raratalk-v8';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './assets/raraland-office.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
