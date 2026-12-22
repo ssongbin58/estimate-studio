@@ -152,7 +152,7 @@ test('5개 카테고리 사이드바: 오피스 홈 · 영업·견적실 · 고�
   assert.ok(html.includes('function rtToggleCat(id)') && html.includes('function rtToolOpen(id)') && html.includes('function rtOpenToolConfig()'));
   assert.ok(html.includes('id="toolModal"') || html.includes('id="rtToolModal"'));
   assert.ok(html.includes('id="shariView"') && html.includes('id="marketingView"'));
-  assert.ok(/CACHE = 'raratalk-v8'/.test(sw) && sw.includes('./assets/raraland-office.png'));
+  assert.ok(/CACHE = 'raratalk-v9'/.test(sw) && sw.includes('./assets/raraland-office.png'));
 });
 
 /* ── 캘린더 파싱 (브라우저 스크립트) ── */
@@ -301,4 +301,22 @@ test('Worker /api/calendar: Google iCal 주소만 PIN 보호 아래 중계한다
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test('오늘 일정 · 이번 주 일정 카드: 오늘은 내용 높이만큼, 이번 주는 내부 스크롤로 컴팩트하게', () => {
+  // 2열 그리드가 두 열을 같은 높이로 늘리지 않는다(오늘 박스가 자기 내용 높이만큼만 차지).
+  const grid = (html.match(/\.cc-cal-grid\s*\{[^}]*\}/) || [''])[0];
+  assert.match(grid, /align-items:\s*start/);
+  // 오른쪽 '이번 주' 목록은 260~280px 최대 높이의 내부 스크롤 영역이다.
+  const list = (html.match(/\.cc-cal-weeklist\s*\{[^}]*\}/) || [''])[0];
+  const maxHeight = list.match(/max-height:\s*(\d+)px/);
+  assert.ok(maxHeight && Number(maxHeight[1]) >= 260 && Number(maxHeight[1]) <= 280, 'max-height 260~280px: ' + list);
+  assert.match(list, /overflow-y:\s*auto/);
+  // 오늘·이번 주 여백과 일정 행 간격을 타이트하게 다듬었다.
+  assert.match((html.match(/\.cc-calendar\s*\{[^}]*\}/) || [''])[0], /padding:\s*14px 16px/);
+  assert.match((html.match(/\.cc-cal-event\s*\{[^}]*\}/) || [''])[0], /padding:\s*3px 0/);
+  // 이번 주 목록만 스크롤 상자로 감싸고, 오늘 박스는 그대로 둔다.
+  assert.ok(html.includes('<div class="cc-cal-weeklist">\' + weekHtml + \'</div>'));
+  // 서비스워커 캐시를 한 단계 올려 폰·PC 가 새 화면을 받는다.
+  assert.ok(/CACHE = 'raratalk-v9'/.test(sw));
 });
